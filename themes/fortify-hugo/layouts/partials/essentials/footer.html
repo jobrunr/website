@@ -92,5 +92,8 @@
       </div>
     </div>
   </div>
-  <script> (function() { var img = new Image(); var url = encodeURIComponent(window.location.href); var ref = encodeURIComponent(document.referrer); img.src = "https://ping.jobrunr.io/pixel.php?url=" + url + "&ref=" + ref; })(); </script>
+  {{/* Attribution pixel with a first-party visitor id (jr_vid). The page view is sent here so it still works when pixel.js is blocked;
+       pixel.js keeps the id, records copies from code blocks and fills hidden jr_visitor_id form fields. A ?jr= email link is sent by pixel.js. */}}
+  <script> (function() { var id = null, m = document.cookie.match(/(?:^|; )jr_vid=([A-Za-z0-9_-]{8,64})/); if (m) id = m[1]; try { id = id || localStorage.getItem("jr_vid"); } catch (e) {} if (!id) { id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID().replace(/-/g, "") : String(Math.random()).slice(2) + Date.now(); } window.jrVisitorId = id; if (/[?&]jr=/.test(window.location.search)) return; window.jrPixelSent = true; var img = new Image(); var url = encodeURIComponent(window.location.href); var ref = encodeURIComponent(document.referrer); img.src = "https://ping.jobrunr.io/pixel.php?url=" + url + "&ref=" + ref + "&vid=" + id; })(); </script>
+  <script async src="https://ping.jobrunr.io/pixel.js"></script>
 </footer>
