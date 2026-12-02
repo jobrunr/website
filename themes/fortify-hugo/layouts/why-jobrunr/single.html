@@ -1,61 +1,290 @@
 {{ define "main" }}
-  {{/*  Comparison landing page for paid search (SEA plan, Aug 2026). One layout for every
-        /why-jobrunr/ competitor page; all copy and data live in the page front matter so the
-        Hangfire and Temporal pages only need a new content file.  */}}
+  {{/*  High-conversion paid search landing page layout for /why-jobrunr/ competitor pages.
+        Zero data-aos opacity delays so Clarity, crawlers, and fast mobile scrollers see instant paint.  */}}
 
-  <!-- Hero -->
-  {{ with .Params.hero }}
-    <section class="section pb-0">
-      <div class="container">
-        <div class="row justify-center">
-          <div class="mx-auto text-center lg:col-9" data-aos="fade-up-sm">
-            {{ with .badge }}
-              <span class="mb-4 inline-block rounded-full bg-light px-3 py-1 text-sm font-semibold text-tertiary">
-                {{ . }}
-              </span>
+  <!-- Sticky navigation + conversion bar (hidden above the fold; slides in once hero scrolls out of view) -->
+  {{ with .Params.sticky_bar }}
+    <div id="lp-sticky-bar" class="lp-sticky-bar" role="region" aria-label="{{ .text }}">
+      <div class="container flex items-center justify-between gap-4">
+        <a href="#top" class="shrink-0" aria-label="JobRunr">
+          {{ partial "logo" }}
+        </a>
+
+        {{ with $.Params.nav_anchors }}
+          <ul class="hidden lg:flex items-center gap-6 xl:gap-8">
+            {{ range . }}
+              <li>
+                <a class="text-sm font-medium text-text-dark transition-colors hover:text-tertiary" href="{{ .href }}">{{ .label }}</a>
+              </li>
             {{ end }}
-            <h1 class="h2 mb-4">{{ .title | markdownify }}</h1>
-            <p class="mx-auto mb-8 max-w-3xl text-xl">{{ .subtitle | markdownify }}</p>
-            <ul class="flex flex-wrap justify-center gap-4">
+          </ul>
+        {{ end }}
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          {{ with .share_label }}
+            <button
+              type="button"
+              data-share-guide
+              class="sm:hidden inline-flex items-center rounded-md border border-border bg-light px-2.5 py-1.5 text-xs font-medium text-text-dark"
+            >
+              {{ . }}
+            </button>
+          {{ end }}
+          {{ with .cta_pro }}
+            <a
+              href="{{ partial "lang-url.html" .link }}"
+              data-cta="pro"
+              data-cta-loc="sticky"
+              class="hidden sm:inline-flex items-center rounded-md border border-border bg-white px-3 py-1.5 text-xs md:text-sm font-medium text-text-dark transition-colors hover:border-tertiary hover:text-tertiary"
+            >
+              {{ .label }}
+            </a>
+          {{ end }}
+          {{ with .cta_free }}
+            <a
+              href="{{ partial "lang-url.html" .link }}"
+              data-cta="free"
+              data-cta-loc="sticky"
+              class="inline-flex items-center rounded-md border border-primary bg-primary px-3 py-1.5 text-xs md:text-sm font-medium text-white transition-colors hover:border-secondary hover:bg-secondary hover:text-text-dark"
+            >
+              {{ .label }}
+            </a>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+  {{ end }}
+
+  <!-- Split Hero (Generous whitespace and airy left-column rhythm) -->
+  {{ with .Params.hero }}
+    <section id="top" class="pt-8 pb-14 md:pt-12 md:pb-20">
+      <div class="container">
+        <div class="row items-start gy-8 lg:gx-6">
+          <!-- Left: Hook and dual conversion paths with room to breathe -->
+          <div class="lg:col-6 lg:pe-10 lg:pt-3">
+            {{ with .badge }}
+              <p id="lp-hero-eyebrow" class="mb-5 text-xs font-bold tracking-widest text-tertiary uppercase">
+                {{ . }}
+              </p>
+            {{ end }}
+            <h1 id="lp-hero-title" class="h2 mb-6 leading-[1.14] text-text-dark">{{ .title | markdownify }}</h1>
+            <p id="lp-hero-subtitle" class="mb-9 max-w-xl text-lg leading-relaxed text-text">{{ .subtitle | markdownify }}</p>
+
+            {{ with .bullets }}
+              <ul class="mb-9 space-y-3">
+                {{ range . }}
+                  <li class="flex items-start gap-3 text-base font-medium text-text-dark">
+                    <span class="table-check-icon mt-0.5 shrink-0" aria-hidden="true"></span>
+                    <span>{{ . | markdownify }}</span>
+                  </li>
+                {{ end }}
+              </ul>
+            {{ end }}
+
+            <div class="flex flex-wrap items-center gap-4">
               {{ with .cta_primary }}
-                <li data-aos="fade-up-sm" data-aos-delay="100">
-                  <a
-                    class="btn btn-primary btn-even-padding"
-                    href="{{ if .external }}{{ .link }}{{ else }}{{ partial "lang-url.html" .link }}{{ end }}"
-                    {{ if .external }}target="_blank" rel="noopener"{{ end }}>{{ .label }}</a>
-                </li>
+                <a
+                  class="btn btn-primary btn-even-padding"
+                  data-cta="free"
+                  data-cta-loc="hero"
+                  href="{{ if .external }}{{ .link }}{{ else if hasPrefix .link "#" }}{{ .link }}{{ else }}{{ partial "lang-url.html" .link }}{{ end }}"
+                  {{ if .external }}target="_blank" rel="noopener"{{ end }}
+                >{{ .label }}</a>
               {{ end }}
               {{ with .cta_secondary }}
-                <li data-aos="fade-up-sm" data-aos-delay="150">
-                  <a
-                    class="btn btn-outline-primary btn-even-padding"
-                    href="{{ if .external }}{{ .link }}{{ else }}{{ partial "lang-url.html" .link }}{{ end }}"
-                    {{ if .external }}target="_blank" rel="noopener"{{ end }}>{{ .label }}</a>
-                </li>
+                <a
+                  class="btn btn-outline-primary btn-even-padding"
+                  {{ if .external }}data-tour-link="hero"{{ end }}
+                  href="{{ if .external }}{{ .link }}{{ else if hasPrefix .link "#" }}{{ .link }}{{ else }}{{ partial "lang-url.html" .link }}{{ end }}"
+                  {{ if .external }}target="_blank" rel="noopener"{{ end }}
+                >{{ .label }}</a>
               {{ end }}
-            </ul>
-            {{ with .note }}
-              <p class="mt-4 text-base opacity-70">{{ . | markdownify }}</p>
+            </div>
+
+            {{ if or .note .pro_fast_lane }}
+              <p class="mt-6 text-sm text-text">
+                {{ with .note }}<span>{{ . | markdownify }}</span>{{ end }}
+                {{ with .pro_fast_lane }}
+                  <span class="block sm:inline sm:ml-1.5">
+                    {{ with .prefix }}{{ . }} {{ end }}<a
+                      href="{{ partial "lang-url.html" .link }}"
+                      data-cta="pro"
+                      data-cta-loc="hero-note"
+                      class="font-semibold text-tertiary underline hover:text-primary"
+                    >{{ .label }} →</a>
+                  </span>
+                {{ end }}
+              </p>
+            {{ end }}
+
+            {{ with .mobile_share_label }}
+              <div class="mt-4 lg:hidden">
+                <button
+                  type="button"
+                  data-share-guide
+                  class="inline-flex items-center gap-1.5 rounded-lg border border-border bg-light px-3.5 py-2 text-xs font-medium text-text-dark active:bg-gray-200"
+                >
+                  <svg class="h-4 w-4 text-tertiary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                  </svg>
+                  <span>{{ . }}</span>
+                </button>
+              </div>
             {{ end }}
           </div>
+
+          <!-- Right: Interactive Code + Dashboard Preview Card above the fold -->
+          {{ with .preview }}
+            <div class="lg:col-6">
+              <div class="overflow-hidden rounded-2xl border border-border bg-white shadow-lg">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-light px-3 py-2">
+                  <div class="flex items-center gap-1" role="tablist" aria-label="{{ .aria_label | default "Preview" }}">
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected="true"
+                      data-hero-tab="code"
+                      class="lp-tab-btn is-active"
+                    >{{ .code_tab_label }}</button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected="false"
+                      data-hero-tab="ui"
+                      class="lp-tab-btn"
+                    >{{ .ui_tab_label }}</button>
+                  </div>
+                  {{ with .stack_badge }}
+                    <span class="hidden sm:inline-block px-2 text-xs font-mono text-text">{{ . }}</span>
+                  {{ end }}
+                </div>
+
+                <div class="lp-panel-stack">
+                  <!-- Hero Tab 1: Compact Before/After Code + Copy Maven -->
+                  <div data-hero-panel="code" class="lp-tab-panel flex flex-col justify-between p-4 md:p-5">
+                    <div>
+                      {{ with .competitor_summary }}
+                        <div class="mb-3 rounded-xl border border-border bg-light px-4 py-3">
+                          <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="text-xs font-semibold uppercase tracking-wide text-text">{{ .label }}</span>
+                            <span class="text-xs font-mono text-red-700 bg-red-50 border border-red-200 rounded px-2 py-0.5">{{ .badge }}</span>
+                          </div>
+                          <p class="font-mono text-xs text-text m-0">{{ .code_hint }}</p>
+                        </div>
+                      {{ end }}
+
+                      <div class="rounded-xl border-2 border-tertiary bg-white overflow-hidden">
+                        <div class="flex items-center justify-between border-b border-border bg-light px-4 py-2">
+                          <span class="text-xs font-bold uppercase tracking-wide text-tertiary">{{ .jobrunr_label }}</span>
+                          <span class="text-xs font-mono text-green-800 bg-green-50 border border-green-200 rounded px-2 py-0.5">{{ .jobrunr_badge }}</span>
+                        </div>
+                        <div class="overflow-x-auto p-3.5 text-xs md:text-sm">
+                          {{ highlight (trim .jobrunr_code "\n") "java" "" }}
+                        </div>
+                      </div>
+                    </div>
+
+                    {{ with .maven }}
+                      <div class="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-light px-3.5 py-2.5 border border-border">
+                        <code id="lp-maven-coord" class="text-xs font-mono text-text-dark truncate">{{ .coordinate }}</code>
+                        <button
+                          type="button"
+                          id="lp-maven-copy-btn"
+                          class="lp-copy-btn shrink-0"
+                          data-copy-text="{{ .snippet }}"
+                          data-copy-kind="maven"
+                          data-copied-label="{{ .copied_label | default "Copied!" }}"
+                        >
+                          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                          </svg>
+                          <span>{{ .button_label }}</span>
+                        </button>
+                      </div>
+                    {{ end }}
+                  </div>
+
+                  <!-- Hero Tab 2: Built-in Dashboard Preview -->
+                  <div data-hero-panel="ui" class="lp-tab-panel is-hidden p-4 md:p-5">
+                    <a
+                      href="{{ .tour_url }}"
+                      target="_blank"
+                      rel="noopener"
+                      data-tour-link="hero-tab"
+                      class="group relative block overflow-hidden rounded-xl border border-border"
+                    >
+                      <div class="flex items-center gap-2 border-b border-border bg-gray-100 px-3 py-1.5">
+                        <span class="h-2.5 w-2.5 rounded-full bg-red-400"></span>
+                        <span class="h-2.5 w-2.5 rounded-full bg-yellow-400"></span>
+                        <span class="h-2.5 w-2.5 rounded-full bg-green-400"></span>
+                        <span class="ml-2 font-mono text-xs text-gray-600 truncate">localhost:8000/dashboard/jobs</span>
+                      </div>
+                      {{ partial "image" (dict "Src" .ui_image "Alt" .ui_image_alt "Class" "w-full transition-transform duration-200 group-hover:scale-[1.01]") }}
+                      <span class="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-dark/90 px-3.5 py-1.5 text-xs font-semibold text-white shadow-md transition-colors group-hover:bg-primary">
+                        {{ .tour_cta_label }} ↗
+                      </span>
+                    </a>
+                    {{ with .ui_caption }}
+                      <p class="mt-3 mb-0 text-xs text-text text-center">{{ . }}</p>
+                    {{ end }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          {{ end }}
         </div>
       </div>
     </section>
+
+    {{ with .intents }}
+      <script id="lp-hero-intents" type="application/json">{{ . | jsonify | safeJS }}</script>
+    {{ end }}
   {{ end }}
 
-  <!-- Stats strip -->
+  <!-- Immediate Trust Bar + Proof Strip (Moved directly below hero so 100% of visitors see social proof) -->
+  <section class="border-y border-border bg-light py-6">
+    <div class="container">
+      {{ with $.Params.proof }}
+        <div class="mb-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
+          <span class="inline-flex items-center rounded-full bg-white border border-border px-2.5 py-0.5 text-xs font-semibold text-tertiary uppercase tracking-wide">Production scale</span>
+          <p class="m-0 text-base font-semibold text-text-dark">{{ .quote | markdownify }}</p>
+          {{ with .detail }}
+            <span class="text-sm text-text">{{ . }}</span>
+          {{ end }}
+        </div>
+      {{ end }}
+      {{ with site.GetPage "sections/brand-logo" }}
+        {{ with .Params.brand }}
+          <div class="flex flex-wrap items-center justify-center gap-x-10 gap-y-4 grayscale opacity-60">
+            {{ range .logo }}
+              <div class="flex aspect-[3.125/1] w-28 sm:w-32 items-center justify-center">
+                {{ partial "image" (dict "Src" .image "Alt" "Brand Logo" "Class" "!h-8 object-contain") }}
+              </div>
+            {{ end }}
+          </div>
+        {{ end }}
+      {{ end }}
+    </div>
+  </section>
+
+  <!-- Stats Strip (Zero blog exit leaks; anchors keep readers inside the conversion flow) -->
   {{ with .Params.stats }}
-    <section class="section">
+    <section class="py-8 md:py-12">
       <div class="container">
         <div class="row g-4 justify-center">
-          {{ range $index, $stat := . }}
-            <div class="md:col-4" data-aos="fade-up-sm" data-aos-delay="{{ mul $index 50 }}">
-              <div class="flex min-h-full flex-col rounded-2xl border border-border p-6 text-center">
-                <p class="h3 mb-2 text-tertiary">{{ $stat.value }}</p>
-                <p class="text-lg">{{ $stat.text | markdownify }}</p>
-                {{ with $stat.url }}
-                  <a class="mt-2 inline-block text-base font-medium text-tertiary hover:underline" href="{{ partial "lang-url.html" . }}">
-                    {{ T "see_the_numbers" }}
+          {{ range . }}
+            <div class="md:col-4">
+              <div class="flex min-h-full flex-col justify-between rounded-2xl border border-border bg-white p-6 text-center">
+                <div>
+                  <p class="h3 mb-2 text-tertiary">{{ .value }}</p>
+                  <p class="text-base md:text-lg text-text-dark">{{ .text | markdownify }}</p>
+                </div>
+                {{ with .url }}
+                  <a
+                    class="mt-3 inline-block text-sm font-semibold text-tertiary hover:underline"
+                    href="{{ if hasPrefix . "#" }}{{ . }}{{ else }}{{ partial "lang-url.html" . }}{{ end }}"
+                  >
+                    {{ $.Params.stats_link_label | default (T "see_the_numbers") }}
                   </a>
                 {{ end }}
               </div>
@@ -66,34 +295,158 @@
     </section>
   {{ end }}
 
-  <!-- Code comparison -->
-  {{ with .Params.code_compare }}
-    <section class="section pt-0">
+  <!-- Interactive Dashboard Spotlight (Pulled high; clickable views + direct live tour trigger eliminate dead clicks) -->
+  {{ with .Params.dashboard }}
+    <section id="dashboard" class="py-8 md:py-12">
       <div class="container">
-        <div class="row justify-center">
-          <div class="mx-auto mb-10 text-center lg:col-8" data-aos="fade-up-sm">
-            <h2 class="mb-4">{{ .title | markdownify }}</h2>
-            <p class="text-lg">{{ .text | markdownify }}</p>
-          </div>
-        </div>
-        <div class="row g-4">
-          {{ range $panel := slice .left .right }}
-            <div class="lg:col-6" data-aos="fade-up-sm">
-              <div class="min-h-full overflow-hidden rounded-2xl border border-border">
-                <div class="border-b border-border bg-light px-5 py-3">
-                  <span class="font-medium text-text-dark">{{ $panel.label }}</span>
+        <div class="rounded-2xl border border-border bg-light p-6 md:p-10">
+          <div class="row items-start g-5">
+            <div class="lg:col-5">
+              <h2 class="h3 mb-4 text-text-dark">{{ .title | markdownify }}</h2>
+              {{ range .paragraphs }}
+                <p class="mb-4 text-base md:text-lg text-text">{{ . | markdownify }}</p>
+              {{ end }}
+
+              {{ with .tabs }}
+                <div class="mb-5 flex flex-wrap gap-2" role="tablist" aria-label="Dashboard views">
+                  {{ range $idx, $t := . }}
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected="{{ if eq $idx 0 }}true{{ else }}false{{ end }}"
+                      data-dash-tab="{{ $t.id }}"
+                      class="lp-tab-btn {{ if eq $idx 0 }}is-active{{ end }}"
+                    >{{ $t.label }}</button>
+                  {{ end }}
                 </div>
-                <div class="overflow-x-auto p-5 text-sm">
-                  {{ highlight (trim $panel.code "\n") $panel.language "" }}
-                </div>
+              {{ end }}
+
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                {{ with .tour_cta }}
+                  <a
+                    href="{{ .url }}"
+                    target="_blank"
+                    rel="noopener"
+                    data-tour-link="dashboard-btn"
+                    class="btn btn-primary btn-even-padding"
+                  >{{ .label }} ↗</a>
+                {{ end }}
+                {{ with .secondary_cta }}
+                  <a
+                    href="{{ partial "lang-url.html" .url }}"
+                    data-cta="free"
+                    data-cta-loc="dashboard"
+                    class="text-base font-semibold text-tertiary hover:underline"
+                  >{{ .label }} →</a>
+                {{ end }}
               </div>
             </div>
-          {{ end }}
+
+            <div class="lg:col-7">
+              {{ $tourURL := "https://finance.demo.jobrunr.io/tour" }}
+              {{ with .tour_cta }}{{ $tourURL = .url }}{{ end }}
+              {{ $overlayLabel := .image_overlay | default "Click to launch live interactive tour" }}
+
+              {{ if .tabs }}
+                <div class="lp-panel-stack">
+                  {{ range $idx, $t := .tabs }}
+                    <div data-dash-panel="{{ $t.id }}" class="lp-tab-panel {{ if ne $idx 0 }}is-hidden{{ end }}">
+                      <a
+                        href="{{ $tourURL }}"
+                        target="_blank"
+                        rel="noopener"
+                        data-tour-link="dashboard-image-{{ $t.id }}"
+                        class="group relative block overflow-hidden rounded-xl border border-border bg-white shadow-lg"
+                      >
+                        <div class="flex items-center justify-between border-b border-border bg-gray-100 px-4 py-2">
+                          <div class="flex items-center gap-2">
+                            <span class="h-2.5 w-2.5 rounded-full bg-red-400"></span>
+                            <span class="h-2.5 w-2.5 rounded-full bg-yellow-400"></span>
+                            <span class="h-2.5 w-2.5 rounded-full bg-green-400"></span>
+                            <span class="ml-2 font-mono text-xs text-gray-600">{{ $t.path | default "localhost:8000/dashboard" }}</span>
+                          </div>
+                          <span class="text-xs font-semibold text-tertiary group-hover:underline">{{ $overlayLabel }} ↗</span>
+                        </div>
+                        {{ partial "image" (dict "Src" $t.image "Alt" $t.alt "Class" "w-full transition-transform duration-200 group-hover:scale-[1.01]") }}
+                      </a>
+                      {{ with $t.caption }}
+                        <p class="mt-2.5 mb-0 text-sm text-text text-center">{{ . }}</p>
+                      {{ end }}
+                    </div>
+                  {{ end }}
+                </div>
+              {{ else }}
+                <a
+                  href="{{ $tourURL }}"
+                  target="_blank"
+                  rel="noopener"
+                  data-tour-link="dashboard-image"
+                  class="group relative block overflow-hidden rounded-xl border border-border bg-white shadow-lg"
+                >
+                  {{ partial "image" (dict "Src" .image "Alt" .image_alt "Class" "w-full") }}
+                  <span class="absolute right-3 bottom-3 rounded-full bg-dark/90 px-3.5 py-1.5 text-xs font-semibold text-white group-hover:bg-primary">
+                    {{ $overlayLabel }} ↗
+                  </span>
+                </a>
+              {{ end }}
+            </div>
+          </div>
         </div>
+      </div>
+    </section>
+  {{ end }}
+
+  <!-- Code Comparison (JobRunr shown first on mobile; 24-line Quartz boilerplate collapsible on phones) -->
+  {{ with .Params.code_compare }}
+    <section id="code" class="py-8 md:py-12">
+      <div class="container">
+        <div class="row justify-center">
+          <div class="mx-auto mb-8 text-center lg:col-8">
+            <h2 class="mb-3">{{ .title | markdownify }}</h2>
+            <p class="text-lg text-text">{{ .text | markdownify }}</p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Left on desktop, second on mobile (collapsible on mobile so phones skip 24 lines of boilerplate) -->
+          <div class="order-2 lg:order-1 lg:col-6">
+            <div class="min-h-full overflow-hidden rounded-2xl border border-border bg-white">
+              <div class="flex items-center justify-between border-b border-border bg-light px-5 py-3">
+                <span class="font-semibold text-text-dark">{{ .left.label }}</span>
+                <button
+                  type="button"
+                  data-toggle-quartz
+                  data-expand-label="{{ .mobile_expand_label | default "Show Quartz code (24 lines)" }}"
+                  data-collapse-label="{{ .mobile_collapse_label | default "Hide Quartz code" }}"
+                  class="lg:hidden text-xs font-semibold text-tertiary underline cursor-pointer"
+                >{{ .mobile_expand_label | default "Show Quartz code (24 lines)" }}</button>
+              </div>
+              <div id="lp-quartz-code-body" class="hidden lg:block overflow-x-auto p-5 text-xs md:text-sm">
+                {{ highlight (trim .left.code "\n") .left.language "" }}
+              </div>
+            </div>
+          </div>
+
+          <!-- Right on desktop, first on mobile -->
+          <div class="order-1 lg:order-2 lg:col-6">
+            <div class="min-h-full overflow-hidden rounded-2xl border-2 border-tertiary bg-white shadow-sm">
+              <div class="flex items-center justify-between border-b border-border bg-light px-5 py-3">
+                <span class="font-bold text-tertiary">{{ .right.label }}</span>
+                {{ with .right.badge }}
+                  <span class="rounded-full bg-white border border-border px-2.5 py-0.5 text-xs font-semibold text-text-dark">{{ . }}</span>
+                {{ end }}
+              </div>
+              <div class="overflow-x-auto p-5 text-xs md:text-sm">
+                {{ highlight (trim .right.code "\n") .right.language "" }}
+              </div>
+            </div>
+          </div>
+        </div>
+
         {{ with .footer }}
           <div class="row justify-center">
             <div class="mx-auto pt-6 text-center lg:col-8">
-              <p class="text-lg">{{ . | markdownify }}</p>
+              <p class="text-base md:text-lg text-text">{{ . | markdownify }}</p>
             </div>
           </div>
         {{ end }}
@@ -101,100 +454,439 @@
     </section>
   {{ end }}
 
-  <!-- Dashboard -->
-  {{ with .Params.dashboard }}
-    <section class="section pt-0">
-      <div class="container">
-        <div class="rounded-2xl bg-light p-6 md:p-10">
-          <div class="row items-center g-5">
-            <div class="lg:col-5" data-aos="fade-up-sm">
-              <h2 class="h3 mb-4">{{ .title | markdownify }}</h2>
-              {{ range .paragraphs }}
-                <p class="mb-4 text-lg">{{ . | markdownify }}</p>
-              {{ end }}
-              {{ with .link }}
-                <a class="inline-block text-lg font-medium text-tertiary hover:underline" href="{{ .url }}">
-                  {{ .label }} →
-                </a>
-              {{ end }}
-            </div>
-            <div class="lg:col-7" data-aos="fade-up-sm" data-aos-delay="100">
-              {{ partial "image" (dict "Src" .image "Alt" .image_alt "Class" "w-full rounded-xl border border-border shadow-lg") }}
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  {{ end }}
-
-  <!-- Feature comparison table -->
+  <!-- Feature Comparison Table (Tooltips eliminate dead clicks; mobile renders stacked cards; footer row adds CTAs) -->
   {{ with .Params.comparison }}
-    <section class="section bg-gray-50" id="comparison">
+    <section class="py-10 md:py-14 bg-gray-50" id="comparison">
       <div class="container">
-        <div class="mb-12 text-center">
-          <h2 class="h2 mb-4 text-gray-900" data-aos="fade-up-sm">{{ .title | markdownify }}</h2>
-          <p class="mx-auto max-w-3xl text-lg text-gray-600" data-aos="fade-up-sm" data-aos-delay="100">
+        <div class="mb-10 text-center">
+          <h2 class="h2 mb-3 text-gray-900">{{ .title | markdownify }}</h2>
+          <p class="mx-auto max-w-3xl text-lg text-gray-600">
             {{ .text | markdownify }}
           </p>
         </div>
-        <div class="relative overflow-x-auto shadow-lg sm:rounded-lg">
-          <table class="w-full text-left text-sm text-gray-500 md:table-fixed">
-            <thead class="border-b border-gray-300 bg-gray-200 text-xs uppercase">
+
+        <!-- Desktop table (overflow-visible keeps hover/focus tooltips unclipped) -->
+        <div class="hidden md:block rounded-2xl border border-gray-200 bg-white shadow-lg">
+          <table class="w-full text-left text-sm text-gray-600 table-fixed">
+            <thead class="border-b border-gray-300 bg-gray-100 text-xs uppercase">
               <tr>
-                <th scope="col" class="w-1/3 px-6 py-3 text-gray-900"></th>
-                <th scope="col" class="bg-[#FAFAFA] px-6 py-3 text-center text-gray-900">{{ .competitor_label }}</th>
-                <th scope="col" class="bg-black px-6 py-3 text-center text-white">{{ .jobrunr_label }}</th>
+                <th scope="col" class="w-1/3 rounded-tl-2xl px-6 py-4 text-gray-900 font-bold">{{ .feature_col_label | default (T "ct_feature") }}</th>
+                <th scope="col" class="w-1/3 bg-[#FAFAFA] px-6 py-4 text-center text-gray-900 font-bold">{{ .competitor_label }}</th>
+                <th scope="col" class="w-1/3 rounded-tr-2xl bg-dark px-6 py-4 text-center text-white font-bold">{{ .jobrunr_label }}</th>
               </tr>
             </thead>
             <tbody>
               {{ range .rows }}
                 <tr class="border-b border-gray-100 bg-white">
-                  <th scope="row" class="px-6 py-4 font-medium text-gray-900">
-                    {{ if .url }}
-                      <a class="dashed-underline" href="{{ .url }}">{{ .feature }}</a>
-                    {{ else }}
-                      {{ .feature }}
-                    {{ end }}
+                  <th scope="row" class="px-6 py-4 font-semibold text-gray-900">
+                    {{ partial "components/pricing-tip.html" (dict "text" .feature "tip" .tip "url" .url) }}
                   </th>
-                  <td class="bg-[#FAFAFA] px-6 py-4 text-center text-gray-900">{{ .competitor | markdownify }}</td>
-                  <td class="bg-black px-6 py-4 text-center text-white">{{ .jobrunr | markdownify }}</td>
+                  <td class="bg-[#FAFAFA] px-6 py-4 text-center text-gray-700">
+                    {{ .competitor | markdownify }}
+                  </td>
+                  <td class="bg-dark px-6 py-4 text-center text-white">
+                    <span class="inline-flex items-center justify-center gap-2">
+                      {{ if ne .win false }}
+                        <span class="table-check-icon shrink-0" aria-hidden="true"></span>
+                      {{ end }}
+                      <span>{{ .jobrunr | markdownify }}</span>
+                    </span>
+                  </td>
                 </tr>
               {{ end }}
             </tbody>
+            {{ with .footer_cta }}
+              <tfoot>
+                <tr class="bg-gray-50">
+                  <td class="rounded-bl-2xl px-6 py-5 font-semibold text-gray-900">{{ .prompt }}</td>
+                  <td class="bg-[#FAFAFA] px-6 py-5 text-center text-xs text-gray-500">{{ .competitor_note }}</td>
+                  <td class="rounded-br-2xl bg-dark px-6 py-5 text-center">
+                    <div class="flex flex-col items-center gap-2.5">
+                      <a
+                        href="{{ partial "lang-url.html" .free_link }}"
+                        data-cta="free"
+                        data-cta-loc="table"
+                        class="inline-flex w-full max-w-[230px] items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-secondary hover:text-text-dark"
+                      >{{ .free_label }}</a>
+                      <a
+                        href="{{ partial "lang-url.html" .pro_link }}"
+                        data-cta="pro"
+                        data-cta-loc="table"
+                        class="text-xs font-semibold text-secondary underline hover:text-white"
+                      >{{ .pro_label }} →</a>
+                    </div>
+                  </td>
+                </tr>
+              </tfoot>
+            {{ end }}
           </table>
+        </div>
+
+        <!-- Mobile stacked comparison cards (zero horizontal swipe required) -->
+        <div class="md:hidden space-y-3">
+          {{ range .rows }}
+            <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-xs">
+              <div class="mb-2.5 font-semibold text-gray-900 text-base">
+                {{ partial "components/pricing-tip.html" (dict "text" .feature "tip" .tip "url" .url) }}
+              </div>
+              <div class="grid grid-cols-1 gap-2 text-sm">
+                <div class="flex items-start justify-between gap-3 rounded-lg bg-gray-50 px-3 py-2">
+                  <span class="text-xs font-bold uppercase text-gray-500 shrink-0">{{ $.Params.comparison.competitor_label }}</span>
+                  <span class="text-right text-gray-700">{{ .competitor | markdownify }}</span>
+                </div>
+                <div class="flex items-start justify-between gap-3 rounded-lg bg-dark px-3 py-2 text-white">
+                  <span class="text-xs font-bold uppercase text-secondary shrink-0">{{ $.Params.comparison.jobrunr_label }}</span>
+                  <span class="inline-flex items-center gap-1.5 text-right font-medium">
+                    {{ if ne .win false }}
+                      <span class="table-check-icon shrink-0" aria-hidden="true"></span>
+                    {{ end }}
+                    <span>{{ .jobrunr | markdownify }}</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          {{ end }}
+
+          {{ with .footer_cta }}
+            <div class="pt-3 flex flex-col gap-2.5">
+              <a
+                href="{{ partial "lang-url.html" .free_link }}"
+                data-cta="free"
+                data-cta-loc="table-mobile"
+                class="btn btn-primary btn-even-padding justify-center text-center"
+              >{{ .free_label }}</a>
+              <a
+                href="{{ partial "lang-url.html" .pro_link }}"
+                data-cta="pro"
+                data-cta-loc="table-mobile"
+                class="btn btn-outline-primary btn-even-padding justify-center text-center"
+              >{{ .pro_label }}</a>
+            </div>
+          {{ end }}
         </div>
       </div>
     </section>
   {{ end }}
 
-  <!-- Benchmark -->
-  {{ with .Params.benchmark }}
-    <section class="section">
+  <!-- 3-Step Side-by-Side Migration + Copyable AI Migration Prompt (Pulled up from 75% scroll) -->
+  {{ with .Params.migration }}
+    <section id="migration" class="py-10 md:py-14">
       <div class="container">
-        <div class="row g-5 items-center">
-          <div class="lg:col-7" data-aos="fade-up-sm">
-            <h2 class="mb-4">{{ .title | markdownify }}</h2>
-            {{ range .paragraphs }}
-              <p class="mb-4 text-lg">{{ . | markdownify }}</p>
-            {{ end }}
-            <div class="flex flex-wrap gap-x-6 gap-y-2 pt-2">
-              {{ range .links }}
-                <a
-                  class="text-lg font-medium text-tertiary hover:underline"
-                  href="{{ .url }}"
-                  {{ if .external }}target="_blank" rel="noopener"{{ end }}>
-                  {{ .label }} →
-                </a>
+        <div class="row justify-center">
+          <div class="mx-auto mb-8 text-center lg:col-8">
+            <h2 class="mb-3">{{ .title | markdownify }}</h2>
+            <p class="text-lg text-text">{{ .text | markdownify }}</p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          {{ range $index, $step := .steps }}
+            <div class="md:col-4">
+              <div class="min-h-full rounded-2xl border border-border bg-white p-6">
+                <p class="mb-2 text-xs font-bold tracking-wider text-tertiary uppercase">{{ T "step" }} {{ add $index 1 }}</p>
+                <h3 class="h5 mb-2.5">{{ $step.title | markdownify }}</h3>
+                <p class="text-base text-text m-0">{{ $step.text | markdownify }}</p>
+              </div>
+            </div>
+          {{ end }}
+        </div>
+
+        {{ with .ai_prompt }}
+          {{ $mcpName := "jobrunr-docs" }}
+          {{ $mcpURL := "https://mcp.jobrunr.io/mcp" }}
+          {{ $vscodeConfig := dict "name" $mcpName "type" "http" "url" $mcpURL | jsonify }}
+          {{ $vscodeInstallURL := printf "vscode:mcp/install?%s" ($vscodeConfig | urlquery) }}
+          {{ $cursorConfig := dict "url" $mcpURL | jsonify | base64Encode }}
+          {{ $cursorInstallURL := printf "cursor://anysphere.cursor-deeplink/mcp/install?name=%s&config=%s" $mcpName ($cursorConfig | urlquery) }}
+
+          <div class="mt-6 rounded-2xl border-2 border-tertiary/40 bg-light p-6 md:p-8">
+            <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+              <div class="max-w-2xl">
+                <span class="mb-1.5 inline-block text-xs font-bold uppercase tracking-wider text-tertiary">{{ .eyebrow }}</span>
+                <h3 class="h5 mb-2 text-text-dark">{{ .title }}</h3>
+                <p class="text-base text-text m-0">{{ .description | markdownify }}</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 shrink-0">
+                <button
+                  type="button"
+                  class="btn btn-primary btn-even-padding"
+                  data-copy-text="{{ .prompt }}"
+                  data-copy-kind="ai-migration-prompt"
+                  data-copied-label="{{ .copied_label | default "Prompt copied!" }}"
+                >
+                  <span>{{ .button_label }}</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Optional 1-click CLI + Docs MCP installers -->
+            <div class="mt-5 grid grid-cols-1 gap-3 lg:grid-cols-2">
+              {{ with .skill_cli }}
+                <div class="rounded-xl border border-border bg-white p-3.5">
+                  <div class="mb-1.5 flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold uppercase tracking-wide text-text-dark">{{ .label }}</span>
+                    <button
+                      type="button"
+                      class="lp-copy-btn"
+                      data-copy-text="{{ .command }}"
+                      data-copy-kind="skill-cli"
+                      data-copied-label="{{ $.Params.migration.ai_prompt.copied_short | default "Copied!" }}"
+                    >
+                      <span>{{ .copy_label | default "Copy" }}</span>
+                    </button>
+                  </div>
+                  <code class="block overflow-x-auto font-mono text-xs text-text-dark whitespace-nowrap">{{ .command }}</code>
+                </div>
+              {{ end }}
+
+              {{ with .docs_mcp }}
+                <div class="rounded-xl border border-border bg-white p-3.5">
+                  <div class="mb-1.5 flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-bold uppercase tracking-wide text-text-dark">{{ .label }}</span>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <a
+                        href="{{ $cursorInstallURL | safeURL }}"
+                        data-mcp-install="cursor"
+                        class="inline-flex items-center rounded-md border border-border bg-light px-2.5 py-1 text-xs font-semibold text-text-dark hover:border-tertiary hover:text-tertiary"
+                      >{{ .cursor_label | default "Add to Cursor" }}</a>
+                      <a
+                        href="{{ $vscodeInstallURL | safeURL }}"
+                        data-mcp-install="vscode"
+                        class="inline-flex items-center rounded-md border border-border bg-light px-2.5 py-1 text-xs font-semibold text-text-dark hover:border-tertiary hover:text-tertiary"
+                      >{{ .vscode_label | default "Add to VS Code" }}</a>
+                      <button
+                        type="button"
+                        class="lp-copy-btn"
+                        data-copy-text="{{ .command }}"
+                        data-copy-kind="mcp-cli"
+                        data-copied-label="{{ $.Params.migration.ai_prompt.copied_short | default "Copied!" }}"
+                      >
+                        <span>{{ .copy_label | default "Copy CLI" }}</span>
+                      </button>
+                    </div>
+                  </div>
+                  <code class="block overflow-x-auto font-mono text-xs text-text-dark whitespace-nowrap">{{ .command }}</code>
+                </div>
               {{ end }}
             </div>
+
+            <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <details class="group">
+                <summary class="cursor-pointer text-xs font-semibold text-text-dark hover:text-tertiary">{{ .preview_label }}</summary>
+                <pre class="mt-3 overflow-x-auto rounded-xl border border-border bg-white p-4 text-xs text-text-dark whitespace-pre-wrap">{{ .prompt }}</pre>
+              </details>
+
+              <div class="flex flex-wrap items-center gap-x-5 gap-y-1 shrink-0">
+                {{ with .skill_link }}
+                  <a
+                    href="{{ .url }}"
+                    target="_blank"
+                    rel="noopener"
+                    class="text-xs font-semibold text-tertiary hover:underline"
+                  >{{ .label }} ↗</a>
+                {{ end }}
+                {{ with .repo_link }}
+                  <a
+                    href="{{ .url }}"
+                    target="_blank"
+                    rel="noopener"
+                    class="text-xs font-semibold text-tertiary hover:underline"
+                  >{{ .label }} ↗</a>
+                {{ end }}
+              </div>
+            </div>
           </div>
-          <div class="lg:col-5" data-aos="fade-up-sm" data-aos-delay="100">
-            <div class="flex flex-col gap-4">
-              {{ range .numbers }}
-                <div class="rounded-2xl border border-border p-6 text-center">
-                  <p class="mb-1 text-sm font-medium tracking-wide text-tertiary uppercase">{{ .label }}</p>
-                  <p class="h2 text-text-dark">{{ .value }}</p>
-                  <p class="text-lg">{{ .unit }}</p>
+        {{ end }}
+      </div>
+    </section>
+  {{ end }}
+
+  <!-- Honest Qualifier: Keep Quartz vs Move to JobRunr -->
+  {{ with .Params.choose }}
+    <section class="pt-0 pb-10 md:pb-14">
+      <div class="container">
+        <div class="row g-4">
+          {{ with .left }}
+            <div class="lg:col-6">
+              <div class="min-h-full rounded-2xl border border-border bg-white p-6 md:p-8">
+                <h2 class="h4 mb-4">{{ .title | markdownify }}</h2>
+                <ul class="list list-dark">
+                  {{ range .items }}
+                    <li class="mb-3 text-base md:text-lg">{{ . | markdownify }}</li>
+                  {{ end }}
+                </ul>
+              </div>
+            </div>
+          {{ end }}
+          {{ with .right }}
+            <div class="lg:col-6">
+              <div class="min-h-full rounded-2xl border-2 border-tertiary bg-white p-6 md:p-8">
+                <h2 class="h4 mb-4">{{ .title | markdownify }}</h2>
+                <ul class="list list-tertiary">
+                  {{ range .items }}
+                    <li class="mb-3 text-base md:text-lg">{{ . | markdownify }}</li>
+                  {{ end }}
+                </ul>
+              </div>
+            </div>
+          {{ end }}
+        </div>
+      </div>
+    </section>
+  {{ end }}
+
+  <!-- Pricing Comparison with Direct Action Buttons -->
+  {{ with .Params.pricing }}
+    <section id="pricing" class="py-10 md:py-14 bg-light">
+      <div class="container">
+        <div class="row justify-center">
+          <div class="mx-auto mb-8 text-center lg:col-8">
+            <h2 class="mb-3">{{ .title | markdownify }}</h2>
+            <p class="text-lg text-text">{{ .text | markdownify }}</p>
+          </div>
+        </div>
+        <div class="row g-4">
+          {{ with .competitor_card }}
+            <div class="lg:col-5">
+              <div class="min-h-full rounded-2xl border border-border bg-white p-6 md:p-8">
+                <h3 class="h4 mb-3">{{ .title | markdownify }}</h3>
+                {{ with .price_tag }}
+                  <p class="mb-4 inline-block rounded-lg bg-gray-100 px-3 py-1 text-sm font-semibold text-text-dark">{{ . }}</p>
+                {{ end }}
+                <p class="text-base md:text-lg text-text m-0">{{ .text | markdownify }}</p>
+              </div>
+            </div>
+          {{ end }}
+          {{ with .jobrunr_card }}
+            <div class="lg:col-7">
+              <div class="flex min-h-full flex-col justify-between rounded-2xl border-2 border-tertiary bg-white p-6 md:p-8 shadow-sm">
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h3 class="h4 m-0">{{ .title | markdownify }}</h3>
+                    {{ with .tiers }}
+                      <div class="flex flex-wrap gap-2">
+                        {{ range . }}
+                          <span class="rounded-lg bg-light border border-border px-2.5 py-1 text-xs font-semibold text-text-dark">{{ . }}</span>
+                        {{ end }}
+                      </div>
+                    {{ end }}
+                  </div>
+                  <p class="mb-6 text-base md:text-lg text-text">{{ .text | markdownify }}</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 pt-2">
+                  {{ with .cta_pro }}
+                    <a
+                      href="{{ partial "lang-url.html" .url }}"
+                      data-cta="pro"
+                      data-cta-loc="pricing"
+                      class="btn btn-primary btn-even-padding"
+                    >{{ .label }}</a>
+                  {{ end }}
+                  {{ with .cta_free }}
+                    <a
+                      href="{{ partial "lang-url.html" .url }}"
+                      data-cta="free"
+                      data-cta-loc="pricing"
+                      class="btn btn-outline-primary btn-even-padding"
+                    >{{ .label }}</a>
+                  {{ end }}
+                  {{ with .link }}
+                    <a class="text-sm font-semibold text-tertiary hover:underline ml-1" href="{{ partial "lang-url.html" .url }}">
+                      {{ .label }} →
+                    </a>
+                  {{ end }}
+                </div>
+              </div>
+            </div>
+          {{ end }}
+        </div>
+      </div>
+    </section>
+  {{ end }}
+
+  <!-- Compact Visual Benchmark (In-page destination for #benchmark; collapsible fairness details keep page tight) -->
+  {{ with .Params.benchmark }}
+    <section id="benchmark" class="py-10 md:py-14">
+      <div class="container">
+        <div class="rounded-2xl border border-border bg-white p-6 md:p-10">
+          <div class="row g-5 items-center">
+            <div class="lg:col-6">
+              <h2 class="h3 mb-4">{{ .title | markdownify }}</h2>
+              {{ with index .paragraphs 0 }}
+                <p class="mb-4 text-base md:text-lg text-text">{{ . | markdownify }}</p>
+              {{ end }}
+              {{ with index .paragraphs 1 }}
+                <p class="mb-4 text-base text-text">{{ . | markdownify }}</p>
+              {{ end }}
+              {{ if gt (len .paragraphs) 2 }}
+                <details class="mb-4">
+                  <summary class="cursor-pointer text-sm font-semibold text-tertiary hover:underline">
+                    {{ .fairness_label | default "Read fairness & workload notes" }}
+                  </summary>
+                  <p class="mt-2 text-sm text-text">{{ index .paragraphs 2 | markdownify }}</p>
+                </details>
+              {{ end }}
+              {{ with .github_link }}
+                <a
+                  class="inline-flex items-center gap-1 text-sm font-semibold text-tertiary hover:underline"
+                  href="{{ .url }}"
+                  target="_blank"
+                  rel="noopener"
+                >{{ .label }} ↗</a>
+              {{ end }}
+            </div>
+
+            <div class="lg:col-6">
+              <div class="rounded-2xl bg-light border border-border p-6 space-y-5">
+                {{ range .bars }}
+                  <div>
+                    <div class="flex items-baseline justify-between mb-1.5">
+                      <span class="text-sm font-bold uppercase tracking-wide {{ if .highlight }}text-tertiary{{ else }}text-text{{ end }}">{{ .label }}</span>
+                      <span class="font-mono text-lg font-bold text-text-dark">{{ .value }} <span class="text-xs font-normal text-text">{{ .unit }}</span></span>
+                    </div>
+                    <div class="h-4 w-full overflow-hidden rounded-full bg-gray-200">
+                      <div class="h-full rounded-full {{ if .highlight }}bg-primary{{ else }}bg-gray-500{{ end }}" style="width: {{ .percent }}%;"></div>
+                    </div>
+                  </div>
+                {{ end }}
+                {{ with .hardware_note }}
+                  <p class="pt-1 mb-0 text-xs text-text font-mono">{{ . }}</p>
+                {{ end }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  {{ end }}
+
+  <!-- High-Intent Switching FAQ (First item pre-opened; visible chevron icon on every row; zero data-aos delay) -->
+  {{ with .Params.accordion }}
+    <section id="faq" class="py-10 md:py-14 bg-gray-50">
+      <div class="container">
+        <div class="row">
+          <div class="mx-auto text-center lg:col-9 mb-10">
+            <p class="mb-2 text-xs font-bold uppercase tracking-widest text-tertiary">{{ .subtitle | markdownify }}</p>
+            <h2 class="mb-3">{{ .title | markdownify }}</h2>
+            <p class="text-lg text-text">{{ .description | markdownify }}</p>
+          </div>
+          <div class="col-12">
+            <div class="row g-2 justify-center">
+              {{ range $index, $item := .list }}
+                <div class="lg:col-10">
+                  <div class="primary-accordion border border-border {{ if eq $index 0 }}active{{ end }}">
+                    <button class="primary-accordion-header bg-white" type="button" aria-label="toggle accordion content">
+                      <span class="pr-4">
+                        <span class="text-base text-tertiary mr-1">{{ add $index 1 }}.</span>
+                        <span>{{ $item.title | markdownify }}</span>
+                      </span>
+                      <svg class="h-5 w-5 shrink-0 text-tertiary transition-transform duration-200 [.active_&]:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                      </svg>
+                    </button>
+                    <div class="primary-accordion-content">{{ $item.description | markdownify }}</div>
+                  </div>
                 </div>
               {{ end }}
             </div>
@@ -204,133 +896,265 @@
     </section>
   {{ end }}
 
-  <!-- Proof -->
-  {{ with .Params.proof }}
-    <section class="section pt-0">
-      <div class="container">
-        <div class="rounded-[40px] bg-dark px-10 py-14 text-center" data-aos="fade-up-sm">
-          <p class="h3 mb-4 text-light">&ldquo;{{ .quote | markdownify }}&rdquo;</p>
-          {{ with .link }}
-            <a class="text-lg font-medium text-light underline" href="{{ partial "lang-url.html" .url }}">{{ .label }} →</a>
-          {{ end }}
-        </div>
-      </div>
-    </section>
-  {{ end }}
-
-  <!-- Choose when -->
-  {{ with .Params.choose }}
-    <section class="section pt-0">
-      <div class="container">
-        <div class="row g-4">
-          {{ with .left }}
-            <div class="lg:col-6" data-aos="fade-up-sm">
-              <div class="min-h-full rounded-2xl border border-border p-6 md:p-10">
-                <h2 class="h4 mb-4">{{ .title | markdownify }}</h2>
-                <ul class="list list-tertiary">
-                  {{ range .items }}
-                    <li class="mb-3 text-lg">{{ . | markdownify }}</li>
-                  {{ end }}
-                </ul>
+  <!-- Dual-Path Closing Conversion Banner -->
+  {{ if .Params.closing_cta }}
+    {{ with .Params.closing_cta }}
+      <section class="py-10 md:py-14">
+        <div class="container">
+          <div class="rounded-[32px] bg-dark px-6 py-12 md:px-14 md:py-16 text-center">
+            <div class="mx-auto max-w-3xl">
+              <h2 class="text-light mb-4">{{ .title | markdownify }}</h2>
+              <p class="text-light/85 text-lg mb-8">{{ .subtitle | markdownify }}</p>
+              <div class="flex flex-wrap items-center justify-center gap-4">
+                {{ with .cta_primary }}
+                  <a
+                    href="{{ partial "lang-url.html" .link }}"
+                    data-cta="free"
+                    data-cta-loc="bottom"
+                    class="btn btn-primary-light btn-even-padding"
+                  >{{ .label }}</a>
+                {{ end }}
+                {{ with .cta_pro }}
+                  <a
+                    href="{{ partial "lang-url.html" .link }}"
+                    data-cta="pro"
+                    data-cta-loc="bottom"
+                    class="inline-flex items-center justify-center rounded-full border border-white/40 px-8 py-3 text-base md:text-lg font-medium text-white transition-colors hover:border-secondary hover:bg-secondary hover:text-text-dark"
+                  >{{ .label }}</a>
+                {{ end }}
               </div>
-            </div>
-          {{ end }}
-          {{ with .right }}
-            <div class="lg:col-6" data-aos="fade-up-sm" data-aos-delay="100">
-              <div class="min-h-full rounded-2xl border border-tertiary p-6 md:p-10">
-                <h2 class="h4 mb-4">{{ .title | markdownify }}</h2>
-                <ul class="list list-tertiary">
-                  {{ range .items }}
-                    <li class="mb-3 text-lg">{{ . | markdownify }}</li>
-                  {{ end }}
-                </ul>
-              </div>
-            </div>
-          {{ end }}
-        </div>
-      </div>
-    </section>
-  {{ end }}
-
-  <!-- Migration -->
-  {{ with .Params.migration }}
-    <section class="section pt-0">
-      <div class="container">
-        <div class="row justify-center">
-          <div class="mx-auto mb-10 text-center lg:col-8" data-aos="fade-up-sm">
-            <h2 class="mb-4">{{ .title | markdownify }}</h2>
-            <p class="text-lg">{{ .text | markdownify }}</p>
-          </div>
-        </div>
-        <div class="row g-4">
-          {{ range $index, $step := .steps }}
-            <div class="md:col-4" data-aos="fade-up-sm" data-aos-delay="{{ mul $index 50 }}">
-              <div class="min-h-full rounded-2xl border border-border p-6">
-                <p class="mb-2 text-sm font-medium tracking-wide text-tertiary uppercase">{{ T "step" }} {{ add $index 1 }}</p>
-                <h3 class="h5 mb-3">{{ $step.title | markdownify }}</h3>
-                <p class="text-lg">{{ $step.text | markdownify }}</p>
-              </div>
-            </div>
-          {{ end }}
-        </div>
-        <div class="row justify-center">
-          <div class="mx-auto pt-8 text-center lg:col-8">
-            <div class="flex flex-wrap justify-center gap-x-6 gap-y-2">
-              {{ range .links }}
-                <a
-                  class="text-lg font-medium text-tertiary hover:underline"
-                  href="{{ .url }}"
-                  {{ if .external }}target="_blank" rel="noopener"{{ end }}>
-                  {{ .label }} →
-                </a>
+              {{ with .tour_link }}
+                <p class="mt-6 mb-0">
+                  <a
+                    href="{{ .url }}"
+                    target="_blank"
+                    rel="noopener"
+                    data-tour-link="bottom"
+                    class="text-sm font-medium text-secondary underline hover:text-white"
+                  >{{ .label }} ↗</a>
+                </p>
               {{ end }}
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    {{ end }}
+  {{ else }}
+    {{ partial "call-to-action.html" . }}
   {{ end }}
 
-  <!-- Pricing, both sides -->
-  {{ with .Params.pricing }}
-    <section class="section pt-0">
-      <div class="container">
-        <div class="row justify-center">
-          <div class="mx-auto mb-10 text-center lg:col-8" data-aos="fade-up-sm">
-            <h2 class="mb-4">{{ .title | markdownify }}</h2>
-            <p class="text-lg">{{ .text | markdownify }}</p>
-          </div>
-        </div>
-        <div class="row g-4">
-          {{ with .competitor_card }}
-            <div class="lg:col-6" data-aos="fade-up-sm">
-              <div class="min-h-full rounded-2xl border border-border p-6 md:p-10">
-                <h3 class="h4 mb-4">{{ .title | markdownify }}</h3>
-                <p class="text-lg">{{ .text | markdownify }}</p>
-              </div>
-            </div>
-          {{ end }}
-          {{ with .jobrunr_card }}
-            <div class="lg:col-6" data-aos="fade-up-sm" data-aos-delay="100">
-              <div class="flex min-h-full flex-col items-start rounded-2xl border border-tertiary p-6 md:p-10">
-                <h3 class="h4 mb-4">{{ .title | markdownify }}</h3>
-                <p class="mb-4 text-lg">{{ .text | markdownify }}</p>
-                {{ with .link }}
-                  <a class="mt-auto inline-block text-lg font-medium text-tertiary hover:underline" href="{{ partial "lang-url.html" .url }}">
-                    {{ .label }} →
-                  </a>
-                {{ end }}
-              </div>
-            </div>
-          {{ end }}
-        </div>
-      </div>
-    </section>
-  {{ end }}
+  <!-- Interactive tabs, sticky bar, dynamic keyword message-match, copy actions, and GTM tracking -->
+  <script>
+    (function () {
+      var dl = (window.dataLayer = window.dataLayer || []);
 
-  {{ partial "components/brand-logo.html" . }}
+      // 1. Hero tabs (Code vs Dashboard)
+      var heroTabs = document.querySelectorAll('[data-hero-tab]');
+      var heroPanels = document.querySelectorAll('[data-hero-panel]');
+      function activateHeroTab(id) {
+        heroTabs.forEach(function (btn) {
+          var active = btn.getAttribute('data-hero-tab') === id;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        heroPanels.forEach(function (panel) {
+          var isHidden = panel.getAttribute('data-hero-panel') !== id;
+          panel.classList.toggle('is-hidden', isHidden);
+          panel.setAttribute('aria-hidden', isHidden ? 'true' : 'false');
+        });
+      }
+      heroTabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var id = btn.getAttribute('data-hero-tab');
+          activateHeroTab(id);
+          dl.push({ event: 'lp_hero_tab_switched', tab: id });
+        });
+      });
 
-  {{ partial "components/accordion.html" . }}
+      // 2. Dashboard spotlight tabs
+      var dashTabs = document.querySelectorAll('[data-dash-tab]');
+      var dashPanels = document.querySelectorAll('[data-dash-panel]');
+      dashTabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var id = btn.getAttribute('data-dash-tab');
+          dashTabs.forEach(function (b) {
+            var active = b.getAttribute('data-dash-tab') === id;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          dashPanels.forEach(function (p) {
+            var isHidden = p.getAttribute('data-dash-panel') !== id;
+            p.classList.toggle('is-hidden', isHidden);
+            p.setAttribute('aria-hidden', isHidden ? 'true' : 'false');
+          });
+          dl.push({ event: 'lp_dashboard_tab_switched', tab: id });
+        });
+      });
 
-  {{ partial "call-to-action.html" . }}
+      // 3. Dynamic Google Ads message-match (?intent= or automatic utm_term keyword matching)
+      var intentsEl = document.getElementById('lp-hero-intents');
+      if (intentsEl) {
+        try {
+          var intents = JSON.parse(intentsEl.textContent || '{}');
+          var params = new URLSearchParams(window.location.search);
+          var key = (params.get('intent') || '').toLowerCase();
+          if (!key) {
+            var term = (params.get('utm_term') || '').toLowerCase();
+            if (term.indexOf('ui') !== -1 || term.indexOf('dashboard') !== -1 || term.indexOf('monitor') !== -1) {
+              key = 'ui';
+            } else if (term.indexOf('migrat') !== -1 || term.indexOf('replace') !== -1) {
+              key = 'migration';
+            } else if (term.indexOf('vs') !== -1) {
+              key = 'vs';
+            } else if (term.indexOf('alternative') !== -1) {
+              key = 'alternative';
+            }
+          }
+          var match = key && intents[key];
+          if (match) {
+            var eyebrowEl = document.getElementById('lp-hero-eyebrow');
+            var titleEl = document.getElementById('lp-hero-title');
+            var subtitleEl = document.getElementById('lp-hero-subtitle');
+            if (match.badge && eyebrowEl) eyebrowEl.textContent = match.badge;
+            if (match.title && titleEl) titleEl.textContent = match.title;
+            if (match.subtitle && subtitleEl) subtitleEl.textContent = match.subtitle;
+            if (match.default_tab) activateHeroTab(match.default_tab);
+          }
+        } catch (e) {}
+      }
+
+      // 4. Mobile Quartz boilerplate expand/collapse
+      var toggleQuartz = document.querySelector('[data-toggle-quartz]');
+      var quartzBody = document.getElementById('lp-quartz-code-body');
+      if (toggleQuartz && quartzBody) {
+        toggleQuartz.addEventListener('click', function () {
+          var isHidden = quartzBody.classList.contains('hidden');
+          quartzBody.classList.toggle('hidden', !isHidden);
+          toggleQuartz.textContent = isHidden
+            ? toggleQuartz.getAttribute('data-collapse-label')
+            : toggleQuartz.getAttribute('data-expand-label');
+        });
+      }
+
+      // 5. Sticky top conversion bar once hero scrolls out of view
+      var stickyBar = document.getElementById('lp-sticky-bar');
+      var heroSection = document.getElementById('top');
+      if (stickyBar && heroSection && 'IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            var show = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+            stickyBar.classList.toggle('is-visible', show);
+          });
+        }, { threshold: 0 });
+        obs.observe(heroSection);
+      }
+
+      // 6. Copy buttons (Maven snippet + AI Migration Prompt)
+      document.querySelectorAll('[data-copy-text]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var text = btn.getAttribute('data-copy-text') || '';
+          var kind = btn.getAttribute('data-copy-kind') || 'snippet';
+          var copiedLabel = btn.getAttribute('data-copied-label') || 'Copied!';
+          var labelSpan = btn.querySelector('span') || btn;
+          var original = labelSpan.textContent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              btn.classList.add('is-copied');
+              labelSpan.textContent = copiedLabel;
+              setTimeout(function () {
+                btn.classList.remove('is-copied');
+                labelSpan.textContent = original;
+              }, 2200);
+            });
+          }
+          dl.push({
+            event: kind === 'ai-migration-prompt' ? 'ai_migration_prompt_copied' : 'code_snippet_copied',
+            snippet: kind
+          });
+        });
+      });
+
+      // 7. Mobile "Send guide to work email" share helper
+      document.querySelectorAll('[data-share-guide]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var shareUrl = window.location.origin + window.location.pathname;
+          var title = document.title;
+          dl.push({ event: 'mobile_share_clicked' });
+          if (navigator.share) {
+            navigator.share({ title: title, text: title, url: shareUrl }).catch(function () {});
+          } else {
+            window.location.href = 'mailto:?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(shareUrl);
+          }
+        });
+      });
+
+      // 8. Tooltip tap toggle + tracking on comparison table rows
+      document.querySelectorAll('#comparison .pricing-tip').forEach(function (tip) {
+        tip.addEventListener('click', function (e) {
+          if (e.target.closest('a')) return;
+          var wasOpen = tip.classList.contains('is-open');
+          document.querySelectorAll('#comparison .pricing-tip.is-open').forEach(function (other) {
+            other.classList.remove('is-open');
+          });
+          if (!wasOpen) {
+            tip.classList.add('is-open');
+            dl.push({ event: 'pricing_tooltip_opened', item: (tip.getAttribute('aria-label') || '').split('.')[0] });
+          }
+        });
+      });
+
+      // 9. Smooth in-page anchor jumps (preserves ?utm_... query string despite <base href>)
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var hash = a.getAttribute('href');
+          if (!hash || hash.length < 2) return;
+          var target = document.getElementById(hash.slice(1));
+          if (!target) return;
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          try {
+            history.replaceState(null, '', window.location.pathname + window.location.search + hash);
+          } catch (err) {}
+        });
+      });
+
+      // 10. Track every Free, Pro, and Tour CTA across the page
+      document.querySelectorAll('[data-cta="free"]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          dl.push({ event: 'cta_start_free_clicked', location: el.getAttribute('data-cta-loc') || 'page' });
+        });
+      });
+      document.querySelectorAll('[data-cta="pro"]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          dl.push({ event: 'cta_start_pro_clicked', location: el.getAttribute('data-cta-loc') || 'page' });
+        });
+      });
+      document.querySelectorAll('[data-tour-link]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          dl.push({ event: 'demo_tour_clicked', location: el.getAttribute('data-tour-link') || 'page' });
+        });
+      });
+      document.querySelectorAll('[data-mcp-install]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          dl.push({ event: 'docs_mcp_install_clicked', client: el.getAttribute('data-mcp-install') });
+        });
+      });
+
+      // 11. Live latest OSS version lookup for Maven snippet (falls back to static front-matter version)
+      var coordEl = document.getElementById('lp-maven-coord');
+      var mavenBtn = document.getElementById('lp-maven-copy-btn');
+      if (coordEl && mavenBtn && window.fetch) {
+        fetch('https://api.jobrunr.io/api/version/jobrunr/latest')
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            var v = data && data.latestVersion;
+            if (!v || !/^[0-9]+\.[0-9]+\.[0-9]+/.test(v)) return;
+            coordEl.textContent = coordEl.textContent.replace(/:[0-9]+\.[0-9]+\.[0-9]+[^\s]*/, ':' + v);
+            var cur = mavenBtn.getAttribute('data-copy-text') || '';
+            mavenBtn.setAttribute('data-copy-text', cur.replace(/<version>[^<]+<\/version>/, '<version>' + v + '</version>'));
+          })
+          .catch(function () {});
+      }
+    })();
+  </script>
 {{ end }}

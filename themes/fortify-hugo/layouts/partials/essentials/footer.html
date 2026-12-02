@@ -1,3 +1,41 @@
+{{ if .Params.minimal_nav }}
+<footer class="border-t border-border bg-light py-10">
+  <div class="container">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+      <div>
+        <a class="navbar-brand inline-block mb-3" href="#top" aria-label="JobRunr">
+          {{ partial "logo" }}
+        </a>
+        <p class="max-w-md text-sm text-text">
+          {{ site.Params.footer_description | markdownify }}
+        </p>
+        {{ $shieldLoading := (resources.Get "images/shield-loading.svg").RelPermalink }}
+        <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs" id="uptime-kuma-status" data-fallback-img="{{ (resources.Get "images/shield-down.svg").RelPermalink }}">
+          <a href="https://status.jobrunr.io/status/jobrunr" class="inline-flex items-center gap-1.5" target="_blank" rel="noopener"><img class="inline-block" alt="Carbon Intensity API status" src="{{ $shieldLoading }}" data-badge="https://status.jobrunr.io/api/badge/4/status"/> Carbon Intensity API</a>
+          <a href="https://status.jobrunr.io/status/jobrunr" class="inline-flex items-center gap-1.5" target="_blank" rel="noopener"><img class="inline-block" alt="JobRunr Pro Maven Repo status" src="{{ $shieldLoading }}" data-badge="https://status.jobrunr.io/api/badge/2/status"/> JobRunr Pro Maven Repo</a>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-4 lg:items-end">
+        <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+          {{ range site.Menus.footer_02 }}
+            <li>
+              <a class="font-medium text-text-dark transition hover:text-tertiary" href="{{ partial "lang-url.html" .URL }}">{{ .Name }}</a>
+            </li>
+          {{ end }}
+        </ul>
+        <div class="flex flex-wrap items-center gap-6">
+          {{ partial "essentials/language-switcher.html" . }}
+          <div class="copyright text-sm text-text">
+            {{ site.Params.copyright | markdownify }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script> (function() { var img = new Image(); var url = encodeURIComponent(window.location.href); var ref = encodeURIComponent(document.referrer); img.src = "https://ping.jobrunr.io/pixel.php?url=" + url + "&ref=" + ref; })(); </script>
+</footer>
+{{ else }}
 <footer class="bg-light py-16 xl:py-28">
   <div class="container" data-aos="fade-up-sm">
     <div class="row gy-5 justify-between lg:g-4">
@@ -94,3 +132,4 @@
   </div>
   <script> (function() { var img = new Image(); var url = encodeURIComponent(window.location.href); var ref = encodeURIComponent(document.referrer); img.src = "https://ping.jobrunr.io/pixel.php?url=" + url + "&ref=" + ref; })(); </script>
 </footer>
+{{ end }}

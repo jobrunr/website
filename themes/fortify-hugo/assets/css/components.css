@@ -202,3 +202,41 @@
 .pricing-tip.is-open .pricing-tip-bubble {
   @apply pointer-events-auto visible opacity-100;
 }
+
+/* Comparison landing page controls (why-jobrunr/single.html).
+   Named classes keep JS-toggled states visible to Tailwind class detection. */
+.lp-sticky-bar {
+  @apply pointer-events-none fixed inset-x-0 top-0 z-30 -translate-y-full border-b border-border bg-white/95 py-2.5 opacity-0 shadow-sm backdrop-blur transition-all duration-200;
+}
+
+.lp-sticky-bar.is-visible {
+  @apply pointer-events-auto translate-y-0 opacity-100;
+}
+
+.lp-tab-btn {
+  @apply cursor-pointer rounded-lg border border-transparent px-3.5 py-2 text-sm font-medium text-text transition-colors hover:text-text-dark;
+}
+
+.lp-tab-btn.is-active {
+  @apply border-border bg-white text-tertiary shadow-xs;
+}
+
+.lp-panel-stack {
+  @apply grid;
+}
+
+.lp-tab-panel {
+  @apply col-start-1 row-start-1 min-w-0 visible opacity-100;
+}
+
+.lp-tab-panel.is-hidden {
+  @apply pointer-events-none invisible opacity-0;
+}
+
+.lp-copy-btn {
+  @apply inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-border bg-white px-3 py-1.5 text-xs font-semibold text-text-dark transition-colors hover:border-tertiary hover:text-tertiary;
+}
+
+.lp-copy-btn.is-copied {
+  @apply border-green-600 bg-green-50 text-green-700;
+}

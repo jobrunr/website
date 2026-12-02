@@ -17,10 +17,4 @@ hero:
       title: "Community & OSS Support"
       description: "For questions about the open-source JobRunr, please use <a href='https://github.com/jobrunr/jobrunr/discussions'>GitHub Discussions</a>. Your question may already be answered there."
 
-
-# Faq
-accordion:
-  title: "Frequently asked questions"
-  subtitle: "FAQ"
-  description: "Your Trusted Partner in Data Protection with Cutting-Edge <br> Solutions for Comprehensive Data Security."
 ---

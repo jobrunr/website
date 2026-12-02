@@ -1,0 +1,11 @@
+# Hugo's default security.exec.allow list does not include "tailwindcss", so
+# css.TailwindCSS is denied. See https://gohugo.io/functions/css/tailwindcss/
+[exec]
+allow = [
+  '^(dart-)?sass$',
+  '^go$',
+  '^git$',
+  '^node$',
+  '^postcss$',
+  '^tailwindcss$',
+]
