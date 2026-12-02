@@ -117,7 +117,7 @@ dashboard:
   title: "¿Buscas una UI para Quartz Scheduler? JobRunr la trae de serie."
   paragraphs:
     - "Busca una UI para Quartz Scheduler y acabarás en proyectos de la comunidad abandonados. Quartz no incluye ninguna interfaz, obligando a los equipos a consultar las tablas QRTZ_ a mano para saber qué jobs fallaron."
-    - "JobRunr incorpora un dashboard en tiempo real desde el primer minuto. Inspecciona cada job encolado, programado, completado o fallido, revisa el stack trace completo y vuelve a encolar fallos con un clic."
+    - "JobRunr incorpora un dashboard en tiempo real desde el primer minuto. Inspecciona cada job encolado, planificado, completado o fallido, revisa el stack trace completo y vuelve a encolar fallos con un clic."
   image_overlay: "Probar demo interactiva"
   tabs:
     - id: "enqueued"
@@ -131,7 +131,7 @@ dashboard:
       path: "localhost:8000/dashboard/jobs?state=FAILED"
       image: "/documentation/failed-job.webp"
       alt: "Dashboard de JobRunr mostrando el stack trace de un job fallido"
-      caption: "10 reintentos automáticos con back-off exponencial, stack trace completo y reencolado en un clic."
+      caption: "10 reintentos automáticos con backoff exponencial, stack trace completo y reencolado en un clic."
     - id: "recurring"
       label: "Jobs Cron Recurrentes"
       path: "localhost:8000/dashboard/recurring-jobs"
@@ -212,7 +212,7 @@ comparison:
       competitor: "Ninguno (solo repositorios comunitarios)"
       tip: "Incluido tanto en JobRunr OSS como en Pro. Visualiza jobs encolados, en curso, completados y fallidos, con stack traces y reencolado en un clic."
     - feature: "Reintentos automáticos"
-      jobrunr: "10 reintentos con back-off exponencial"
+      jobrunr: "10 reintentos con backoff exponencial"
       competitor: "Lógica manual que programas tú"
       tip: "Configurable por job mediante @Job(retries = N) o de forma global."
     - feature: "Clustering distribuido"
@@ -313,7 +313,7 @@ choose:
       - "Quieres visibilidad inmediata sobre jobs encolados, lentos y fallidos sin construir una UI interna."
       - "La contención de bloqueos en `QRTZ_LOCKS` frena tu base de datos o limita el rendimiento."
       - "Despliegas múltiples pods en Kubernetes y buscas coordinación distribuida sin configuración."
-      - "Tu equipo necesita colas con prioridad, batches atómicos, encadenamiento de jobs o soporte comercial."
+      - "Tu equipo necesita colas de prioridad, batches atómicos, encadenamiento de jobs o soporte comercial."
 
 pricing:
   title: "Coste transparente en ambos lados"
@@ -321,7 +321,7 @@ pricing:
   competitor_card:
     title: "Quartz Scheduler"
     price_tag: "0 € licencia · Coste de ingeniería interno"
-    text: "Gratis bajo Apache 2.0. Todo lo que lo rodea lo construyes y mantienes tú: UI de monitorización, reintentos con back-off, herramientas de reencolado, ajuste de bloqueos y alertas."
+    text: "Gratis bajo Apache 2.0. Todo lo que lo rodea lo construyes y mantienes tú: UI de monitorización, reintentos con backoff, herramientas de reencolado, ajuste de bloqueos y alertas."
   jobrunr_card:
     title: "JobRunr OSS y JobRunr Pro"
     tiers:
@@ -365,12 +365,12 @@ benchmark:
 accordion:
   subtitle: "FAQ"
   title: "Preguntas habituales antes de migrar desde Quartz"
-  description: "Respuestas técnicas y de licencia directas, sin filtro comercial."
+  description: "Respuestas técnicas y de licencia directas, sin rodeos comerciales."
   list:
     - title: "¿Pueden JobRunr y Quartz ejecutarse en paralelo en la misma aplicación?"
       description: "Sí. JobRunr utiliza sus propias 5 tablas y sus propios hilos de trabajo, sin compartir estado con las 11 tablas `QRTZ_` de Quartz. La mayoría de los equipos añaden JobRunr junto a Quartz en una tarde y migran sus jobs gradualmente."
     - title: "¿JobRunr OSS es realmente gratis para aplicaciones comerciales en producción?"
-      description: "Sí. JobRunr OSS se publica bajo licencia LGPL 3.0, que permite enlazar y ejecutar la librería Maven o Gradle sin modificar dentro de software empresarial propietario sin coste alguno. [JobRunr Pro](/es/pro/) es la edición comercial para equipos que necesitan colas con prioridad, workflows, batches, SSO o SLA empresarial."
+      description: "Sí. JobRunr OSS se publica bajo licencia LGPL 3.0, que permite enlazar y ejecutar la librería Maven o Gradle sin modificar dentro de software empresarial propietario sin coste alguno. [JobRunr Pro](/es/pro/) es la edición comercial para equipos que necesitan colas de prioridad, workflows, batches, SSO o SLA empresarial."
     - title: "¿Cómo se compara JobRunr con ShedLock, Spring @Scheduled o db-scheduler?"
       description: "Spring `@Scheduled` con ShedLock solo evita que un cron se ejecute dos veces a la vez, pero no ofrece cola persistente fire-and-forget, reintentos exponenciales ni dashboard. `db-scheduler` cubre polling SQL básico, mientras que JobRunr aporta serialización de lambdas, dashboard en tiempo real de serie, virtual threads en JDK 21 y evolución directa a JobRunr Pro."
     - title: "¿Necesito Redis, RabbitMQ o Kafka para usar JobRunr?"
@@ -378,7 +378,7 @@ accordion:
     - title: "¿Funciona JobRunr con Spring Boot, Quarkus y Micronaut?"
       description: "Sí. Mantenemos starters oficiales para Spring Boot, Quarkus y Micronaut con soporte nativo para GraalVM, inyectando tus beans directamente en las lambdas programadas."
     - title: "¿Qué ocurre cuando un job lanza una excepción?"
-      description: "JobRunr registra el stack trace completo en el dashboard y reintenta el job automáticamente hasta 10 veces con back-off exponencial. Si persiste el fallo, puedes reencolarlo con un clic tras corregir el problema."
+      description: "JobRunr registra el stack trace completo en el dashboard y reintenta el job automáticamente hasta 10 veces con backoff exponencial. Si persiste el fallo, puedes reencolarlo con un clic tras corregir el problema."
     - title: "¿Qué cuenta como un clúster de producción en el precio de JobRunr Pro?"
       description: "JobRunr Pro cuesta 850 €/mes o 9.000 €/año por clúster de producción (y 1.200 €/año para startups elegibles de menos de 10 personas). Un clúster cubre ilimitados microservicios conectados a una misma base de datos de JobRunr en producción. Desarrollo, CI y staging son gratis. Más detalles en la [página de precios](/es/pricing/)."
 

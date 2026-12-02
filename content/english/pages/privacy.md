@@ -82,6 +82,9 @@ Purpose: These Cookies identify if users have accepted the use of cookies on the
 **Functionality Cookies** (Type: Persistent Cookies, administered by: Us)<br/>
 Purpose: These Cookies allow us to remember choices You make when You use the Website, such as remembering your login details or language preference. The purpose of these Cookies is to provide You with a more personal experience and to avoid You having to re-enter your preferences every time You use the Website.
 
+**Visitor Recognition Cookie** (Type: Persistent Cookie, administered by: Us)<br/>
+Purpose: This Cookie (jr_vid) holds a random identifier for Your browser, so We can see which pages of the Website and the documentation were visited from the same browser and which code examples were selected or copied. On its own it does not identify You. When You submit a form on the Website, or click a link in an email We sent You, We link the identifier to the details You gave Us or to Your contact record, including earlier visits from the same browser. We do not use fingerprinting and do not share this identifier with third parties.
+
 For more information about the cookies we use and your choices regarding cookies, please visit our Cookies Policy or the Cookies section of our Privacy Policy.
 
 ### Use of Your Personal Data
