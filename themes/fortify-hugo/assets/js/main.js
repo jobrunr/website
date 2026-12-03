@@ -3,7 +3,22 @@
   "use strict";
 
   // ########################## AOS ##########################
+  // Above the fold, no scroll animation: blocks in the first screen (plus a
+  // quarter screen below it) show immediately, so the page never looks like it
+  // ends at the fold. Anything further down still fades in on scroll.
+  // Opt out per element with data-aos-keep.
+  function revealAboveFold() {
+    var fold = window.innerHeight * 1.25;
+    document.querySelectorAll("[data-aos]:not([data-aos-keep])").forEach(function (el) {
+      if (el.getBoundingClientRect().top < fold) {
+        el.removeAttribute("data-aos");
+        el.classList.add("aos-animate");
+      }
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
+    revealAboveFold();
     AOS.init({
       once: true,
     });
