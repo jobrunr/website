@@ -4,7 +4,7 @@ description: "JobRunr 9.1.0 parses JobLambdas with the JDK 25+ Class-File API so
 image: "/blog/thubm-jr-v-910.webp"
 date: 2026-12-04T10:00:00+01:00
 author: "Nicholas D'hondt"
-draft: true
+draft: false
 tags:
   - blog
   - release
