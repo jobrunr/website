@@ -4,12 +4,12 @@ title: "Privacy Policy"
 meta_title: "Privacy Policy"
 # meta description
 description: "Read all about our Privacy Policy."
-updated: "Updated: Nov 4, 2025"
+updated: "Updated: Dec 8, 2026"
 # save as draft
 draft: false
 ---
 ---
-_Last updated at November 5, 2025_
+_Last updated at December 8, 2026_
 
 This Privacy Policy describes Our policies and procedures on the collection, use and disclosure of Your information when You use the Service and tells You about Your privacy rights and how the law protects You.
 
@@ -85,7 +85,7 @@ Purpose: These Cookies allow us to remember choices You make when You use the We
 **Visitor Recognition Cookie** (Type: Persistent Cookie, administered by: Us)<br/>
 Purpose: This Cookie (jr_vid) holds a random identifier for Your browser, so We can see which pages of the Website and the documentation were visited from the same browser and which code examples were selected or copied. On its own it does not identify You. When You submit a form on the Website, or click a link in an email We sent You, We link the identifier to the details You gave Us or to Your contact record, including earlier visits from the same browser. We do not use fingerprinting and do not share this identifier with third parties.
 
-For more information about the cookies we use and your choices regarding cookies, please visit our Cookies Policy or the Cookies section of our Privacy Policy.
+For the full list of cookies and similar technologies on the Website, who sets them, how long they last and how You can switch them off, see our [Cookie Policy](/en/cookies/).
 
 ### Use of Your Personal Data
 The Company may use Personal Data for the following purposes:

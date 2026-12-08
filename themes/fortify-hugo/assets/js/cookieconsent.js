@@ -15,9 +15,11 @@ window.addEventListener("load", () => {
     "content": spanish ? {
       "message": "Este sitio web utiliza cookies para ofrecerte la mejor experiencia.",
       "dismiss": "¡Entendido!",
-      "link": "Más información sobre las cookies"
+      "link": "Más información sobre las cookies",
+      "href": "/en/cookies/"
     } : {
-      "link": "Learn more about cookies"
+      "link": "Learn more about cookies",
+      "href": "/en/cookies/"
     }
   });
 });
