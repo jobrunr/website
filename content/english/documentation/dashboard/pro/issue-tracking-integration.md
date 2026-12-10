@@ -13,7 +13,6 @@ menu:
     weight: 60
 aliases: ["/documentation/pro/issuetracking-integration"]
 ---
-{{< trial-button >}}
 
 Some jobs may fail due to downtime of an external system, some unforeseen circumstances or perhaps due to a bug.
 
@@ -47,7 +46,4 @@ jobrunr.dashboard.integrations.issue-tracking.jira.issue-type=10007
 <figcaption>This configuration shows how to integrate JobRunr with Jira.</figcaption>
 </figure>
 
-
 > Is your issue tracking software not included? [Contact us](/en/contact) and we'll see what we can work out.
-
-{{< trial-button >}}

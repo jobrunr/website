@@ -13,7 +13,6 @@ menu:
     weight: 140
 aliases: ["/documentation/pro/database-fault-tolerance"]
 ---
-{{< trial-button >}}
 
 JobRunr by defaults stops completely if the SQL/NoSQL database goes down and there is a reason for this - JobRunr namely uses your database for a lot of things:
 - Master node election for the `BackgroundJobServer`
@@ -65,5 +64,3 @@ jobrunr:
 ```
 {{< /codetab >}}
 {{< /codetabs >}}
-
-{{< trial-button >}}

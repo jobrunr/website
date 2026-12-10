@@ -13,7 +13,6 @@ menu:
     weight: 50
 aliases: ["/documentation/pro/real-time-scheduling"]
 ---
-{{< trial-button >}}
 
 Do your jobs need to run some jobs on an exact moment? JobRunr Pro will do realtime enqueueing out-of-the-box!
 

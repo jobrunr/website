@@ -193,3 +193,9 @@ step_of: "Step {{ .current }} of {{ .total }}"
 start_using_pro_excl: "Start using JobRunr Pro!"
 start_using_pro: "Start using JobRunr Pro"
 pro_cta_title: "This one needs JobRunr Pro"
+
+# Docs trial CTA (partials/documentation/trial-cta.html)
+docs_trial_cta_title: "Try this feature with JobRunr Pro"
+docs_trial_cta_title_enterprise: "Try this feature with JobRunr Pro Enterprise"
+docs_trial_cta_text: "Request a free 30-day trial license and test it on your own jobs."
+docs_trial_cta_button: "Start your free trial"

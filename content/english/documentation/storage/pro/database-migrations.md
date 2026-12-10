@@ -13,7 +13,6 @@ menu:
     weight: 150
 aliases: ["/documentation/pro/database-migrations"]
 ---
-{{< trial-button >}}
 
 JobRunr will by default perform all database related migrations automatically for you. This page gives more options in case you need/want more control over how database migrations are executed.
 
@@ -73,7 +72,3 @@ java -cp jobrunr-{{< param "JobRunrVersion" >}}.jar org.jobrunr.storage.sql.comm
 ```
 
 This will generate all database related scripts and allows you to manually setup and update your database.
-
-<br>
-
-{{< trial-button >}}

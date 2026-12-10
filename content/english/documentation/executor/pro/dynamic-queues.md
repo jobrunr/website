@@ -13,7 +13,6 @@ menu:
     weight: 50
 aliases: ["/documentation/pro/dynamic-queues"]
 ---
-{{< trial-button >}}
 
 Are you running a multi-tenant application? Or do you have diverse types of jobs where certain types of jobs could potentially trigger peak workloads? Use JobRunr's built-in dynamic queues to make sure that there is some fair-use and all jobs get a fair amount of resources!
 
@@ -25,7 +24,6 @@ Are you running a multi-tenant application? Or do you have diverse types of jobs
 ## Example use cases
 - In a **multi-tenant application** where each tenant can initiate their own jobs, JobRunr ensures fair-use processing. Regardless of whether one tenant generates millions of jobs, the system guarantees that jobs from other tenants are also duly processed.
 - In a **diverse workload environment**, certain jobs, such as mass mailings, could potentially trigger surges by generating millions of subsidiary child jobs that require processing. However, it's crucial that other types of jobs remain unaffected by these spikes and continue to be processed smoothly.
-
 
 ## Load-balancing types
 JobRunr supports four different types of load-balancing:
@@ -72,7 +70,6 @@ jobrunr.jobs.dynamic-queue.round-robin.label-prefix=tenant:
 jobrunr.jobs.dynamic-queue.round-robin.title=Tenants
 ```
 </figure>
-
 
 ### Weighted round robin dynamic queues
 
@@ -205,7 +202,6 @@ public void runBackgroundWork(String tenant, int index) {
 <figcaption>We can use the @Job annotation and note how we re-use the previously configured label prefix 'tenant:'.<br/>This can be done both hardcoded or dynamic by means of a placeholder in the label, like in this example.</figcaption>
 </figure>
 
-
 __Using the `JobBuilder` pattern__:
 
 If you prefer the `JobBuilder` pattern, this is also really easy:
@@ -221,5 +217,3 @@ jobScheduler.create(aJob()
 </figure>
 
 <br/>
-
-{{< trial-button >}}

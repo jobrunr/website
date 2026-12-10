@@ -13,7 +13,6 @@ menu:
     weight: 90
 aliases: ["/documentation/pro/custom-delete-policy"]
 ---
-{{< trial-button >}}
 
 Do you have a recurring job that triggers every 5 minutes and only does a small check to see whether something needs to be processed? 95% of the time there is probably nothing to do and the job succeeds immediately. But, all these recurring jobs fill up your JobRunr Dashboard (a huge amount of succeeded and deleted jobs) and also fill up your database. 
 
@@ -68,5 +67,3 @@ jobScheduler.create(aJob()
         .withJobLambda(() -> System.out.println("This job will move to the deleted state after 1 hour if it succeeded and after 8 hours if it failed."));
 ```
 </figure>
-
-{{< trial-button >}}

@@ -13,7 +13,6 @@ menu:
     weight: 60
 aliases: ["/documentation/pro/job-chaining"]
 ---
-{{< trial-button >}}
 
 JobRunr's job chaining and workflow capabilities enhance software development efficiency by enabling logical task sequencing and complex workflow management. This setup ensures tasks execute in order, maintaining data integrity and operational consistency, especially when subsequent processes depend on earlier outcomes. The Pro version offers advanced controls and insights, further optimizing performance and providing you with an instant overview of your business process.
 
@@ -148,5 +147,3 @@ public void notifyViaSlack(JobContext context) {
 - once the first job either succeeds or fails, JobRunr will look for the relevant job to enqueue and process.
 
 > Note: you shouldn't expect `notifyViaSlack` to be the exact first job executed by JobRunr after `createArchive`. The reason being that JobRunr runs tasks in the order they are `ENQUEUED` (unless [priorities]({{< ref "documentation/executor/pro/priority-queues" >}}) are involved).
-
-{{< trial-button >}}

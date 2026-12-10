@@ -13,7 +13,6 @@ menu:
     weight: 85
 aliases: ["/documentation/pro/results"]
 ---
-{{< trial-button >}}
 
 If your job returns a result, JobRunr serializes it and stores it via the `StorageProvider` in the database of your choice.
 
@@ -32,7 +31,6 @@ WeatherPrediction getWeatherPrediction(UUID cityId) {
     if(jobResult.isAvailable()) return jobResult.getResult();
     throw new BackOffException(Instant.now().plus(jobResult.backoffPeriod()));
 }
-
 
 ```
 <figcaption>This fetches the result of the job if it is available. If it is not yet available, JobRunr gives an estimate on when it will be available and prevent unnecessary load on the database.</figcaption>
@@ -93,5 +91,3 @@ public class WeatherPredictionRequestHandler implements JobResultRequestHandler<
 </figure>
 
 > __Important:__ a Job can only have one result. When a `SUCCEEDED` job with a Job Result is retried, only the last result is kept.
-
-{{< trial-button >}}

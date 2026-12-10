@@ -13,8 +13,6 @@ menu:
 aliases: ["/documentation/pro/sso-authentication"]
 ---
 
-{{< trial-button >}}
-
 JobRunr Pro Enterprise comes with out-of-the-box Single Sign On (SSO) support and adds the possibility to protect the dashboard from prying eyes. Using the OpenId Connect Integration, you can decide which users have access and has fine grained authorization rules that be used for role based access control, e.g., readOnly, allowAll, ...
 
 Please consult our [Secure your JobRunr Dashboard with your OpenID Provider](/en/guides/authentication/openid-authentication/) guide to get started with JobRunr Pro and your OpenID provider of choice.

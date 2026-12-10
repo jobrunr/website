@@ -13,7 +13,6 @@ menu:
     weight: 40
 aliases: ["/documentation/pro/instant-job-processing"]
 ---
-{{< trial-button >}}
 
 JobRunr Pro achieves instant job processing by notifying all JobRunr Pro nodes at the moment a job is enqueued. This means that background job servers are immediately notified of possible new work that can be onboarded, allowing the job to move from enqueued to processing as soon as it is saved into the database---provided that the queue is not full.
 

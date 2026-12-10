@@ -13,7 +13,6 @@ menu:
     weight: 65
 aliases: ["/documentation/pro/mutexes"]
 ---
-{{< trial-button >}}
 
 A `mutex` is a mutually exclusive flag. It acts as a gate keeper to a resource allowing only one `Job` to use it and postpones all others jobs using the same `mutex`.
 
@@ -68,7 +67,6 @@ public void scanForViruses(String file) {
     BackgroundJob.enqueue(() -> osSpecificVirusScan("MACOS", file));
 }
 
-
 @Job(mutex = "virus-scanner/%0")
 public void osSpecificVirusScan(String os, String file) {
     System.out.println(String.format("This will result in a mutex virus-scanner/%0", os));
@@ -77,9 +75,5 @@ public void osSpecificVirusScan(String os, String file) {
 <figcaption>Even if we would have 100 worker threads and over 1000 files in the given folder, only 3 jobs would be processed in parallel as the mutex makes sure the virus scanner is only processing one file at the same time per OS</figcaption>
 </figure>
 
-
-
 ## Configuration
 Mutexes don't require any configuration.
-
-{{< trial-button >}}

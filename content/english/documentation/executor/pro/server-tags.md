@@ -13,7 +13,6 @@ menu:
     weight: 55
 aliases: ["/documentation/pro/server-tags"]
 ---
-{{< trial-button >}}
 
 Do you have some jobs that can only be run on certain servers (e.g. jobs tied to a specific OS like Linux, Max and Windows)? Or do you want to run a job only on the server that created the job? JobRunr has you covered with Server Tags! You can pin the execution of a job on the server of your choice.
 
@@ -79,5 +78,3 @@ JobRunrPro
 
 ### Spring configuration
 For the Spring configuration, you can use the `jobrunr.background-job-server.tags` property to set the different server tags.
-
-{{< trial-button >}}

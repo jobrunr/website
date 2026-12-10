@@ -13,7 +13,6 @@ menu:
     weight: 55
 aliases: ["/documentation/pro/batches"]
 ---
-{{< trial-button >}}
 
 Batches allow you to create a bunch of background jobs atomically. This means that if there was an exception during the creation of background jobs, none of them will be processed. Consider you want to send 1000 emails to your clients, and they really want to receive these emails. Here is the old way:
 
@@ -62,7 +61,6 @@ public class NewsletterService {
 - All the child jobs (`mailService.send(UUID userId, String mailTemplateKey)`) are not saved using the `ENQUEUED` state but they are saved in the `AWAITING` state.
 - In case of an exception while enqueueing all the jobs to send emails to the different users, the `sendEmailToEachSubscriber` (which is the parent job) will retry also automatically thanks to the `RetryFilter`. However, it will first delete all child jobs which are in the `AWAITING` state, thus preventing the possibility to send emails twice.
 - When the parent job (`newsletterService.sendEmailToEachSubscriber()`) has completed successfully, all child jobs will be updated to the `ENQUEUED` state and they will start processing.
-
 
 > To make batches work, it is important that you first schedule a parent job (in this case `BackgroundJob.startBatch(this::sendEmailToEachSubscriber)`) and that you only then schedule the child jobs in __a different method__.
 
@@ -237,5 +235,3 @@ Thanks to the Pro dashboard’s advanced search, you can easily filter batch job
 ![](/documentation/jobrunr-pro-batch-details.webp "Follow up on your batch jobs thanks to the enhanced job details of a batch job")
 
 ![](/documentation/jobrunr-pro-batch-details-processing.webp "The processing tab within a batch job shows which child jobs are being processed")
-
-{{< trial-button >}}

@@ -13,8 +13,6 @@ menu:
 aliases: ["/documentation/pro/jobrunr-pro-multi-dashboard"]
 ---
 
-{{< trial-button >}}
-
 When running multiple JobRunr clusters (i.e. different applications running on separate JobRunr tables), it becomes tedious to monitor all the different  dashboards. The _Multi-Cluster Dashboard_ is here to make this task easier. 
 
 {{< demo-callout step="4" label="Dashboard First Look" >}}
@@ -139,7 +137,6 @@ That's it! As soon as the above cluster has booted, it'll announce itself and co
 > **Note**: if provided, the API-Key needs to be shared by both servers.
 
 > For alternative auto-discovery configuration see the API of `JobRunrDashboardWebServerConfiguration`.
-
 
 ### Authentication
 

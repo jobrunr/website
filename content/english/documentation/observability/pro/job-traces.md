@@ -11,7 +11,6 @@ menu:
     parent: observability
     weight: 40
 ---
-{{< trial-button >}}
 
 Job traces make your jobs part of your distributed traces. When a request enqueues a job, the job's execution joins the same trace, and so does every call the job makes to other services. In your tracing platform ([Jaeger](https://www.jaegertracing.io/), [Honeycomb](https://www.honeycomb.io), [New Relic](https://newrelic.com), ...) you can then follow a request from the HTTP call, through the job, to the services it calls, and see where time was spent or where it failed.
 
@@ -104,5 +103,3 @@ jobrunr.dashboard.integrations.observability.jaeger.root-url=http://localhost:16
 ![](/documentation/jobrunr-pro-jaeger-failed-job.png "Jaeger - a failed job and where it went wrong")
 
 For a complete setup across two services with Jaeger, see the [tracing guide]({{< ref "guides/advanced/observability-tracing" >}}).
-
-{{< trial-button >}}

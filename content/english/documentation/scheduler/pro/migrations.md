@@ -13,7 +13,6 @@ menu:
     weight: 75
 aliases: ["/documentation/pro/migrations"]
 ---
-{{< trial-button >}}
 
 ## Prevent JobNotFoundExceptions thanks to the JobRegressionGuard
 Are you applying some of Uncle Bob's tips and tricks from his great book **Clean Code**? It probably also means you're sometimes refactoring... but what about your existing jobs in production? Won't they break? Will you know if they break?
@@ -30,7 +29,6 @@ void validateExistingJobs() {
 ```
 <figcaption>This simple unit test will notify you if you did some refactorings that are not compatible with the jobs in production.</figcaption>
 </figure>
-
 
 ## Migrate your jobs with ease
 Do you have a lot of scheduled jobs planned in the future? And you need to do some refactoring? Just migrate your existing jobs to your new API and continue delivering working jobs with each deploy.
@@ -89,5 +87,3 @@ Updating existing jobs is possible in Spring, Micronaut and Quarkus by creating 
 </figure>
 
 > Note that the above example is just using a fraction of the API - the actual API to update jobs is much more extensive.
-
-{{< trial-button >}}

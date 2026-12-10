@@ -13,7 +13,6 @@ menu:
     weight: 45
 aliases: ["/documentation/pro/replace-jobs"]
 ---
-{{< trial-button >}}
 
 Do you need to replace an already enqueued job? Or a job that is already being processed? Thanks to the JobRunr Pro `enqueueOrReplace` and `scheduleOrReplace` you can update the existing job easily.
 
@@ -34,7 +33,6 @@ BackgroundJob.enqueueOrReplace(myId, () -> weatherService.predictWeather(cityId,
 
 > By default, JobRunr ignores jobs with an id that already exist in the JobRunr database. The reason for this is that JobRunr allows to create jobs from [JMS messages in a load-balanced environment]({{<ref "faq.md#im-listening-for-jobs-using-service-bus-messages-in-a-load-balanced-environment-and-i-want-to-schedule-jobs-only-once">}}). By ignoring a job that already exists, we're sure to run the job only once.
 
-
 ## Creating a UUID from an arbitrary string
 
 In the above example, your city id might not be a UUID but an arbitrary string that also uniquely identify the city. With JobRunr Pro you can use the method `fromIdentifier` available on `JobId`, `JobProId` and `JobProRequestId` to convert any string to a UUID.
@@ -54,9 +52,6 @@ BackgroundJob.enqueueOrReplace(jobId, () -> weatherService.predictWeather(city.n
 <figcaption>This replaces the existing background job as it uses the same uuid to create the job. The jobId is created from an arbitrary string.</figcaption>
 </figure>
 
-
 ## Important remarks
 
 1. If the previous job is in processing state, it'll be [interrupted when possible](/en/documentation/scheduler/deleting-jobs). Interruption may take up to a `pollInterval`, the behavior for any cancelled job.
-
-{{< trial-button >}}

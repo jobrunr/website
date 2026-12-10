@@ -15,8 +15,6 @@ menu:
 aliases: ["/documentation/pro/jobrunr-pro-dashboard"]
 ---
 
-{{< trial-button >}}
-
 The JobRunr Pro dashboard offers a lot of improvements that save your engineering teams a lot of time:
 - [Find any Job using the search functionality](#find-any-job-using-the-search-functionality)
 - [Save time thanks to usability improvements](#save-time-thanks-to-some-usability-improvements)
@@ -25,7 +23,6 @@ The JobRunr Pro dashboard offers a lot of improvements that save your engineerin
 - {{< badge version="enterprise" >}}JobRunr Pro Enterprise{{< /badge >}} [Restrict access using Single Sign On authentication](/en/documentation/dashboard/pro/single-sign-on)
 - {{< badge version="enterprise" >}}JobRunr Pro Enterprise{{< /badge >}} [Embed the dashboard within Spring Server](#embed-the-dashboard-within-spring-application-server)
 - {{< badge version="enterprise" >}}JobRunr Pro Enterprise{{< /badge >}} [GDPR compliant Dashboard](#gdpr-and-hipaa-compliant-dashboard)
-
 
 ## Find any job using the search functionality
 Are you processing millions of jobs? Do you need to find that one job and find out if it succeeded? JobRunr Pro has you covered - thanks to Job Search feature, available to the Pro Dashboard users.
@@ -111,5 +108,3 @@ For Quarkus, you need to prefix this with `quarkus.`.
 Is your company operating in the medical or financial world and is your dashboard showing sensitive information? Do you still want your developers to quickly resolve any bugs and provide great support? 
 
 Thanks to the GDPR / HIPAA feature, any sensitive information will not be accessible in the dashboard anymore while still providing enough information to resolve bugs and provide support in case of unexpected exceptions.
-
-{{< trial-button >}}

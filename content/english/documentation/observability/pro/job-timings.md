@@ -12,7 +12,6 @@ menu:
     weight: 30
 aliases: ["/documentation/pro/observability"]
 ---
-{{< trial-button >}}
 
 {{< demo-callout step="18" label="Metrics That Matter" >}}
 
@@ -97,5 +96,3 @@ jobrunr.jobs.metrics.micrometer-timers.labels-to-publish=customer,building
 The metrics are tagged with details of the executed job, such as the job type (`jobSignature`), the priority queue, the dynamic queue, the server name and the server tag. The same cardinality warning applies: give your background job servers a fixed name, and drop the tags you don't need in your backend, for instance with Prometheus' [`labeldrop`](https://prometheus.io/docs/prometheus/latest/configuration/configuration/).
 
 For a complete setup with Prometheus, see the [metrics guide]({{< ref "guides/advanced/observability-metrics" >}}).
-
-{{< trial-button >}}

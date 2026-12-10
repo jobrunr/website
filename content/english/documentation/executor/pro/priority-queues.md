@@ -13,7 +13,6 @@ menu:
     weight: 45
 aliases: ["/documentation/pro/priority-queues"]
 ---
-{{< trial-button >}}
 
 Are you processing millions of jobs? Do you have some high priority jobs that need to finish fast? Use JobRunr priority queues to make sure that critical jobs cut in front of already enqueued jobs.
 
@@ -52,7 +51,6 @@ public void startJobOnLowPrioQueue() {
 }
 
 ```
-
 
 ### Using the job builder
 If you are using the `JobBuilder`, queues are also really easy to use and you can even pass the queues at runtime using a variable:
@@ -98,8 +96,6 @@ jobrunr.queues.names=HighPrio, Default, LowPrio
 <figcaption>Just define the default queue name and the other queue names using your configuration.</figcaption>
 </figure>
 
-
-
 ### Framework configuration using beans
 You can also configure the Queues using beans by means of an extra bean of type `Queues`. This bean must then be passed to the `JobRunrDashboardWebServer` and the `JobScheduler`.
 
@@ -129,12 +125,8 @@ You can also configure the Queues using beans by means of an extra bean of type 
 <figcaption>Create a Queues bean with the different queues and pass it to the JobRunrDashboardWebServer and the JobScheduler</figcaption>
 </figure>
 
-
-
 ## Dashboard
 
 The Pro version of JobRunr comes with an enhanced dashboard that shows you the different queues.
 
 ![](/documentation/jobrunr-pro-enqueued.webp "Thanks to queues, we have an overview how many jobs are enqueued on the high-prio queue, standard queue and low-prio queue")
-
-{{< trial-button >}}

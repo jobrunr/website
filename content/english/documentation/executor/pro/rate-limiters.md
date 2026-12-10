@@ -12,7 +12,6 @@ menu:
     weight: 60
 aliases: ["/documentation/pro/rate-limiters"]
 ---
-{{< trial-button >}}
 
 A `rate limiter` allows to control the execution rate of `Jobs` to avoid overwhelming some resources like external APIs or databases. JobRunr provides [`mutexes`]({{< ref "documentation/executor/pro/mutexes" >}}) as a mean to only allow a single execution from a set of `Jobs` at a time. Rate limiters gives more flexibility, the amount of concurrent jobs can be configured using the `ConcurrentJobRateLimiter` or the limit may be set over a time window using `SlidingTimeWindowRateLimiter`. 
 
@@ -115,7 +114,6 @@ jobrunr:
 
 This configuration example tells JobRunr to use `SlidingTimeWindowRateLimiter` to rate limit `Jobs` whose `rateLimiter` attribute has value `my-rate-limiter` to only 2 executions every 5 seconds. This is inferred by the value of the property `2/PT5S` which follows the syntax `amount/ISO Duration`. Note that `my-rate-limiter` can be any string of your choice (limited to 128 characters), you may view it as a resource identifier.
 
-
 ## Managing rate limiters at runtime
 The configurations above are static: rate limiters are defined at startup. You may also create and delete them dynamically using the `RateLimiterManager`.
 
@@ -197,5 +195,3 @@ In other words, to remove such a rate limiter, remove it from your configuration
 Any rate limiter can be removed manually, regardless of how it was created:
 - **`RateLimiterManager`**: call `deleteRateLimiter(name)` (see [Managing rate limiters at runtime](#managing-rate-limiters-at-runtime)).
 - **Dashboard**: delete the rate limiter from the JobRunr Pro dashboard.
-
-{{< trial-button >}}
