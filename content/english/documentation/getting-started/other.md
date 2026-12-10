@@ -27,7 +27,7 @@ Lambda based scheduling is very convenient, it allows to create jobs from virtua
 
 ### JobRequest and JobRequestHandler
 
-The [`JobRequest` / `JobRequestHandler` pattern]({{< ref "documentation/scheduler#via-a-jobrequest" >}}) avoids the need to inspect lambdas altogether. A `JobRequest` is simply a data object that is serialized to JSON, while a `JobRequestHandler` is a regular service class that JobRunr uses to execute when the job runs.
+The [`JobRequest` / `JobRequestHandler` pattern]({{< ref "documentation/scheduler#jobrequests" >}}) avoids the need to inspect lambdas altogether. A `JobRequest` is simply a data object that is serialized to JSON, while a `JobRequestHandler` is a regular service class that JobRunr uses to execute when the job runs.
 
 > [!NOTE]
 > A `JobRequest` must be serializable to and from JSON with your chosen library. Keep it small: it is stored in the database for every job instance.
@@ -142,7 +142,7 @@ The configuration class initializes JobRunr once at startup and registers its co
 1. The [`StorageProvider`]({{< ref "documentation/storage" >}}) is built from the framework-managed `DataSource`. It is mandatory dependency: JobRunr uses it to persist and retrieve job state.
 2. JobRunr is initialized with the `StorageProvider` bean and a CDI-backed `JobActivator` (see the note below). Both the `BackgroundJobServer` and the [dashboard]({{< ref "documentation/dashboard" >}}) are configured, but neither is started yet (`startServerOnInit: false`); they are started from the lifecycle hooks (see below). The initialization result is wrapped in a holder bean so the objects can each be exposed individually.
 3. The [`JobScheduler`]({{< ref "documentation/scheduler#java-8-lambdas" >}}) is registered as a bean that can be injected to schedule jobs using Java 8 lambdas.
-4. The [`JobRequestScheduler`]({{< ref "documentation/scheduler#via-a-jobrequest" >}}) is registered as a bean that can be injected to schedule jobs using a `JobRequest`.
+4. The [`JobRequestScheduler`]({{< ref "documentation/scheduler#jobrequests" >}}) is registered as a bean that can be injected to schedule jobs using a `JobRequest`.
 5. The `BackgroundJobServer` is registered as a bean so it can be started and stopped from lifecycle hooks (see below).
 6. The [`JobRunrDashboardWebServer`]({{< ref "documentation/dashboard" >}}) is registered as a bean for the same reason: it was created with `startServerOnInit: false`, so it is started and stopped from the lifecycle hooks alongside the `BackgroundJobServer`.
 {{< /conum-legend >}}

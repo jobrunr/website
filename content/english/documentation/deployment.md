@@ -189,7 +189,7 @@ This breaks every pending job that points at it. The safe pattern is to keep the
 
 ### Changing a job argument class
 
-This breaks deserialization of payloads that are already persisted - adding a required field, renaming one, changing a type. This is the deployment-level reason to [keep job arguments small and simple]({{< ref "documentation/best-practices#make-job-arguments-small-and-simple" >}}): a job that takes an entity id survives refactorings that a job taking a full DTO does not.
+This breaks deserialization of payloads that are already persisted - adding a required field, renaming one, changing a type. This is the deployment-level reason to [keep job arguments small and simple]({{< ref "documentation/best-practices#keep-job-arguments-small-and-simple" >}}): a job that takes an entity id survives refactorings that a job taking a full DTO does not.
 
 > [!NOTE]
 In particular, the default `JacksonJsonMapper` (or `Jackson3JsonMapper`) configuration does not allow unknown properties deserialization. This can cause problems when different versions of your application are running in production. For example, if you add a new field to job arguments, older deployments will fail to deserialize jobs containing that field because of the setting mentioned above. Disable this setting if you're comfortable with older deployments processing jobs that contain newly added fields.

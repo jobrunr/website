@@ -40,7 +40,7 @@ All scheduled jobs will run again at their scheduled time as soon as the server 
 Recurring jobs that were missed during downtime will not be scheduled again in JobRunr OSS once your `BackgroundJobServer` is up again. **JobRunr Pro** does have a feature to schedule the jobs that were skipped during downtime.
 
 ### My recurring jobs are not running nor available in the dashboard?
-To schedule your recurring jobs, you must make sure that the code scheduling these jobs is executed on startup of your application. See the examples in [Recurring jobs]({{<ref "documentation/scheduler/recurring-jobs#registering-your-recurring-jobs">}})
+To schedule your recurring jobs, you must make sure that the code scheduling these jobs is executed on startup of your application. See the examples in [Recurring jobs]({{<ref "documentation/scheduler/recurring-jobs#important-remarks">}})
 
 ### JobRunr stops completely if the SQL/NoSQL database goes down
 JobRunr uses your database for a lot of things: 

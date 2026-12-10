@@ -19,7 +19,7 @@ The JobRunr Pro dashboard offers a lot of improvements that save your engineerin
 - [Find any Job using the search functionality](#find-any-job-using-the-search-functionality)
 - [Save time thanks to usability improvements](#save-time-thanks-to-some-usability-improvements)
 - [An improved overview page with job analytics](#an-improved-overview-page-with-job-analytics)
-- [Use custom views to save your prefills](#use-custom-views-to-save-your-previous-selections)
+- [Use custom views to save your prefills](#save-your-searches-as-custom-views)
 - {{< badge version="enterprise" >}}JobRunr Pro Enterprise{{< /badge >}} [Restrict access using Single Sign On authentication](/en/documentation/dashboard/pro/single-sign-on)
 - {{< badge version="enterprise" >}}JobRunr Pro Enterprise{{< /badge >}} [Embed the dashboard within Spring Server](#embed-the-dashboard-within-spring-application-server)
 - {{< badge version="enterprise" >}}JobRunr Pro Enterprise{{< /badge >}} [GDPR compliant Dashboard](#gdpr-and-hipaa-compliant-dashboard)

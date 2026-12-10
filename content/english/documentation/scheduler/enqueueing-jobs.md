@@ -44,7 +44,7 @@ JobId jobId = BackgroundJob.<MyService>enqueue(x -> x.doWork());
 </figure>
 
 ### Enqueueing a job using a JobRequest
-JobRunr also offers the possibility to enqueue jobs using a [JobRequest and a JobRequestHandler]({{< ref "./_index.md#via-a-jobrequest" >}}).
+JobRunr also offers the possibility to enqueue jobs using a [JobRequest and a JobRequestHandler]({{< ref "./_index.md#jobrequests" >}}).
 
 <figure>
 
