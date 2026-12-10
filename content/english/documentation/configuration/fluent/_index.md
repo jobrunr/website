@@ -109,7 +109,7 @@ __What happens here?__
   - the Fluent API is ended with the initialize method call
 - after that, jobs created in the `EnqueueingApplication` (running in JVM instance A) will automatically be processed in `ProcessingApplication` (running in JVM instance B).
 
-## Advanced Configuration
+## Advanced configuration
 
 The JobRunr configuration allows you to setup JobRunr completely to your liking:
 

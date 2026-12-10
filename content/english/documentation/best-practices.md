@@ -28,7 +28,7 @@ Consider doing this:
 public void backgroundMethod(long entityId) { }
 ```
 
-### Keep the Job Lambda simple
+### Keep the job lambda simple
  
 JobRunr needs to analyze your job using ASM and reflection. The more instructions you put inside the Job lambda, the slower the enqueueing / scheduling will be.
 

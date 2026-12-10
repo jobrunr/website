@@ -1,6 +1,6 @@
 ---
 plan: "pro"
-title: "Workflows using Job Chains"
+title: "Workflows using job chains"
 description: "Reuse existing service methods and chain jobs for cleaner code and an immediate overview of your business process"
 keywords: ["workflows", "job chains", "process workflow", "process management software", "creating workflows", "business workflow", "business workflow", "business process workflow", "workflow example", "it workflow", "example of workflow process", "workflow pro"]
 date: 2020-08-27T11:12:23+02:00
@@ -123,7 +123,7 @@ The notification will only be sent once the archive is created successfully, and
 </figcaption>
 </figure>
 
-### Getting the previous Job in the chain
+### Getting the previous job in the chain
 
 There are times where the next `Job` in the chain requires information from the previous job that was executed, for instance to retrieve [its JobResult]({{< ref "documentation/executor/pro/results" >}}).
 

@@ -1,6 +1,6 @@
 ---
 plan: "enterprise"
-title: "Multi-Cluster Dashboard"
+title: "Multi-cluster dashboard"
 description: "One Dashboard to rule them all, One Dashboard to find them, One Dashboard to bring them all and from the database bind them."
 date: 2025-02-21T13:00:00+01:00
 lastmod: 2026-12-10T00:00:00+01:00
@@ -149,7 +149,7 @@ The Multi-Cluster Dashboard supports the same [user authentication schemes]({{< 
 
 > If you configure authentication on a single-cluster dashboard and this dashboard connects to a multi-cluster dashboard, you'll need to configure an API-Key. Otherwise the requests from the multi-cluster dashboard will be rejected because unauthorized.
 
-## Working with the Multi Dashboard
+## Working with the multi-cluster dashboard
 
 By default the dashboard provides an integrated view of data from all the clusters. For instance, this allows to search without first having to find out which cluster an item is located on. If not for a few markers, the experience is almost the same as using the regular dashboard. The below gif showcases the use of the Multi-Cluster Dashboard.
 

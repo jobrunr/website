@@ -19,7 +19,7 @@ Below you can find an external audit where JobRunr is compared to some alternati
 
 > This report was created on June 19, 2020 and updated on November 07, 2025.
 
-### Solving the Real-World Pains
+### Solving the real-world pains
 
 A feature matrix is useful, but developers choose tools to solve specific, frustrating problems. Here’s how JobRunr compares to traditional schedulers like Quartz on the pains that matter.
 
@@ -28,7 +28,7 @@ A feature matrix is useful, but developers choose tools to solve specific, frust
 | When jobs fail, it's a black box. | No built-in dashboard. Requires custom-built monitoring, logging, and UI just to see what's happening. | A built-in dashboard from the first minute. You can see, monitor, and retry failed jobs with zero extra code. |
 | My scheduler is complex and fragile. | Heavy setup. Requires manual implementation for retries and manual configuration of thread pools. Jobs are complex classes. | Lightweight and simple by design. Retries are built-in. Worker threads are managed automatically. |
 | I just want to ship features faster. | Requires significant boilerplate. You must implement a `Job` interface, build `JobDetail`, and configure a `Trigger`. | A single line of code. Just use a Java 8 lambda to schedule a job in one line. This means less code, faster development, and easier maintenance. |
-### Feature Matrix
+### Feature matrix
 
 The following tables provides an overview of each approach’s features.
 

@@ -1,5 +1,5 @@
 ---
-title: "Micronaut Integration"
+title: "Micronaut integration"
 description: "JobRunr has excellent support for Micronaut thanks to the JobRunr Micronaut Integration"
 date: 2021-08-24T11:12:23+02:00
 lastmod: 2026-12-10T00:00:00+01:00
@@ -89,7 +89,7 @@ These are disabled by default so that your web application does not start proces
 ## Features
 The JobRunr Micronaut integration not only adds distributed background Job Processing to your application but also adds health endpoints and micrometer performance counters to the metrics endpoint.
 
-## Advanced Configuration
+## Advanced configuration
 Every aspect of JobRunr can be configured via the `application.yaml`. Below you will find all settings including their default value.
 
 ```yaml

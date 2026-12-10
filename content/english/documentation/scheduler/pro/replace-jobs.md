@@ -55,7 +55,7 @@ BackgroundJob.enqueueOrReplace(jobId, () -> weatherService.predictWeather(city.n
 </figure>
 
 
-## Important Remarks
+## Important remarks
 
 1. If the previous job is in processing state, it'll be [interrupted when possible](/en/documentation/scheduler/deleting-jobs). Interruption may take up to a `pollInterval`, the behavior for any cancelled job.
 

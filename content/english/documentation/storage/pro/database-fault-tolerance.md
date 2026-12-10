@@ -1,6 +1,6 @@
 ---
 plan: "pro"
-title: "Database Fault Tolerance"
+title: "Database fault tolerance"
 description: "Keep your jobs running - even in a volatile infrastructure landscape."
 keywords: ["database fault tolerance", "fault tolerance", "master node", "zombie jobs", "fault tolerance server", "availability and fault tolerance", database fault"]
 date: 2021-06-24T11:12:23+02:00
@@ -30,7 +30,7 @@ That’s why I decided that if there are too many exceptions because of the Stor
 **JobRunr Pro** increases resilience for this and pauses all job processing as soon as the StorageProvider goes down.
 It continues to monitor the database whether it comes up again and if so, automatically restarts processing on all the different `BackgroundJobServers`.
 
-### Configuring a Grace Period
+### Configuring a grace period
 
 > Available since JobRunr Pro 8.4.0.
 

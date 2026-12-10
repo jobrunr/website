@@ -110,7 +110,7 @@ public void executeSampleJob() {
 ```
 </figure>
 
-## Using an Interval
+## Using an interval
 Instead of giving a Cron expression, you can also give a duration. This will make sure that the recurring job will now be executed using a fixed interval starting as soon as the interval triggers (e.g. if your interval is `PT5M`, your first job will be enqueued after five minutes).
 
 <figure>
@@ -199,7 +199,7 @@ Recurring jobs are saved to the `StorageProvider`, so removing the code that reg
 - **`@Recurring` annotated methods**: as of JobRunr v8, removing an annotated method, or the `@Recurring` annotation from the method, also removes the corresponding recurring job from the `StorageProvider` on the next startup.
 - **Programmatically registered jobs** (`scheduleRecurrently` or `createRecurrently`): these are *not* cleaned up automatically. Deleting the code that registered one leaves the recurring job in the `StorageProvider` and it keeps scheduling jobs, and changing its id registers a second recurring job instead of renaming the first. Delete these explicitly, via the dashboard or `BackgroundJob.deleteRecurringJob(id)`.
 
-## Pause and Resume recurring jobs {.pro}
+## Pause and resume recurring jobs {.pro}
 
 Using JobRunr Pro, you can pause and resume recurring jobs from the dashboard and using the API.
 
@@ -234,7 +234,7 @@ BackgroundJob.createRecurrently(aRecurringJob()
 ```
 </figure>
 
-## Advanced CRON Expressions {.pro}
+## Advanced CRON expressions {.pro}
 
 Do you need to run recurring jobs on some special moments like the first business day of the month or the last business day of the month? JobRunr Pro has a CRON expression parser on steroids and supports your really complex schedule requirements.
 
@@ -285,7 +285,7 @@ BackgroundJob.scheduleRecurrently(Cron.lastBusinessDayOfTheMonth(10, 30), () -> 
 
 The business day variants skip weekends: if the first or last day of the month is a Saturday or Sunday, the job runs on the closest weekday within the month.
 
-## Custom Recurring Job Schedules {.pro}
+## Custom recurring job schedules {.pro}
 
 Do you have really complex recurring job schedule? Just extend the class `org.jobrunr.scheduling.custom.CustomSchedule` and implement one method where you provide the next `java.time.Instant` your job should run. For example, suppose you have a recurring job to run that needs to run once a day but can run every half hour during weekends:
 

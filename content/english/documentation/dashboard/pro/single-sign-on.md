@@ -1,6 +1,6 @@
 ---
 plan: "enterprise"
-title: "Single Sign On"
+title: "Single sign-on"
 description: "JobRunr Pro's dashboard integrates seamlessly with OpenID"
 date: 2025-10-10T10:00:00+02:00
 lastmod: 2026-12-10T00:00:00+01:00
@@ -101,11 +101,11 @@ OpenIdConnectSettings openIdConnectSettings = new OpenIdConnectSettings(
 
 Make sure to also configure your identity provider to be set up for PKCE connections. The necessary configurations vary per provider.
 
-## OpenId Connect Providers
+## OpenID Connect providers
 
 Here you can find relevant information to setup your OpenId Connect Provider.
 
-### Microsoft Azure Entra OpenId
+### Microsoft Azure Entra OpenID
 To use Microsoft Azure Entra OpenId, there are some special settings that need to configured:
 - When registering JobRunr as an application for Entra, select `Web` for platform type and use the following redirect URI: `https://<your-jobrunr-dashboard-hostname>/oidc/auth_callback`
 - Under Certificates and Secrets, on the Client Secrets tab, create a new Client Secret and be sure to copy the secret value for later

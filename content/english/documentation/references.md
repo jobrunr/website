@@ -42,7 +42,7 @@ JobRunr Pro JavaDocs are hosted on the JobRunr repository and are publicly avail
 - [`jobrunr-pro-micronaut-feature`](https://repo.jobrunr.io/javadoc/releases/org/jobrunr/jobrunr-pro-micronaut-feature/latest)
 - [`quarkus-jobrunr-pro`](https://repo.jobrunr.io/javadoc/releases/org/jobrunr/quarkus-jobrunr-pro/latest)
 
-## Releases & Changelog
+## Releases & changelog
 
 Each release is documented on GitHub with a full list of new features, improvements, and bug fixes.
 

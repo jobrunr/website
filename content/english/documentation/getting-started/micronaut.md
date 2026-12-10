@@ -1,5 +1,5 @@
 ---
-title: "Background Job Scheduling in Micronaut"
+title: "Background job scheduling in Micronaut"
 description: "Learn how to schedule fire-and-forget, delayed, and recurring background jobs in a Micronaut application using the JobRunr Micronaut integration."
 keywords: ["micronaut background jobs", "jobrunr micronaut", "micronaut job scheduler", "schedule jobs micronaut", "recurring job micronaut", "micronaut async job", "jobrunr micronaut integration"]
 date: 2026-06-16T00:00:00+02:00
@@ -29,7 +29,7 @@ This guide builds the same newsletter example as the [Java quickstart]({{< ref "
 > [!TIP]
 > The complete example project for this guide is available at [github.com/jobrunr/jobrunr-examples/micronaut-app](https://github.com/jobrunr/jobrunr-examples/tree/main/micronaut-app).
 
-## Step 1: Add the JobRunr Micronaut Integration
+## Step 1: Add the JobRunr Micronaut integration
 
 If you are starting from scratch, generate a project at [micronaut.io/launch](https://micronaut.io/launch/). Select **Micronaut Application** as the application type; HTTP server support is included by default. You can also search for the **jobrunr** feature in the launcher to have the dependency added automatically.
 

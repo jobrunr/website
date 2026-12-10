@@ -1,6 +1,6 @@
 ---
 plan: "pro"
-title: "Job Result"
+title: "Job result"
 description: "Do you need to get the result of a job? This is now easier than ever with JobRunr JobResults"
 keywords: ["enqueue", "background job", "fire and forget", "enqueue jobs in bulk", "job result", "jobresults", "return jobs", "result jobs"]
 date: 2020-09-16T11:12:23+02:00
@@ -38,8 +38,8 @@ WeatherPrediction getWeatherPrediction(UUID cityId) {
 <figcaption>This fetches the result of the job if it is available. If it is not yet available, JobRunr gives an estimate on when it will be available and prevent unnecessary load on the database.</figcaption>
 </figure>
 
-## How to return jobs from your Jobs?
-### Returning jobs from Java 8 lambdas
+## How to return results from your jobs?
+### Returning results from Java 8 lambdas
 <figure>
 
 ```java
@@ -54,7 +54,7 @@ WeatherPrediction predictWeather(UUID cityId) {
 <figcaption>As with any method, just return the result - JobRunr will serialize it so it is available from any server.</figcaption>
 </figure>
 
-### Returning jobs from JobRequest
+### Returning results from a JobRequest
 <figure>
 
 ```java

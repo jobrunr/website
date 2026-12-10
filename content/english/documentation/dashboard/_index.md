@@ -50,7 +50,7 @@ jobrunr.dashboard.port=8000
 
 > Do you want a more powerful dashboard with authentication, configurable context path or even embedded within Spring, Micronaut or Quarkus? Then have a look at the [JobRunr Pro Dashboard]({{<ref "documentation/dashboard/pro/advanced-dashboard">}})!
 
-### Changing displayed Job names
+### Changing displayed job names
 You can easily configure your job name and some job labels for the dashboard by means of the `@Job` annotation:
 <figure>
 

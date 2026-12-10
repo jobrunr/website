@@ -1,5 +1,5 @@
 ---
-title: "Quarkus Extension"
+title: "Quarkus extension"
 description: "JobRunr has excellent support for Quarkus thanks to the JobRunr Quarkus Extension"
 date: 2021-08-24T11:12:23+02:00
 lastmod: 2026-12-10T00:00:00+01:00
@@ -64,7 +64,7 @@ These are disabled by default so that your web application does not start proces
 ## Features
 The JobRunr Quarkus extension not only adds distributed background Job Processing to your application but also adds Smallrye health checks and micrometer performance counters.
 
-## Advanced Configuration
+## Advanced configuration
 Every aspect of JobRunr can be configured via the `application.properties`. Below you will find all settings including their default value.
 
 ```properties

@@ -1,6 +1,6 @@
 ---
 plan: "pro"
-title: "Priority Queues"
+title: "Priority queues"
 description: "Priority Queues will make sure your critical business processes finish on-time."
 keywords: ["priority queues", "critical business processes", "job builder", "fluent api", "framework configuration", "property file", "beans", "priority queue java", "java priority queue example"]
 date: 2020-08-27T11:12:23+02:00
@@ -54,7 +54,7 @@ public void startJobOnLowPrioQueue() {
 ```
 
 
-### Using the Job Builder
+### Using the job builder
 If you are using the `JobBuilder`, queues are also really easy to use and you can even pass the queues at runtime using a variable:
 
 ```java
@@ -70,7 +70,7 @@ public void startJobOnQueue(JobQueue jobQueue) { // JobQueue can be an enum valu
 ## Configuration
 Configuration is easy, both in the fluent api and using Spring configuration:
 
-### Fluent Api
+### Fluent API
 Using the fluent API, first specify all the queues as Strings (or string constants) and then continue the configuration as normal.
 
 <figure>

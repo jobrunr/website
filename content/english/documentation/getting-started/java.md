@@ -1,5 +1,5 @@
 ---
-title: "Background Job Scheduling in Java"
+title: "Background job scheduling in Java"
 description: "Learn how to schedule fire-and-forget, delayed, and recurring background jobs in a plain Java application using JobRunr's Fluent API."
 keywords: ["java background jobs", "java job scheduler", "schedule jobs java", "recurring job java", "java cron job", "background task java", "plain java jobrunr", "jobrunr fluent api", "java async job", "standalone jobrunr"]
 date: 2026-06-16T00:00:00+02:00

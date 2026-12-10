@@ -1,5 +1,5 @@
 ---
-title: "Carbon Aware Jobs"
+title: "Carbon aware jobs"
 description: "Use Carbon Aware Job Processing to optimize the carbon footprint when scheduling (recurring) jobs."
 drawing1: https://excalidraw.com/#json=yVa0Rvpt4dWtEKVWbq_EJ,vWq0sr45v9nCOZZjDuGzfQ
 drawing2: https://excalidraw.com/#json=KQKZ3E-3krR7TIDXVu--H,yZQDrHalLHBjgnu-U0aNew
@@ -42,7 +42,7 @@ Both delayed jobs and recurring jobs can be made carbon aware. The following sec
 1. [Configuring Carbon Aware Scheduled Jobs](#carbon-aware-scheduled-jobs)
 2. [Configuring Carbon Aware Recurring Jobs](#carbon-aware-recurring-jobs)
 
-## Carbon Aware Scheduled Jobs
+## Carbon aware scheduled jobs
 
 > For general documentation on scheduled jobs, see [Scheduled Jobs]({{< ref "documentation/scheduler/scheduling-jobs" >}}).
 
@@ -69,7 +69,7 @@ With the `JobBuilder`, it is possible to pass in an instance of `Temporal` using
 
 The following subsection details the different possibilities for creating a carbon-sepcific schedule.
 
-### Creating Carbon Aware Periods
+### Creating carbon aware periods
 
 The `CarbonAwarePeriod` class houses several utility methods to quickly create a period and add some carbon aware slack. There are two main possibilities:
 
@@ -78,13 +78,13 @@ The `CarbonAwarePeriod` class houses several utility methods to quickly create a
 
 Both methods accept the following class instances: `Instant`, `LocalDate`, `LocalDateTime` (using the system default zone ID), and `ZonedDateTime`. 
 
-## Carbon Aware Recurring Jobs
+## Carbon aware recurring jobs
 
 > For general documentation on recurring jobs, see [Recurring Jobs]({{< ref "documentation/scheduler/recurring-jobs" >}}).
 
 The following subsection details the different possibilities for creating a carbon-aware recurring job.
 
-### Creating Carbon Aware Schedule Expressions using a utility class
+### Creating carbon aware schedule expressions using a utility class
 
 The `CarbonAware` class houses several utility methods to quickly create a carbon aware schedule expression string:
 
@@ -97,7 +97,7 @@ The `CarbonAware` class houses several utility methods to quickly create a carbo
 
 > The `cron` method accepts any valid scheduleExpression string, meaning that you can use the same methods for custom schedules available in JobRunr Pro!
 
-### Creating Carbon Aware Schedule Expressions manually
+### Creating carbon aware schedule expressions manually
 
 Of course, you always have the option to add the carbon aware margin to the CRON expression string by hand. We have extended the schedule expression notation (for cron or interval recurring jobs) to accept carbon aware margins. For example, you can either rely on `using()` as shown in the above section, or just create the string yourself:
 
@@ -124,7 +124,7 @@ In the Dashboard, in the Recurring Jobs tab, you can see whether a Cron is a car
 ![](/documentation/carbon-aware-recurring-job-in-dashboard.png "Carbon aware cron info in the dashboard.")
 
 
-## ⚠️ Important Remarks
+## ⚠️ Important remarks
 
 When making use of carbon aware schedules, there are a few important things to keep in mind:
 

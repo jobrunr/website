@@ -1,6 +1,6 @@
 ---
 plan: "pro"
-title: "Database Migrations"
+title: "Database migrations"
 description: "Use Flyway or Liquibase to migrate your JobRunr related tables"
 keywords: ["database migrations", "flyway", "liquibase", "ddl", "flyway migrations", "liquibase migrations", "sql server migration", "sql migration", "flyway database migration", "migrating data from one database to another", "sql database migration", "flyway data migration", "flyway liquibase", "data migrator", "database migration flyway", "database migration java", "java database migrations"]
 date: 2021-06-24T11:12:23+02:00
@@ -19,7 +19,7 @@ JobRunr will by default perform all database related migrations automatically fo
 
 > [Unless otherwise configured](#take-full-control-over-database-migrations), JobRunr automatically handles creation/update of tables, indexes, views, etc.
 
-## Setup a custom user only for the Database Migrations
+## Setup a custom user only for the database migrations
 In JobRunr Pro, you can setup a different user that will only be used during the database setup and migrations. As soon as the migrations are done, it will not be used anymore. This user can be configured in a property or in an environment variable.
 
 To do so in Spring Boot, use the following `application.properties`:
@@ -30,7 +30,7 @@ jobrunr.database.migration.username={ddl-user-name}
 jobrunr.database.migration.password={ddl-user-password}
 ```
 
-## Take full control over Database Migrations
+## Take full control over database migrations
 
 If you are not allowed to have a user using DDL rights at runtime or if due to company policies, you cannot have JobRunr do the migrations for you, there are several options which we will discuss below. If you manually take control of your migrations, please note that new releases of JobRunr may introduce changes to the database schema. It is then up to you to make sure that all the necessary database changes are applied.
 

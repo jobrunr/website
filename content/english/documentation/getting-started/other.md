@@ -1,5 +1,5 @@
 ---
-title: "JobRunr in Other Frameworks and JVM Languages"
+title: "JobRunr in other frameworks and JVM languages"
 description: "Learn how to use JobRunr with any JVM language or frameworks that lacks an official integration, including Grails, Play Framework, Scala, and Groovy."
 keywords: ["jobrunr grails", "jobrunr scala", "jobrunr groovy", "jobrunr play framework", "jobrunr custom framework", "jobrequest jobrunr", "jobactivator jobrunr", "jobrunr unsupported frameworks", "jvm background jobs"]
 date: 2026-06-16T00:00:00+02:00
@@ -71,7 +71,7 @@ JobRunr has official integrations for Micronaut, Quarkus, and Spring Boot. These
 
 A simple start using JobRunr is by configuring the library using the Fluent API which is framework agnostic. This approach is enough for most users.
 
-### Initializing JobRunr and exposing Beans
+### Initializing JobRunr and exposing beans
 
 The example below shows how to wire up JobRunr using Jakarta EE CDI, a similar approach can be adapted for any framework that supports bean injection.
 

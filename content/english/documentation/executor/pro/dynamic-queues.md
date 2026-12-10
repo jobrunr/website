@@ -1,6 +1,6 @@
 ---
 plan: "pro"
-title: "Dynamic Queues"
+title: "Dynamic queues"
 description: "Dynamic Queues - also knows as load-balancing or multi-tenancy support - guarantees some fair-use!"
 keywords: ["dynamic queues", "load balancing", "multi tenancy support", "priority queues", "multi tenant application", "types of load balancing", "multitenant application", "multi tenant system", "example of multi tenant application", "multitenant applications", "weighted round robin load balancing", "load balancer spring boot", "load balancer spring", "loadbalancing", "fixed size", "lenient"]
 date: 2020-08-27T11:12:23+02:00
@@ -22,7 +22,7 @@ Are you running a multi-tenant application? Or do you have diverse types of jobs
 > [!NOTE]
 > JobRunr Pro supports unlimited dynamic queues and they can be used together with the [priority queues]({{< ref "documentation/executor/pro/priority-queues" >}}).
 
-## Example Use Cases
+## Example use cases
 - In a **multi-tenant application** where each tenant can initiate their own jobs, JobRunr ensures fair-use processing. Regardless of whether one tenant generates millions of jobs, the system guarantees that jobs from other tenants are also duly processed.
 - In a **diverse workload environment**, certain jobs, such as mass mailings, could potentially trigger surges by generating millions of subsidiary child jobs that require processing. However, it's crucial that other types of jobs remain unaffected by these spikes and continue to be processed smoothly.
 
@@ -40,11 +40,11 @@ If you're using this feature, you can also enable an extra Dynamic Queues view i
 ![](/documentation/dynamic-queues.png "An overview of all the different dynamic queues")
 
 ## Configuration
-### Round Robin Dynamic Queues
+### Round robin dynamic queues
 
 With round robin, each dynamic queue receives the same amount of resource usage. This means that on average, JobRunr processes the same amount of jobs from all dynamic queues.
 
-#### Configuring Round Robin Dynamic Queues by means of the Fluent API
+#### Configuring round robin dynamic queues by means of the Fluent API
 You can configure your round robin dynamic queues easily by means of the Fluent API:
 
 <figure>
@@ -62,7 +62,7 @@ JobRunrPro.configure()
 <figcaption>Notice the RoundRobinDynamicQueuePolicy where we add the label prefix 'tenant:'.<br/>We also enable the extra Dynamic Queue view in the dashboard and name it 'Tenants'</figcaption>
 </figure>
 
-#### Configuring Round Robin Dynamic Queues by means of Spring Boot Properties
+#### Configuring round robin dynamic queues by means of Spring Boot properties
 You can also enable the round robin dynamic queues easily via Spring properties:
 
 <figure>
@@ -74,11 +74,11 @@ jobrunr.jobs.dynamic-queue.round-robin.title=Tenants
 </figure>
 
 
-### Weighted Round Robin Dynamic Queues
+### Weighted round robin dynamic queues
 
 With weighted round robin, certain dynamic queues can be configured with an optional weight. A queue `A` with a weight of 2 will be checked twice as often as a queue `B` with a weight of 1. This means that on average, JobRunr processes twice as many jobs for queue `A` compared to queue `B`.
 
-#### Configuring Weighted Round Robin Dynamic Queues by means of the Fluent API
+#### Configuring weighted round robin dynamic queues by means of the Fluent API
 
 You can again easily configure your weighted round robin dynamic queues by means of the Fluent API:
 
@@ -97,7 +97,7 @@ JobRunrPro.configure()
 <figcaption>Notice the WeightedRoundRobinDynamicQueuePolicy where we add the label prefix 'tenant:'.<br/>'Tenant-A' is configured with a weight of 5 meaning that it will get 5 times more resources than other tenants.</figcaption>
 </figure>
 
-#### Configuring Weighted Round Robin Dynamic Queues by means of Spring Boot Properties
+#### Configuring weighted round robin dynamic queues by means of Spring Boot properties
 
 You can also enable the weighted round robin dynamic queues easily via properties:
 

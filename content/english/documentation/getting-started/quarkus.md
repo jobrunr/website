@@ -1,5 +1,5 @@
 ---
-title: "Background Job Scheduling in Quarkus"
+title: "Background job scheduling in Quarkus"
 description: "Learn how to schedule fire-and-forget, delayed, and recurring background jobs in a Quarkus application using the JobRunr Quarkus extension."
 keywords: ["quarkus background jobs", "jobrunr quarkus", "quarkus job scheduler", "schedule jobs quarkus", "recurring job quarkus", "quarkus async job", "jobrunr quarkus extension"]
 date: 2026-06-16T00:00:00+02:00
@@ -29,7 +29,7 @@ This guide builds the same newsletter example as the [Java quickstart]({{< ref "
 > [!TIP]
 > The complete example project for this guide is available at [github.com/jobrunr/jobrunr-examples/quarkus-app](https://github.com/jobrunr/jobrunr-examples/tree/main/quarkus-app).
 
-## Step 1: Add the JobRunr Quarkus Extension
+## Step 1: Add the JobRunr Quarkus extension
 
 If you are starting from scratch, generate a project at [code.quarkus.io](https://code.quarkus.io/). Select **REST Jackson** for HTTP support; Jackson is included by default and JobRunr will pick it up automatically for [JSON serialization]({{< ref "documentation/serialization" >}}). You can also search for the **jobrunr** extension directly in the launcher to have the dependency added automatically.
 

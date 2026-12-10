@@ -56,7 +56,7 @@ The one exception is when you want to use Exposed. But you'll be up and running 
     1. You're using a JobRunr Pro Spring Starter (e.g, `jobrunr-pro-spring-boot-3-starter`): make sure Exposed is on your classpath. JobRunr Pro automatically configures the plugin for you as long as Exposed is on your classpath.
     2. You're using JobRunr Pro without Spring Boot or you prefer to use the fluent API: you need to provide a `ExposedTransactionAwareConnectionProvider` to the `StorageProvider`. See below, for how to achieve this.
 
-#### Programmatically configure a Transaction Plugin
+#### Programmatically configure a transaction plugin
 
 If you're using one of the supported frameworks (Spring, Micronaut or Quarkus), then you may provide a `ConnectionProvider` bean that will be picked up automatically by JobRunr.
 

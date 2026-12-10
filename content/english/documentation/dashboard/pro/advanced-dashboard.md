@@ -1,6 +1,6 @@
 ---
 plan: "pro"
-title: "JobRunr Pro Dashboard"
+title: "JobRunr Pro dashboard"
 description: "The backoffice to your code!"
 keywords: ["proxy", "set proxy in spring boot application", "spring boot set proxy", "dashboard server", "gdpr compliant", "openid authentication"]
 date: 2020-08-27T11:12:23+02:00
@@ -9,7 +9,7 @@ layout: "documentation"
 menu:
   sidebar:
     identifier: jobrunr-pro-dashboard
-    name: Advanced Dashboard
+    name: Advanced dashboard
     parent: dashboard
     weight: 10
 aliases: ["/documentation/pro/jobrunr-pro-dashboard"]
@@ -27,7 +27,7 @@ The JobRunr Pro dashboard offers a lot of improvements that save your engineerin
 - {{< badge version="enterprise" >}}JobRunr Pro Enterprise{{< /badge >}} [GDPR compliant Dashboard](#gdpr-and-hipaa-compliant-dashboard)
 
 
-## Find any Job using the search functionality
+## Find any job using the search functionality
 Are you processing millions of jobs? Do you need to find that one job and find out if it succeeded? JobRunr Pro has you covered - thanks to Job Search feature, available to the Pro Dashboard users.
 
 {{< video src="/documentation/jobrunr-pro-advanced-search.mp4" autoplay="true" width="100%" muted="true" loop="true" controls="true" >}}
@@ -81,7 +81,7 @@ The time range is fully adjustable, so you can focus on the period that matters 
 
 ![](/guides/migration/v9/new-dashboard.png "Dashboard page featuring server and job type analytics.")
 
-## Easier support to Proxy with a custom context-path
+## Easier support to proxy with a custom context-path
 Are you running multiple instances of JobRunr inside your organization? Do you want to proxy them? Then a custom context path per JobRunr instance can make life easy. This can be enabled both using the fluent api or the application configuration of the JobRunr Spring Boot Starter, the Micronaut integration or the Quarkus Extension.
 
 To configure it, use the following settings:
@@ -94,7 +94,7 @@ For Quarkus, you need to prefix this with `quarkus.`.
 
 Once configured, JobRunr will work with the context path configured by you - e.g. `http://localhost:8000/my-context-path/dashboard`.
 
-## Embed the dashboard within Spring Application Server {.pro-enterprise}
+## Embed the dashboard within Spring application server {.pro-enterprise}
 
 Using JobRunr Pro Enterprise, you can also embed the dashboard within your existing Spring Application. This means that the JobRunr dashboard will be hosted by Spring and you can add your own authentication and authorization using Spring Security.
 

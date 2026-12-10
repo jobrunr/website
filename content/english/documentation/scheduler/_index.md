@@ -1,5 +1,5 @@
 ---
-title: "Job Scheduler"
+title: "Job scheduler"
 description: "Background jobs in JobRunr are just Java 8 lambdas - easy peasy!"
 keywords: ["dashboard", "best practices", "scheduling jobs", "recurring jobs", "free job scheduler", "jobrunr dashboard", "java function as parameter", "java args"]
 date: 2020-04-30T11:12:23+02:00

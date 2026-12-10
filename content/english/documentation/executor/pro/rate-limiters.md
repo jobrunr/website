@@ -1,6 +1,6 @@
 ---
 plan: "pro"
-title: "Rate Limiters"
+title: "Rate limiters"
 description: "Control the number of executions of your jobs by using JobRunr's builtin concurrent or window rate limiters."
 date: 2024-02-05T14:19:23+02:00
 lastmod: 2026-12-10T00:00:00+01:00
@@ -34,10 +34,10 @@ On this page you will learn how to:
 - [how to use a rate limiter when creating a job](#how-to-use-a-configured-rate-limiter) 
 - [remove a rate limiter](#removing-a-rate-limiter)
 
-## Concurrent Rate Limiters
+## Concurrent rate limiters
 Concurrent rate limiters can be used to control the rate at which certain jobs will be performed concurrently. They help in managing resource utilization, preventing overloads, and ensuring fair access to resources among multiple different job types.
 
-### Configuration of Concurrent Rate Limiters
+### Configuration of concurrent rate limiters
 Configure a `ConcurrentJobRateLimiter` using the Fluent API or, when using Spring Boot / Quarkus / Micronaut, properties:
 
 {{< codetabs category="config-style" >}}
@@ -72,7 +72,7 @@ jobrunr:
 
 This configuration example tells JobRunr to use `ConcurrentJobRateLimiter` to rate limit `Jobs` whose `rateLimiter` attribute has value `my-rate-limiter` to only 3 concurrent executions. Note that `my-rate-limiter` can be any string of your choice (limited to 128 characters), you may view it as a resource identifier.
 
-## Sliding Time Window Rate Limiters
+## Sliding time window rate limiters
 
 A time window rate limiter works by limiting the amount of execution within a given time frame. JobRunr provides `SlidingTimeWindowRateLimiter` that implements the sliding window algorithm designed to reduce bursts.
 

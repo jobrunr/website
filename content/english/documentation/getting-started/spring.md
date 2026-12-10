@@ -1,5 +1,5 @@
 ---
-title: "Background Job Scheduling in Spring Boot"
+title: "Background job scheduling in Spring Boot"
 description: "Learn how to schedule fire-and-forget, delayed, and recurring background jobs in a Spring Boot application using the JobRunr Spring Boot Starter. A persistent, distributed alternative to @Scheduled."
 keywords: ["spring boot background jobs", "spring boot job scheduler", "spring boot task scheduling", "spring boot cron job", "jobrunr spring boot starter", "quartz scheduler spring boot", "ShedLock spring boot"]
 date: 2026-06-16T00:00:00+02:00
@@ -29,7 +29,7 @@ This guide builds the same newsletter example as the [Java quickstart]({{< ref "
 > [!TIP]
 > Prefer watching? Check out the full tutorial: [How to Run Background Jobs in Spring Boot 4 with JobRunr](https://youtu.be/72OJux5H2Ng) on YouTube. The complete example project for this guide is available at [github.com/jobrunr/jobrunr-examples/spring-app](https://github.com/jobrunr/jobrunr-examples/tree/main/spring-app).
 
-## Step 1: Add the JobRunr Spring Boot Starter
+## Step 1: Add the JobRunr Spring Boot starter
 
 If you are starting from scratch, generate a project at [start.spring.io](https://start.spring.io/) with the **Spring Web** dependency selected. The web starter pulls in Jackson, JobRunr will automatically pick it up for its [JSON serialization]({{< ref "/documentation/serialization.md" >}}) needs. While you're there, you can also search for and add JobRunr as a dependency, so you can move straight on to the next step.
 

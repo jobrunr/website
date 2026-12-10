@@ -35,7 +35,7 @@ The last logger will make sure that all info, warn and error statement will be s
 > [!IMPORTANT]
 > Similarly to job arguments, you should also keep the logs as small as possible. Only log what's essential and helpful when displayed on the dashboard.
 
-### Mapped Diagnostic Context (MDC)
+### Mapped diagnostic context (MDC)
 JobRunr also supports the mapped diagnostic context or MDC of SLF4J. This means that any variables you have put in the MDC will also be available when the actual job is being processed and if you log from your job, this will thus also include the variables from your MDC. This is ideal in a distributed system where you have a correlation id generated when the request comes in and you can thus track everything (including your jobs) using this correlation id.
 
 You can even have MDC variables in the display name of a job - this comes in handy with the [JobRunr Pro dashboard]({{< ref "documentation/dashboard/pro/advanced-dashboard" >}}) where you can then search for a job using that correlation id. To do so, you need to annote your job as follows:

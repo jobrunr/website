@@ -1,6 +1,6 @@
 ---
 plan: "pro"
-title: "Server Tags"
+title: "Server tags"
 description: "Server Tags allow you to filter jobs by certain tags so that they are only run on specific servers."
 keywords: ["server tags", "filter jobs", "spring configuration", "tag server", "spring config"]
 date: 2020-08-27T11:12:23+02:00
@@ -63,7 +63,7 @@ public void doWorkOnCurrentServers() {
 ## Configuration
 Configuration is easy, both in the fluent api and using Spring configuration:
 
-### Fluent Api
+### Fluent API
 Using the fluent API, pass all the server tags as Strings (or string constants) to the `BackgroundJobServerConfiguration`.
 
 <figure>

@@ -1,5 +1,5 @@
 ---
-title: "Virtual Threads"
+title: "Virtual threads"
 description: "Use Virtual Threads to increase the throughput of your JobRunr application."
 date: 2024-02-05T14:19:23+02:00
 lastmod: 2026-12-10T00:00:00+01:00
@@ -30,7 +30,7 @@ jobrunr.background-job-server.thread-type=PlatformThreads
 #jobrunr.background-job-server.thread-type=VirtualThreads
 ```
 
-## Making the best use of Virtual Threads in JobRunr
+## Making the best use of virtual threads in JobRunr
 
 Maximizing the potential of virtual threads in JobRunr comes down to one thing: increasing the parallelism. JobRunr can execute a maximum of `worker-count`--you can configure this--jobs in parallel. Thus you want to allow JobRunr to onboard as many jobs as possible. This is why we've set the default `worker-count` to `availableProcessors * 16` when `thread-type` is `VirtualThreads`.
 
@@ -38,7 +38,7 @@ By onboarding more jobs, we want to make sure there is a job ready to take advan
 
 > The effect may differ from one application to another thus we'd like to encourage you to test various settings. Your application may have some other bottleneck (e.g., the database, rate-limited APIs, etc.). Would like to share your discoveries? Start a [discussion over on GitHub](https://github.com/jobrunr/jobrunr/discussions).
 
-## Mind the Pinning Pitfall and long running CPU-intensive operations
+## Mind the pinning pitfall and long running CPU-intensive operations
 
 Virtual threads make it much easier to structure applications. They allow us to use a simple, easy to understand, thread-per-request model.
 

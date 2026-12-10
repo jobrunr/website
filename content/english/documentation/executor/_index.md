@@ -1,5 +1,5 @@
 ---
-title: "Job Executor"
+title: "Job executor"
 description: "Execute background jobs reliably with JobRunr's BackgroundJobServer, from single-node setups to distributed clusters."
 keywords: ["background job server", "job processing", "worker threads", "distributed job processing", "master election", "java background jobs"]
 date: 2026-12-08T00:00:00+01:00

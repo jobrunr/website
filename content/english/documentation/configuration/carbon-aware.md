@@ -1,5 +1,5 @@
 ---
-title: "Carbon Aware Processing"
+title: "Carbon aware processing"
 keywords: ["JobRunr Configuration"]
 description: "Use Carbon Aware Job Processing to optimize the carbon footprint when scheduling (recurring) jobs."
 date: 2025-06-13T09:15:00+02:00
@@ -42,11 +42,11 @@ Below is a schematic overview of how this works:
 
 ![](/documentation/carbon-aware-context.png "The Carbon Aware API Context Diagram.")
 
-## Available Areas
+## Available areas
 
 The Carbon Intensity API provides carbon intensity forecasts through various data providers, each covering different geographical regions.
 
-### Data Providers
+### Data providers
 
 Below are the data providers integrated with the Carbon Intensity API:
 

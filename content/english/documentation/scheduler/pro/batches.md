@@ -88,7 +88,7 @@ public class NewsletterService {
 <figcaption>This example will not work as JobRunr is unable to analyse a lambda within a lambda</figcaption>
 </figure>
 
-## Chaining Batches
+## Chaining batches
 Continuations allow you to chain multiple batches together. They will be executed once all background jobs of a parent batch finished. Consider the previous example where you have 1000 emails to send. If you want to make a final action after sending, just add a continuation:
 
 <figure>
@@ -127,7 +127,7 @@ The sales team will be notified on Slack with a nice report only after each subs
 
 So batches and batch continuations allow you to define workflows and configure what actions will be executed in parallel. This is very useful for heavy computational methods as they can be distributed to different machines.
 
-## Complex Workflows
+## Complex workflows
 JobRunr allows you to create complex workflows. Within a batch job, you can schedule jobs to execute later, add continuations, add continuations to continuations, etc..
 
 ```java
@@ -226,7 +226,7 @@ batchJobManager.resumeBatchJob("batchJobId");
 
 Thanks to the Pro dashboard’s advanced search, you can easily filter batch jobs from other job types. The video below demonstrates how to search for batch jobs and view the details of their child jobs.
 
-### Filter Batch Jobs and track their progress
+### Filter batch jobs and track their progress
 
 {{< video src="/documentation/batch-jobs.mp4" autoplay="true" width="100%" muted="true" loop="true" controls="true" >}}
 

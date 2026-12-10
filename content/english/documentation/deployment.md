@@ -66,7 +66,7 @@ You should tune these values based on your infrastructure: increase them for hig
 > [!NOTE]
 > Be mindful of your database's constraints. For instance, MySQL may throw a `Packet for query is too large` exception if batch sizes are set too high without a corresponding increase in the database's max_allowed_packet configuration.
 
-## Instance Roles & Deployment Topologies
+## Instance roles & deployment topologies
 
 From JobRunr's perspective, a server can fulfill three primary roles: a **scheduler** for creating jobs, a **worker node** for processing jobs and maintenance tasks, and a **web node** for monitoring via the dashboard. In practice, a single server can "wear multiple hats"—for instance, in a simple deployment, one server performs all three roles simultaneously.
 
@@ -127,7 +127,7 @@ For autoscaling based on actual queue depth and worker usage rather than CPU, se
 
 Properly sizing your worker nodes ensures that you maximize your hardware capability without overwhelming your database or the machines themselves.
 
-### Worker Count
+### Worker count
 
 The `jobrunr.background-job-server.worker-count` property determines how many jobs one instance runs in parallel. By default, this is set to the number of available processors multiplied by 8 (or 16 if using virtual threads), as JobRunr assumes most workloads are I/O-bound.
 
@@ -136,7 +136,7 @@ If your jobs are strictly CPU-bound (e.g., heavy computation, image processing),
 > [!PRO]
 > Rather than picking a fixed worker count yourself, JobRunr Pro can tune it to your actual workload. When the `SelfLearningWorkerCapacityPolicy` is enabled, it continuously evaluates memory, CPU and database usage and scales the number of workers up or down to keep your node stable. See the [v9 migration guide]({{< ref "guides/migration/v9.md#introduce-selflearningworkercapacitypolicy" >}}) for how to enable it.
 
-### Poll Interval
+### Poll interval
 
 The `jobrunr.background-job-server.poll-interval-in-seconds` property (default `15`) controls how often each server checks the database for new work.
 

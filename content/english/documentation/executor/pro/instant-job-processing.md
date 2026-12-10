@@ -1,6 +1,6 @@
 ---
 plan: "pro"
-title: "Instant Job Processing"
+title: "Instant job processing"
 date: 2025-10-31T11:24:49+01:00
 lastmod: 2026-12-10T00:00:00+01:00
 description: "Are you in a hurry? JobRunr Pro starts processing your enqueued jobs instantly!"
