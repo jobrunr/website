@@ -2,13 +2,13 @@
 title: "Storage"
 description: "Make background jobs durable by persisting them to your existing database. JobRunr works with all major SQL and NoSQL databases."
 date: 2020-04-30T11:12:23+02:00
-lastmod: 2026-10-06
+lastmod: 2026-12-10T00:00:00+01:00
 layout: "documentation"
 menu:
   sidebar:
     identifier: storage
     name: Storage
-    weight: 12
+    weight: 25
 sitemap:
   priority: 0.9
   changeFreq: monthly
@@ -90,7 +90,7 @@ JobRunr supports all major **SQL** and document-based **NoSQL** databases out of
 
 ## Setting up an SQL database
 
-Setting up an SQL database is easy because you probably don't need to do anything: by default **JobRunr automatically creates the necessary tables** for your database. Just like Liquibase and Flyway, it ships with [a database migration manager](/en/documentation/pro/database-migrations/) that manages the schema for you.
+Setting up an SQL database is easy because you probably don't need to do anything: by default **JobRunr automatically creates the necessary tables** for your database. Just like Liquibase and Flyway, it ships with [a database migration manager](/en/documentation/storage/pro/database-migrations/) that manages the schema for you.
 
 If you don't want to give JobRunr's `DataSource` DDL rights, you can create the tables yourself using one of the methods below.
 
@@ -108,7 +108,7 @@ java -cp jobrunr-{{< param "JobRunrVersion" >}}.jar org.jobrunr.storage.sql.comm
 If the command succeeds, a confirmation message is shown.
 
 > [!PRO] Pro tip
-> With JobRunr Pro you don't have to do this by hand. You can hand JobRunr a separate user that is only used during database setup and migrations. JobRunr keeps creating and updating the tables for you, while the user your application runs with never needs DDL rights. See [Database migrations]({{< ref "documentation/pro/database-migrations#setup-a-custom-user-only-for-the-database-migrations" >}}).
+> With JobRunr Pro you don't have to do this by hand. You can hand JobRunr a separate user that is only used during database setup and migrations. JobRunr keeps creating and updating the tables for you, while the user your application runs with never needs DDL rights. See [Database migrations]({{< ref "documentation/storage/pro/database-migrations#setup-a-custom-user-only-for-the-database-migrations" >}}).
 
 ### Generate the SQL scripts yourself
 
@@ -160,7 +160,7 @@ jobrunr.database.skip-create=true
 > In JobRunr Pro, `DatabaseOptions` is a class that exposes additional configuration options (e.g., the database migration credentials).
 
 > [!PRO] Pro tip
-> JobRunr Pro can export the same scripts in [Flyway or Liquibase]({{< ref "documentation/pro/database-migrations#generate-flyway-or-liquibase-migrations" >}}) format, so you can add them to the migrations you already manage.
+> JobRunr Pro can export the same scripts in [Flyway or Liquibase]({{< ref "documentation/storage/pro/database-migrations#generate-flyway-or-liquibase-migrations" >}}) format, so you can add them to the migrations you already manage.
 
 ### Table prefix and schema
 
@@ -366,4 +366,4 @@ public StorageProvider storageProvider(DataSource dataSource, JobMapper jobMappe
 
 In Micronaut, JobRunr's own factory is `@Primary`, so `@Replaces` is needed to override it whenever a `DataSource` or `MongoClient` bean is present. In Spring Boot and Quarkus, your bean wins automatically.
 
-The Micronaut example unwraps the `DataSource` for a reason. When Micronaut Data is on the classpath it wraps *every* `DataSource` bean in a proxy whose `getConnection()` hands back the connection bound to the current transaction - and throws `NoConnectionException` when there is none. A `BackgroundJobServer` polls for work, claims jobs and writes state transitions on its own threads, outside any transaction, so it needs the real pooled `DataSource`. If you want job scheduling to join your `@Transactional` methods, that is what the JobRunr Pro [transaction plugin]({{< ref "documentation/pro/transactions" >}}) is for.
+The Micronaut example unwraps the `DataSource` for a reason. When Micronaut Data is on the classpath it wraps *every* `DataSource` bean in a proxy whose `getConnection()` hands back the connection bound to the current transaction - and throws `NoConnectionException` when there is none. A `BackgroundJobServer` polls for work, claims jobs and writes state transitions on its own threads, outside any transaction, so it needs the real pooled `DataSource`. If you want job scheduling to join your `@Transactional` methods, that is what the JobRunr Pro [transaction plugin]({{< ref "documentation/scheduler/pro/transactions" >}}) is for.

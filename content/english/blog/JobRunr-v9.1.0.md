@@ -125,7 +125,7 @@ A big thank you to **[@ThomasVerhoeven1998](https://github.com/ThomasVerhoeven19
 
 ### Duration-Aware `SlidingTimeWindowRateLimiter`
 
-When you put a [SlidingTimeWindowRateLimiter](/en/documentation/pro/rate-limiters/) in front of a rate-limited third-party API, fast jobs and slow jobs behave very differently. Previously, `SlidingTimeWindowRateLimiter` only accounted for when jobs entered processing. If a job took several seconds to finish an API call, the rate limiter did not factor its actual processing duration into the sliding window calculation.
+When you put a [SlidingTimeWindowRateLimiter](/en/documentation/executor/pro/rate-limiters/) in front of a rate-limited third-party API, fast jobs and slow jobs behave very differently. Previously, `SlidingTimeWindowRateLimiter` only accounted for when jobs entered processing. If a job took several seconds to finish an API call, the rate limiter did not factor its actual processing duration into the sliding window calculation.
 
 In JobRunr Pro 9.1.0, `SlidingTimeWindowRateLimiter` now tracks enqueued jobs, currently processing jobs, and completed jobs together with their `processingDuration` [PR #1023]. Backing this calculation is a refreshed composite index (`jobrunr_job_rate_limiter_idx` on `rateLimiter, state, updatedAt, mutex, processingDuration`) so rate-limiter queries stay fast even on busy clusters.
 
@@ -157,7 +157,7 @@ We ran 6 simulated 4-second payment API jobs through that `2/PT10S` limiter on J
 
 ### Access the Awaited Job and Its Result Directly From `JobContext`
 
-In a [JobRunr Pro job chain](/en/documentation/pro/job-chaining/), a continuation job often needs the return value from the job it waited on. Until now, that meant injecting `StorageProvider` into your service, calling `context.getAwaitedJobId()`, fetching the parent `Job` manually, and then calling `getResult()`.
+In a [JobRunr Pro job chain](/en/documentation/scheduler/pro/job-chaining/), a continuation job often needs the return value from the job it waited on. Until now, that meant injecting `StorageProvider` into your service, calling `context.getAwaitedJobId()`, fetching the parent `Job` manually, and then calling `getResult()`.
 
 In Pro 9.1.0, `JobContext` exposes both `getAwaitedJob()` (`Optional<Job>`) and `getAwaitedJobResult()` (`Optional<T>`) directly [PR #1019]. You no longer need to inject `StorageProvider` into your business services just to read an upstream result:
 

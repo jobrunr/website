@@ -19,7 +19,7 @@ Most job queues have a shape: quiet for hours, then a report run or an import la
 
 We have been building a third option into JobRunr: **[cost-aware scaling]({{<ref "spot/_index.md">}})**. When the queue latency crosses a threshold, JobRunr asks a pricing service for the cheapest AWS spot instance that meets your hardware requirements, boots your worker image on it, lets it drain the backlog, and terminates it when the queue is quiet again. Spot capacity is AWS's spare capacity, sold at a steep discount (AWS itself says [up to 90% off on-demand](https://aws.amazon.com/ec2/spot/)) with the catch that AWS can reclaim it with two minutes' notice. That catch is exactly why we think background jobs are the perfect workload for it, and later in this post we kill a node mid-run to back that up.
 
-If this sounds familiar, it is the same idea as our [carbon-aware scheduling]({{<ref "documentation/background-methods/carbon-aware-jobs.md">}}), pointed at a different signal: instead of waiting for the greenest electricity, the scheduler shops for the cheapest compute.
+If this sounds familiar, it is the same idea as our [carbon-aware scheduling]({{<ref "documentation/scheduler/carbon-aware-jobs">}}), pointed at a different signal: instead of waiting for the greenest electricity, the scheduler shops for the cheapest compute.
 
 We just ran the feature through a full day of measured experiments: four scenarios, 270 jobs, about 4.6 hours of single-threaded compute. This post is the raw data, what broke, and an honest attempt at answering the question that started the whole test day: *at what point is this actually better than just adding another cheap VPS?*
 
@@ -85,7 +85,7 @@ Spot instances can be reclaimed by AWS at any moment, and that is the reason mos
 
 Eleven seconds after the terminate call, all 17 in-flight jobs were back in the queue: the dying container's JobRunr shut down gracefully and re-queued its own work as `Retry 1 of 10`. The coordinator noticed the backlog, provisioned a replacement, and every one of the 40 jobs finished. **Zero jobs lost.** (Full disclosure on the asterisk in the timeline: our test coordinator itself crashed mid-test for an unrelated reason, a database connection issue in our own test harness rather than anything in the scaling feature, so the replacement timings are from after we fixed that.)
 
-There is no magic here, and that is the point. JobRunr executes jobs [at-least-once with automatic retries]({{<ref "documentation/background-methods/dealing-with-exceptions.md">}}) whether your worker dies from a spot reclaim, a deploy, or a kernel panic. Spot interruption is just another server crash, and job schedulers have been surviving those forever. The discipline that remains yours is the same one you already needed: [idempotent jobs]({{<ref "blog/Idempotence-in-java-job-scheduling.md">}}), because a job that ran halfway will run again.
+There is no magic here, and that is the point. JobRunr executes jobs [at-least-once with automatic retries]({{<ref "documentation/executor/dealing-with-exceptions">}}) whether your worker dies from a spot reclaim, a deploy, or a kernel panic. Spot interruption is just another server crash, and job schedulers have been surviving those forever. The discipline that remains yours is the same one you already needed: [idempotent jobs]({{<ref "blog/Idempotence-in-java-job-scheduling.md">}}), because a job that ran halfway will run again.
 
 ## Bigger spec, same story, more fun
 
@@ -132,7 +132,7 @@ For transparency: the complete test day, every provisioning, the chaos test, the
 Cost-aware scaling will ship in a future JobRunr release; how it lands across OSS and Pro is not final yet, and we will say so plainly when it is. Until then:
 
 * **Want to run it against your own workload before release?** We are looking for a handful of teams with real bursty queues to try the preview. [Enroll here]({{<ref "spot/_index.md">}}) and tell us in a sentence what your workload shape looks like.
-* Its already-released sibling, [carbon-aware scheduling]({{<ref "documentation/background-methods/carbon-aware-jobs.md">}}), uses the same idea with grid carbon intensity instead of price. You can try that today on JobRunr v8 with one line of configuration.
+* Its already-released sibling, [carbon-aware scheduling]({{<ref "documentation/scheduler/carbon-aware-jobs">}}), uses the same idea with grid carbon intensity instead of price. You can try that today on JobRunr v8 with one line of configuration.
 * If you are new to JobRunr entirely, the [5-minute intro]({{<ref "documentation/_index.md">}}) is the place to start; everything in this post builds on a plain `BackgroundJob.enqueue()`.
 
 If there is a scenario you want measured (bigger fleets, GPU pools, sustained overload), say so. Benchmarking this thing is the most fun we have had in a while.

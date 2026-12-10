@@ -20,24 +20,28 @@ This file is a curated index of JobRunr documentation, guides, and reference mat
 - [Spring Boot starter](https://www.jobrunr.io/en/documentation/configuration/spring/): The recommended way to wire JobRunr into a Spring Boot application.
 - [Quarkus extension](https://www.jobrunr.io/en/documentation/configuration/quarkus/): Native Quarkus integration with GraalVM-friendly defaults.
 - [Micronaut integration](https://www.jobrunr.io/en/documentation/configuration/micronaut/): Native Micronaut integration.
-- [Virtual Threads](https://www.jobrunr.io/en/documentation/configuration/virtual-threads/): How to run JobRunr workers on virtual threads (Project Loom).
-- [Metrics](https://www.jobrunr.io/en/documentation/configuration/metrics/): Expose JobRunr metrics to Micrometer, Prometheus, and other monitoring systems.
+- [Virtual Threads](https://www.jobrunr.io/en/documentation/executor/virtual-threads/): How to run JobRunr workers on virtual threads (Project Loom).
+- [Observability](https://www.jobrunr.io/en/documentation/observability/): Expose JobRunr metrics to Micrometer, Prometheus, and other monitoring systems.
+- [Server metrics](https://www.jobrunr.io/en/documentation/observability/server-metrics/): Heartbeat, CPU, memory and worker pool metrics per background job server.
+- [Job metrics](https://www.jobrunr.io/en/documentation/observability/job-metrics/): Job counts by state.
+- [Health](https://www.jobrunr.io/en/documentation/observability/health/): Health check contributed by the Spring Boot, Quarkus and Micronaut integrations.
+- [JMX](https://www.jobrunr.io/en/documentation/observability/jmx/): MBeans to monitor and control the background job server.
 - [Carbon Aware Processing](https://www.jobrunr.io/en/documentation/configuration/carbon-aware/): Schedule recurring jobs in greener time windows to reduce CO2 footprint.
 
 ## Background methods
 
-- [Background methods overview](https://www.jobrunr.io/en/documentation/background-methods/): How JobRunr turns a Java 8 lambda into a persisted, distributed background job.
-- [Enqueueing jobs](https://www.jobrunr.io/en/documentation/background-methods/enqueueing-jobs/): Fire-and-forget jobs using lambdas or JobRequest objects, individually or in bulk.
-- [Scheduling jobs](https://www.jobrunr.io/en/documentation/background-methods/scheduling-jobs/): Schedule a one-off job at a future time.
-- [Recurring jobs](https://www.jobrunr.io/en/documentation/background-methods/recurring-jobs/): CRON-based and interval-based recurring jobs.
-- [Passing arguments](https://www.jobrunr.io/en/documentation/background-methods/passing-arguments/): How JobRunr serializes and deserializes arguments to background jobs.
-- [Logging and progress](https://www.jobrunr.io/en/documentation/background-methods/logging-progress/): Stream logs and progress bars to the dashboard from inside a job.
-- [Dealing with exceptions](https://www.jobrunr.io/en/documentation/background-methods/dealing-with-exceptions/): How the RetryFilter handles failures, exponential backoff, and dead-letter behavior.
-- [Deleting jobs](https://www.jobrunr.io/en/documentation/background-methods/deleting-jobs/): Cancel jobs that are scheduled, enqueued, or processing.
-- [Background job dependencies](https://www.jobrunr.io/en/documentation/background-methods/background-jobs-dependencies/): Inject services into job classes via Spring, Quarkus, Micronaut, or a custom IoC container.
-- [Best practices](https://www.jobrunr.io/en/documentation/background-methods/best-practices/): Patterns for keeping jobs idempotent, observable, and resilient.
-- [Dashboard](https://www.jobrunr.io/en/documentation/background-methods/dashboard/): The built-in web dashboard for monitoring jobs and servers.
-- [Carbon Aware Jobs](https://www.jobrunr.io/en/documentation/background-methods/carbon-aware-jobs/): Run jobs inside a time window that minimizes grid carbon intensity.
+- [Background methods overview](https://www.jobrunr.io/en/documentation/scheduler/): How JobRunr turns a Java 8 lambda into a persisted, distributed background job.
+- [Enqueueing jobs](https://www.jobrunr.io/en/documentation/scheduler/enqueueing-jobs/): Fire-and-forget jobs using lambdas or JobRequest objects, individually or in bulk.
+- [Scheduling jobs](https://www.jobrunr.io/en/documentation/scheduler/scheduling-jobs/): Schedule a one-off job at a future time.
+- [Recurring jobs](https://www.jobrunr.io/en/documentation/scheduler/recurring-jobs/): CRON-based and interval-based recurring jobs.
+- [Passing arguments](https://www.jobrunr.io/en/documentation/scheduler/passing-arguments/): How JobRunr serializes and deserializes arguments to background jobs.
+- [Dealing with exceptions](https://www.jobrunr.io/en/documentation/executor/dealing-with-exceptions/): How the RetryFilter handles failures, exponential backoff, and dead-letter behavior.
+- [Deleting jobs](https://www.jobrunr.io/en/documentation/scheduler/deleting-jobs/): Cancel jobs that are scheduled, enqueued, or processing.
+- [Background job dependencies](https://www.jobrunr.io/en/documentation/executor/background-jobs-dependencies/): Inject services into job classes via Spring, Quarkus, Micronaut, or a custom IoC container.
+- [Best practices](https://www.jobrunr.io/en/documentation/best-practices/): Patterns for keeping jobs idempotent, observable, and resilient.
+- [Dashboard](https://www.jobrunr.io/en/documentation/dashboard/): The built-in web dashboard for monitoring jobs and servers.
+- [Logging and progress](https://www.jobrunr.io/en/documentation/dashboard/logging-progress/): Stream logs and progress bars to the dashboard from inside a job.
+- [Carbon Aware Jobs](https://www.jobrunr.io/en/documentation/scheduler/carbon-aware-jobs/): Run jobs inside a time window that minimizes grid carbon intensity.
 
 ## Serialization
 
@@ -50,32 +54,33 @@ This file is a curated index of JobRunr documentation, guides, and reference mat
 
 ## JobRunr Pro
 
-- [JobRunr Pro overview](https://www.jobrunr.io/en/documentation/pro/): Commercial features that extend JobRunr for enterprise workloads.
-- [Pro installation](https://www.jobrunr.io/en/documentation/pro/installation/): Configure the private artifact repository and license key.
-- [Pro dashboard](https://www.jobrunr.io/en/documentation/pro/jobrunr-pro-dashboard/): Extended dashboard with search, filtering, and team features.
-- [Multi-Cluster Dashboard](https://www.jobrunr.io/en/documentation/pro/jobrunr-pro-multi-dashboard/): One dashboard across multiple JobRunr clusters.
-- [Batches](https://www.jobrunr.io/en/documentation/pro/batches/): Create a group of background jobs atomically.
-- [Job chaining](https://www.jobrunr.io/en/documentation/pro/job-chaining/): Compose jobs into sequential or parallel workflows.
-- [Job filters](https://www.jobrunr.io/en/documentation/pro/job-filters/): Hook into the job lifecycle with custom Java beans.
-- [Job time-outs](https://www.jobrunr.io/en/documentation/pro/job-timeout/): Cancel jobs that exceed a configured runtime.
-- [Real-time scheduling](https://www.jobrunr.io/en/documentation/pro/real-time-scheduling/): Schedule and enqueue jobs with strict timing guarantees.
-- [Instant Job Processing](https://www.jobrunr.io/en/documentation/pro/instant-job-processing/): Start processing enqueued jobs immediately without polling delay.
-- [Priority queues](https://www.jobrunr.io/en/documentation/pro/priority-queues/): Ensure critical jobs run before less important ones.
-- [Dynamic queues](https://www.jobrunr.io/en/documentation/pro/dynamic-queues/): Load-balanced and multi-tenant fair-use queues.
-- [Rate limiters](https://www.jobrunr.io/en/documentation/pro/rate-limiters/): Concurrent and time-window rate limiters for external API safety.
-- [Mutexes](https://www.jobrunr.io/en/documentation/pro/mutexes/): Postpone jobs until a shared mutex is free.
-- [Transactions](https://www.jobrunr.io/en/documentation/pro/transactions/): Out-of-the-box @Transactional support per framework.
-- [Server tags](https://www.jobrunr.io/en/documentation/pro/server-tags/): Route jobs to specific servers based on tags.
-- [Replace jobs](https://www.jobrunr.io/en/documentation/pro/replace-jobs/): Replace a job that is running with outdated information.
-- [Job results](https://www.jobrunr.io/en/documentation/pro/results/): Retrieve the return value of a completed job.
-- [Custom delete policy](https://www.jobrunr.io/en/documentation/pro/custom-delete-policy/): Control retention of succeeded and deleted jobs.
-- [Advanced CRON expressions](https://www.jobrunr.io/en/documentation/pro/advanced-cron-expressions/): CRON parser with second-level precision and complex calendars.
-- [Database migrations](https://www.jobrunr.io/en/documentation/pro/database-migrations/): Migrate the JobRunr schema with Flyway or Liquibase.
-- [Job migrations (CI/CD)](https://www.jobrunr.io/en/documentation/pro/migrations/): Continuous delivery without breaking running jobs.
-- [Database fault tolerance](https://www.jobrunr.io/en/documentation/pro/database-fault-tolerance/): Keep jobs running through transient database outages.
-- [Observability](https://www.jobrunr.io/en/documentation/pro/observability/): Tracing and metrics integration with OpenTelemetry, Datadog, New Relic, and others.
-- [Issue tracking integration](https://www.jobrunr.io/en/documentation/pro/issuetracking-integration/): Auto-create tickets in Jira, GitHub, GitLab when jobs fail.
-- [SSO authentication](https://www.jobrunr.io/en/documentation/pro/sso-authentication/): Secure the dashboard with OpenID Connect.
+- [JobRunr Pro overview](https://www.jobrunr.io/en/pro/): Commercial features that extend JobRunr for enterprise workloads, with a feature comparison across editions.
+- [Pro installation](https://www.jobrunr.io/en/documentation/installation/?edition=pro): Configure the private artifact repository and license key.
+- [Pro dashboard](https://www.jobrunr.io/en/documentation/dashboard/pro/advanced-dashboard/): Extended dashboard with search, filtering, and team features.
+- [Multi-Cluster Dashboard](https://www.jobrunr.io/en/documentation/dashboard/pro/multi-cluster-dashboard/): One dashboard across multiple JobRunr clusters.
+- [Batches](https://www.jobrunr.io/en/documentation/scheduler/pro/batches/): Create a group of background jobs atomically.
+- [Job chaining](https://www.jobrunr.io/en/documentation/scheduler/pro/job-chaining/): Compose jobs into sequential or parallel workflows.
+- [Job filters](https://www.jobrunr.io/en/documentation/executor/job-filters/): Hook into the job lifecycle with custom Java beans.
+- [Job time-outs](https://www.jobrunr.io/en/documentation/executor/pro/job-timeout/): Cancel jobs that exceed a configured runtime.
+- [Real-time scheduling](https://www.jobrunr.io/en/documentation/scheduler/pro/real-time-scheduling/): Schedule and enqueue jobs with strict timing guarantees.
+- [Instant Job Processing](https://www.jobrunr.io/en/documentation/executor/pro/instant-job-processing/): Start processing enqueued jobs immediately without polling delay.
+- [Priority queues](https://www.jobrunr.io/en/documentation/executor/pro/priority-queues/): Ensure critical jobs run before less important ones.
+- [Dynamic queues](https://www.jobrunr.io/en/documentation/executor/pro/dynamic-queues/): Load-balanced and multi-tenant fair-use queues.
+- [Rate limiters](https://www.jobrunr.io/en/documentation/executor/pro/rate-limiters/): Concurrent and time-window rate limiters for external API safety.
+- [Mutexes](https://www.jobrunr.io/en/documentation/executor/pro/mutexes/): Postpone jobs until a shared mutex is free.
+- [Transactions](https://www.jobrunr.io/en/documentation/executor/pro/transactions/): Out-of-the-box @Transactional support per framework.
+- [Server tags](https://www.jobrunr.io/en/documentation/executor/pro/server-tags/): Route jobs to specific servers based on tags.
+- [Replace jobs](https://www.jobrunr.io/en/documentation/scheduler/pro/replace-jobs/): Replace a job that is running with outdated information.
+- [Job results](https://www.jobrunr.io/en/documentation/executor/pro/results/): Retrieve the return value of a completed job.
+- [Custom delete policy](https://www.jobrunr.io/en/documentation/executor/pro/custom-delete-policy/): Control retention of succeeded and deleted jobs.
+- [Advanced CRON expressions](https://www.jobrunr.io/en/documentation/scheduler/recurring-jobs/#advanced-cron-expressions): CRON parser with second-level precision and complex calendars.
+- [Database migrations](https://www.jobrunr.io/en/documentation/storage/pro/database-migrations/): Migrate the JobRunr schema with Flyway or Liquibase.
+- [Job migrations (CI/CD)](https://www.jobrunr.io/en/documentation/scheduler/pro/migrations/): Continuous delivery without breaking running jobs.
+- [Database fault tolerance](https://www.jobrunr.io/en/documentation/storage/pro/database-fault-tolerance/): Keep jobs running through transient database outages.
+- [Job timings](https://www.jobrunr.io/en/documentation/observability/pro/job-timings/): Micrometer timers for job durations and failures.
+- [Job traces](https://www.jobrunr.io/en/documentation/observability/pro/job-traces/): Tracing integration with OpenTelemetry, Micrometer and Jaeger.
+- [Issue tracking integration](https://www.jobrunr.io/en/documentation/dashboard/pro/issue-tracking-integration/): Auto-create tickets in Jira, GitHub, GitLab when jobs fail.
+- [SSO authentication](https://www.jobrunr.io/en/documentation/dashboard/pro/single-sign-on/): Secure the dashboard with OpenID Connect.
 
 ## Guides
 

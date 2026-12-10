@@ -9,7 +9,7 @@ tags:
   - blog
   - meta
 ---
-This is the story about [**JobRunr**]({{< ref "../_index.md" >}}), a distributed background job processing framework for Java and [**JobRunr Pro**]({{< ref "documentation/pro/_index.md" >}}) a drop-in replacement which adds extra features like Queues, Atomic batches, job chaining and more.
+This is the story about [**JobRunr**]({{< ref "../_index.md" >}}), a distributed background job processing framework for Java and [**JobRunr Pro**]({{< ref "pro" >}}) a drop-in replacement which adds extra features like Queues, Atomic batches, job chaining and more.
 
 ## Some history
 In February 2020, right before the whole COVID-19 mess started, I decided it was time to try something new in my career - developing my own product. Since 2009, I always worked as a freelance consultant on different software projects but never developed a real product for end customers. Most of my projects where business applications making life easier for employees of different companies.
@@ -73,7 +73,7 @@ The number of visitors always increased when I blogged about JobRunr on either [
 ## Where are we in September 2020
 Currently, I feel quite confident that there are no major bugs present anymore in JobRunr. I did thorough testing (unit, integration and end-to-end with Cypress.io and I also test JobRunr against 12 different JVM's.) I still want to add support for [ElasticSearch](https://www.elastic.co/), which allows me to support the top 9 most used databases with JobRunr, including Oracle, DB2, SQL Server, MySql, MariaDB and also NoSQL databases like MongoDB and Redis. 
 
-So, September will see the release of JobRunr v1.0 and I just updated the site with information about the [Pro version]({{< ref "documentation/pro/_index.md" >}}).
+So, September will see the release of JobRunr v1.0 and I just updated the site with information about the [Pro version]({{< ref "pro" >}}).
 
 
 ## Some lingering questions
@@ -87,7 +87,7 @@ Currently, there are quite some questions lingering in my mind:
 - **_do developers and companies want to pay for freemium software?_** <br>
   this might also be a problem - we all got used to excellent software libraries without paying for it - it's part of the open-source movement which I of course like. I could also perhaps setup some consulting around JobRunr but I don't think that will make me a living either.
 - **_does the Pro version add enough value for the money? Is the annual licensing a good choice?_** <br>
-  this is something I do not know for the moment and since I did not get any feedback on licensing yet (neither positive nor negative) it is something that only time will tell. I do think that the different features of JobRunr Pro like [Queues]({{< ref "documentation/pro/priority-queues.md" >}}), [Batches]({{< ref "documentation/pro/batches.md" >}}) and [Job Chaining]({{< ref "documentation/pro/job-chaining.md" >}}) add a lot of value. And, if I compare it to the time spent developing these features combined with my rate as a freelance developer, I think the price is more than reasonable.
+  this is something I do not know for the moment and since I did not get any feedback on licensing yet (neither positive nor negative) it is something that only time will tell. I do think that the different features of JobRunr Pro like [Queues]({{< ref "documentation/executor/pro/priority-queues" >}}), [Batches]({{< ref "documentation/scheduler/pro/batches" >}}) and [Job Chaining]({{< ref "documentation/scheduler/pro/job-chaining" >}}) add a lot of value. And, if I compare it to the time spent developing these features combined with my rate as a freelance developer, I think the price is more than reasonable.
 
 
 

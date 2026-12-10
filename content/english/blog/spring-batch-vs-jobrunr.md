@@ -125,7 +125,7 @@ public class MyService {
 }
 ```
 
-The difference is clear. There's almost no boilerplate. You focus on your business logic, and JobRunr handles the scheduling, retries, and distribution. It also comes with a built-in [dashboard](/en/documentation/background-methods/dashboard/) where you see every job's history in real time, as a timeline or as a chart of every attempt, down to the individual steps of a durable job. [JobRunr Pro](/en/pro/) adds Job Analytics on top.
+The difference is clear. There's almost no boilerplate. You focus on your business logic, and JobRunr handles the scheduling, retries, and distribution. It also comes with a built-in [dashboard]({{< ref "documentation/dashboard" >}}) where you see every job's history in real time, as a timeline or as a chart of every attempt, down to the individual steps of a durable job. [JobRunr Pro](/en/pro/) adds Job Analytics on top.
 
 ### **When Should You Use JobRunr?**
 
@@ -133,7 +133,7 @@ JobRunr is the ideal choice when your primary goal is developer velocity and ope
 
 * You need to **offload long-running tasks** from the main thread in a web application or microservice (e.g., processing an image upload, calling a slow third-party API).  
 * Your tasks are more general-purpose background jobs, like **sending notifications, generating reports, or syncing data periodically**.  
-* You run **batch jobs** like end-of-day reporting, nightly imports or invoice runs. Schedule them as recurring jobs and split the work into many smaller jobs that run in parallel over all your instances. With [JobRunr Pro batches](/en/documentation/pro/batches/), those jobs are created atomically and a continuation runs once all of them have finished.
+* You run **batch jobs** like end-of-day reporting, nightly imports or invoice runs. Schedule them as recurring jobs and split the work into many smaller jobs that run in parallel over all your instances. With [JobRunr Pro batches](/en/documentation/scheduler/pro/batches/), those jobs are created atomically and a continuation runs once all of them have finished.
 * You want a solution that is **distributed by default** and fits naturally into a modern, cloud-native architecture like Kubernetes.  
 * You want multi-step jobs that survive a crash: **durable jobs** with `jobContext.runStepOnce(...)` skip the steps that already completed on a retry. Keep each step [idempotent](/en/blog/idempotence-in-java-job-scheduling/).
 * You value a **minimal learning curve** and want to get started in minutes, not days.  
@@ -152,7 +152,7 @@ JobRunr is the ideal choice when your primary goal is developer velocity and ope
 | **Learning Curve** | Steeper (scopes, `JobRepository`, chunk transactions) | Minimal |
 | **Code Required** | More (reader, processor, writer, step and job beans) | Low (single line of code) |
 
-**What about a Spring Batch dashboard?** Spring Batch records every job and step execution in the `JobRepository` tables and can publish Micrometer metrics. That is solid observability, but you bring the dashboard yourself, typically Grafana on top of the metrics. Spring Batch Admin reached end of life in 2017, and Spring Cloud Data Flow is [no longer maintained as open source](https://spring.io/blog/2025/04/21/spring-cloud-data-flow-commercial). So the honest answer is: build one on the metrics, or pay for one. JobRunr ships its dashboard in the same jar, and also exposes [Micrometer metrics](/en/documentation/configuration/metrics/) if you prefer Grafana.
+**What about a Spring Batch dashboard?** Spring Batch records every job and step execution in the `JobRepository` tables and can publish Micrometer metrics. That is solid observability, but you bring the dashboard yourself, typically Grafana on top of the metrics. Spring Batch Admin reached end of life in 2017, and Spring Cloud Data Flow is [no longer maintained as open source](https://spring.io/blog/2025/04/21/spring-cloud-data-flow-commercial). So the honest answer is: build one on the metrics, or pay for one. JobRunr ships its dashboard in the same jar, and also exposes [Micrometer metrics]({{< ref "documentation/observability" >}}) if you prefer Grafana.
 
 ### **Is Spring Batch Still Relevant?**
 
@@ -160,7 +160,7 @@ Yes. Spring Batch is actively maintained and is still the reference for chunk-or
 
 And you can combine them. Nothing stops you from starting a Spring Batch job from a JobRunr recurring job, so JobRunr handles the scheduling, the distribution and the dashboard, while Spring Batch handles the chunked import with its restart semantics.
 
-Looking at Spring Batch alternatives instead? Quartz is a scheduler rather than a batch framework (we compared it in [JobRunr vs. Quartz](/en/blog/quartz-vs-jobrunr/)), and for batch style work in JobRunr, see [Java batch processing with JobRunr](/en/blog/2023-04-11-java-batch-processing/) and [batches](/en/documentation/pro/batches/) in JobRunr Pro.
+Looking at Spring Batch alternatives instead? Quartz is a scheduler rather than a batch framework (we compared it in [JobRunr vs. Quartz](/en/blog/quartz-vs-jobrunr/)), and for batch style work in JobRunr, see [Java batch processing with JobRunr](/en/blog/2023-04-11-java-batch-processing/) and [batches](/en/documentation/scheduler/pro/batches/) in JobRunr Pro.
 
 ### **ETL with Spring Batch and JobRunr**
 
@@ -221,7 +221,7 @@ In this example, we created an abstract class `JobRunrEtlTask` that leverages th
 
 One of the most powerful features of Spring Batch is orchestrating complex workflows using its `Job` and `Step` architecture. But what if you need that organization without the framework's overhead? This is where JobRunr's batch functionality comes in. 
 
-[JobRunr Pro](/en/pro/) offers [**batches**](/en/documentation/pro/batches/) and [**job chaining**](/en/documentation/pro/job-chaining/), letting you group multiple jobs into a single unit that you can monitor from the dashboard. This replicates Spring Batch's core concept in a lightweight, lambda-based style.
+[JobRunr Pro](/en/pro/) offers [**batches**](/en/documentation/scheduler/pro/batches/) and [**job chaining**](/en/documentation/scheduler/pro/job-chaining/), letting you group multiple jobs into a single unit that you can monitor from the dashboard. This replicates Spring Batch's core concept in a lightweight, lambda-based style.
 
 #### **Spring Batch: A Multi-Step Job**
 

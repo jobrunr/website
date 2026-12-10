@@ -72,7 +72,7 @@ int currentRetry = jobContext.currentRetry();
 
 ### Embedded Dashboards for Quarkus and Micronaut (And Spring Boot)
 
-This is a big one for our [Pro Enterprise](/en/pro) users. The embedded dashboard, a popular feature already available in [Spring Boot](/en/documentation/pro/jobrunr-pro-dashboard/#embed-the-dashboard-within-spring-application-server), has now been extended to Quarkus and Micronaut. This eliminates the need to run the dashboard as a separate web server on a different port. It simplifies your architecture, streamlines deployment, and makes monitoring your jobs more seamless than ever.
+This is a big one for our [Pro Enterprise](/en/pro) users. The embedded dashboard, a popular feature already available in [Spring Boot](/en/documentation/dashboard/pro/advanced-dashboard/#embed-the-dashboard-within-spring-application-server), has now been extended to Quarkus and Micronaut. This eliminates the need to run the dashboard as a separate web server on a different port. It simplifies your architecture, streamlines deployment, and makes monitoring your jobs more seamless than ever.
 
 Enabling it is straightforward. You just need to add the correct property to your configuration file:
 

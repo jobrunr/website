@@ -57,7 +57,7 @@ When you click on a specific rate limiter, you get a detailed view of its state,
 
 {{< video src="/blog/rate-limiters.mov" autoplay="true" width="100%" muted="true" loop="true" controls="true" >}}
 
-Forgot how to configure a rate-limiter? Find more info in our [documentation](/en/documentation/pro/rate-limiters/)!
+Forgot how to configure a rate-limiter? Find more info in our [documentation](/en/documentation/executor/pro/rate-limiters/)!
 
 ### Automatic Cleanup for Unused Rate Limiters
 

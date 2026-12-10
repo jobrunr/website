@@ -3,6 +3,7 @@ title: "Carbon Aware Processing"
 keywords: ["JobRunr Configuration"]
 subtitle: "Use Carbon Aware Job Processing to optimize the carbon footprint when scheduling (recurring) jobs."
 date: 2025-06-13T09:15:00+02:00
+lastmod: 2026-12-10T00:00:00+01:00
 layout: "documentation"
 menu: 
   sidebar:
@@ -26,14 +27,14 @@ jobScheduler.scheduleRecurrently("id-2", "0 16 * * * [PT3H/PT3H]", x->doWork())
 
 These recurring jobs will create jobs in the `AWAITING` state (see _Pending Jobs_ in the Dashboard), ready to be `SCHEDULED` at the optimal time. JobRunr guarantees that all jobs will be executed within the margin; even if there is no data available or the margin is too small.
 
-> More examples and details on how to schedule carbon aware jobs can be found in the [Background methods: Carbon aware jobs]({{< ref "documentation/background-methods/carbon-aware-jobs" >}}) section.
+> More examples and details on how to schedule carbon aware jobs can be found in the [Background methods: Carbon aware jobs]({{< ref "documentation/scheduler/carbon-aware-jobs" >}}) section.
 
 ## Architectural overview
 
-For jobs to be scheduled carbon aware, JobRunr needs to fetch carbon information from the _JobRunr Carbon Intensity API_ that acts as a buffer between JobRunr and ENTSO-E or any other future data provider. The API is hosted at `api.jobrunr.io/carbon-intensity` and is configurable in [JobRunr Pro]({{< ref "documentation/pro" >}}). 
+For jobs to be scheduled carbon aware, JobRunr needs to fetch carbon information from the _JobRunr Carbon Intensity API_ that acts as a buffer between JobRunr and ENTSO-E or any other future data provider. The API is hosted at `api.jobrunr.io/carbon-intensity` and is configurable in [JobRunr Pro]({{< ref "pro" >}}). 
 
 > [!IMPORTANT]
-> Please make sure that the firewall allows the JobRunr server to reach `api.jobrunr.io`. If not, JobRunr will fall back to regular scheduling. See [carbon aware jobs: important remarks]({{< ref "documentation/background-methods/carbon-aware-jobs/#-important-remarks" >}}).
+> Please make sure that the firewall allows the JobRunr server to reach `api.jobrunr.io`. If not, JobRunr will fall back to regular scheduling. See [carbon aware jobs: important remarks]({{< ref "documentation/scheduler/carbon-aware-jobs#-important-remarks" >}}).
 
 Once it has carbon intensity data, you can add slack to a certain job schedule by providing a margin. JobRunr will then optimize that job within the specified margin based on the carbon intensity data. 
 
@@ -139,11 +140,21 @@ On the carbon aware job processing configuration class, the following parameters
 > [!NOTE]
 > You can only set either `areaCode`, `externalCode`, or `externalIdentifier` as region keys. A `dataProvider` is required in conjunction with the `externalCode` or `externalIdentifier`. 
 
-Once you have Carbon Aware Job Processing configured, it is time to take a look at how to enhance your jobs with the carbon aware margin: see [Carbon aware jobs]({{< ref "documentation/background-methods/carbon-aware-jobs" >}}) in the docs.
-
-<script type="text/javascript" src="https://unpkg.com/tabulator-tables@6.3.0/dist/js/tabulator.min.js"></script>
+Once you have Carbon Aware Job Processing configured, it is time to take a look at how to enhance your jobs with the carbon aware margin: see [Carbon aware jobs]({{< ref "documentation/scheduler/carbon-aware-jobs" >}}) in the docs.
 
 <script>
+function loadFromCdn(tag, attrs, insert) {
+  return new Promise((resolve, reject) => {
+    const el = Object.assign(document.createElement(tag), attrs, { onload: resolve, onerror: reject });
+    insert(el);
+  });
+}
+
+const tabulatorReady = Promise.all([
+  loadFromCdn('link', { rel: 'stylesheet', href: 'https://unpkg.com/tabulator-tables@6.3.0/dist/css/tabulator_simple.min.css' }, el => document.head.prepend(el)),
+  loadFromCdn('script', { src: 'https://unpkg.com/tabulator-tables@6.3.0/dist/js/tabulator.min.js' }, el => document.head.append(el))
+]);
+
 function renderProviderCard(provider) {
   return `
     <article class="card">
@@ -174,9 +185,11 @@ fetch('https://api.jobrunr.io/carbon-intensity/data-providers')
 
 let table;
 
-fetch('https://api.jobrunr.io/carbon-intensity/areas')
-  .then(response => response.json())
-  .then(areas => {
+Promise.all([
+  fetch('https://api.jobrunr.io/carbon-intensity/areas').then(response => response.json()),
+  tabulatorReady
+])
+  .then(([areas]) => {
     table = new Tabulator("#areas-table", {
       data: areas,
       height: 500,

@@ -3,6 +3,7 @@ title: "Background Job Scheduling in Spring Boot"
 description: "Learn how to schedule fire-and-forget, delayed, and recurring background jobs in a Spring Boot application using the JobRunr Spring Boot Starter. A persistent, distributed alternative to @Scheduled."
 keywords: ["spring boot background jobs", "spring boot job scheduler", "spring boot task scheduling", "spring boot cron job", "jobrunr spring boot starter", "quartz scheduler spring boot", "ShedLock spring boot"]
 date: 2026-06-16T00:00:00+02:00
+lastmod: 2026-12-10T00:00:00+01:00
 layout: "documentation"
 menu:
   sidebar:
@@ -55,7 +56,7 @@ implementation 'org.jobrunr:jobrunr-spring-boot-4-starter:{{< param "JobRunrVers
 > For Spring Boot 3, replace `jobrunr-spring-boot-4-starter` with `jobrunr-spring-boot-3-starter`. The `jobrunr-spring-boot-4-starter` artifact requires JobRunr 8.3.0 or higher.
 
 > [!PRO]
-> Using JobRunr Pro? Replace `jobrunr-spring-boot-4-starter` with `jobrunr-pro-spring-boot-4-starter` and add the private Maven repository. See [Pro Installation]({{< ref "documentation/pro/installation" >}}) for the full setup.
+> Using JobRunr Pro? Replace `jobrunr-spring-boot-4-starter` with `jobrunr-pro-spring-boot-4-starter` and add the private Maven repository. See [Installation]({{< ref "documentation/installation" >}}?edition=pro&stack=spring) for the full setup.
 
 ## Step 2: Configure JobRunr
 
@@ -218,4 +219,4 @@ Open the dashboard at [http://localhost:8000/dashboard](http://localhost:8000/da
 - **Use a real database:** H2 is fine for local development but data is lost on restart. Before going to production, configure a persistent database. JobRunr picks up any `DataSource` bean automatically — see [Storage]({{< ref "documentation/storage" >}}) for all supported databases.
 - **Configure the starter:** Worker count, retry policy, poll interval, and dashboard credentials are all configurable via `application.properties`. See the full [Spring Boot Starter reference]({{< ref "documentation/configuration/spring" >}}).
 - **Explore health and metrics:** The starter registers Spring Boot Actuator health indicators automatically. Micrometer metrics are also available to plug into your observability platform of choice.
-- {{< badge >}}JobRunr Pro{{< /badge >}} **Scale with JobRunr Pro:** Unlock batches, job chaining, priority queues, rate limiting, transaction-aware job creation, and an advanced dashboard. See [JobRunr Pro]({{< ref "documentation/pro" >}}).
+- {{< badge >}}JobRunr Pro{{< /badge >}} **Scale with JobRunr Pro:** Unlock batches, job chaining, priority queues, rate limiting, transaction-aware job creation, and an advanced dashboard. See [JobRunr Pro]({{< ref "pro" >}}).

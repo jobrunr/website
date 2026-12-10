@@ -216,22 +216,22 @@ JobRunr is built to ensure the reliability of background job processing with fea
 
 ### Dealing with Exceptions and Retries
 <!-- TODO Mention that we presented a few a example on how to configure the retries earlier and they can learn more in the docs -->
-JobRunr [automatically retries failed jobs]({{<ref "documentation/background-methods/dealing-with-exceptions.md">}}) with exponential back-off policy by default, a feature included in the free version. For more complex scenarios, [JobRunr Pro offers custom retry policies]({{<ref "documentation/background-methods/dealing-with-exceptions.md#a-custom-retrypolicy-for-all-your-jobs">}}), allowing developers to fine-tune retry behavior to match specific requirements. These retry mechanisms ensure that transient errors are handled seamlessly.
+JobRunr [automatically retries failed jobs]({{<ref "documentation/executor/dealing-with-exceptions">}}) with exponential back-off policy by default, a feature included in the free version. For more complex scenarios, [JobRunr Pro offers custom retry policies]({{<ref "documentation/executor/dealing-with-exceptions#a-custom-retrypolicy-for-all-your-jobs">}}), allowing developers to fine-tune retry behavior to match specific requirements. These retry mechanisms ensure that transient errors are handled seamlessly.
 
 ### Observability
 
-Observability is critical for identifying issues in job execution. JobRunr provides a [Web UI]({{<ref "documentation/background-methods/dashboard.md">}}) and [Micrometer](https://micrometer.io/) metrics to give you instant insights on how your jobs are doing. [JobRunr Pro](https://www.jobrunr.io/en/documentation/pro/) provides an enhanced [Dashboard]({{<ref "documentation/pro/jobrunr-pro-dashboard.md">}}) and integrates with tools like [Jaeger](https://www.jaegertracing.io/), [HoneyComb](https://www.honeycomb.io) or [New Relic](https://newrelic.com), providing developers with real-time insights into metrics such as failure rates, job durations, and retry counts. These insights are especially useful for non-idempotent jobs, helping to proactively address issues.
+Observability is critical for identifying issues in job execution. JobRunr provides a [Web UI]({{<ref "documentation/dashboard">}}) and [Micrometer](https://micrometer.io/) metrics to give you instant insights on how your jobs are doing. [JobRunr Pro](https://www.jobrunr.io/en/pro/) provides an enhanced [Dashboard]({{<ref "documentation/dashboard/pro/advanced-dashboard">}}) and integrates with tools like [Jaeger](https://www.jaegertracing.io/), [HoneyComb](https://www.honeycomb.io) or [New Relic](https://newrelic.com), providing developers with real-time insights into metrics such as failure rates, job durations, and retry counts. These insights are especially useful for non-idempotent jobs, helping to proactively address issues.
 
 ### Job Timeouts
 
-In cases where jobs hang indefinitely, [JobRunr Pro](https://www.jobrunr.io/en/documentation/pro/) provides the ability to define job timeouts. This feature ensures that long-running jobs are automatically canceled after a specified duration, freeing up system resources and allowing retries to proceed safely.
+In cases where jobs hang indefinitely, [JobRunr Pro](https://www.jobrunr.io/en/pro/) provides the ability to define job timeouts. This feature ensures that long-running jobs are automatically canceled after a specified duration, freeing up system resources and allowing retries to proceed safely.
 
 ### Job Chaining
 
-For workflows requiring sequential execution, [JobRunr Pro](https://www.jobrunr.io/en/documentation/pro/) supports job chaining. This ensures that dependent tasks execute only after preceding tasks succeed, maintaining data consistency and workflow integrity.
+For workflows requiring sequential execution, [JobRunr Pro](https://www.jobrunr.io/en/pro/) supports job chaining. This ensures that dependent tasks execute only after preceding tasks succeed, maintaining data consistency and workflow integrity.
 
 ## Conclusion
 
 Idempotence and re-entrancy are vital for ensuring robust and reliable background jobs in JobRunr. By simplifying arguments, ensuring re-entrant behavior, and allowing exceptions to propagate, you can design background jobs that are efficient, fault-tolerant, and scalable.
 
-Additionally, [JobRunr Pro](https://www.jobrunr.io/en/documentation/pro/) enhances reliability with features like custom retry policies, job timeouts, and observability tools.
+Additionally, [JobRunr Pro](https://www.jobrunr.io/en/pro/) enhances reliability with features like custom retry policies, job timeouts, and observability tools.

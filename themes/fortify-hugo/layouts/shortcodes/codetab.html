@@ -23,8 +23,8 @@
 {{- $tabs := .Parent.Store.Get "tabs" -}}
 {{- $index := len $tabs | sub 1 -}}
 
-{{- /* Get group ID from parent */ -}}
-{{- $groupId := printf "codetabs-%d" .Parent.Ordinal -}}
+{{- /* Placeholder, replaced by the parent codetabs with its unique group id */ -}}
+{{- $groupId := "CODETABS-GROUP-ID" -}}
 
 {{- /* Build IDs */ -}}
 {{- $tabId := printf "%s-tab-%s" $groupId $type -}}

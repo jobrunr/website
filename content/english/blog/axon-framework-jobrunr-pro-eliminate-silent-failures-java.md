@@ -36,7 +36,7 @@ In generic messaging setups, this creates a dangerous "half-happened" state.
 
 Without a mechanism to enforce time boundaries on each step, the saga sits open indefinitely. Funds remain reserved. The user sees a pending transaction. The audit trail records a process that started but never concluded. And the system, from the outside, looks fine — but the business reality is broken.
 
-This is the problem that deadline management exists to solve. It is how you ensure that correctness is enforced by the platform, not left to ad-hoc application discipline. And it's why the combination of [Axon Framework](https://www.axoniq.io/products/axon-framework) and [JobRunr Pro]({{< ref "documentation/pro" >}}) forms something more cohesive than the sum of its parts: ensuring that even when the network falls silent, your architecture structurally guarantees an outcome.
+This is the problem that deadline management exists to solve. It is how you ensure that correctness is enforced by the platform, not left to ad-hoc application discipline. And it's why the combination of [Axon Framework](https://www.axoniq.io/products/axon-framework) and [JobRunr Pro]({{< ref "pro" >}}) forms something more cohesive than the sum of its parts: ensuring that even when the network falls silent, your architecture structurally guarantees an outcome.
 
 ## How Axon Framework handles event sourcing, CQRS, and long-running Sagas
 
@@ -174,7 +174,7 @@ That's the design goal worth chasing. Not systems that look correct in monitorin
 **JobRunr:**
 
 - [Axon Framework + JobRunr Pro: Saga deadlines done right]({{< ref "axon-framework-jobrunr-pro.md" >}}) — the original joint post with a full walkthrough and YouTube demo
-- [JobRunr Pro documentation]({{< ref "documentation/pro" >}}) — clustering, dashboard configuration, misfire management, and more
+- [JobRunr Pro documentation]({{< ref "pro" >}}) — clustering, dashboard configuration, misfire management, and more
 
 ---
 

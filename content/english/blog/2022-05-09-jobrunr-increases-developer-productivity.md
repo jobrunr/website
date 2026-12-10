@@ -26,7 +26,7 @@ The problem? Developers context-switch constantly. A single "quick question" fro
 
 ## How One Team Fixed This
 
-This particular customer did something smart: they gave first line support direct access to the [JobRunr Pro Dashboard](/en/documentation/pro/jobrunr-pro-dashboard/).
+This particular customer did something smart: they gave first line support direct access to the [JobRunr Pro Dashboard](/en/documentation/dashboard/pro/advanced-dashboard/).
 
 <figure>
 <video src="/documentation/jobrunr-pro-advanced-search.mp4" autoplay loop muted playsinline class="kg-image"></video>

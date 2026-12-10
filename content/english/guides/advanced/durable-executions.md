@@ -20,7 +20,7 @@ This is the problem **durable executions** solve. With JobRunr's `runStepOnce`, 
 ## Prerequisites
 
 - JobRunr 8.0.0 or later
-- You already know how to [enqueue a job]({{<ref "documentation/background-methods/enqueueing-jobs.md">}}) and [configure JobRunr]({{<ref "documentation/configuration/_index.md">}})
+- You already know how to [enqueue a job]({{<ref "documentation/scheduler/enqueueing-jobs">}}) and [configure JobRunr]({{<ref "documentation/configuration/_index.md">}})
 - Basic understanding of the JobRunr job lifecycle (ENQUEUED → PROCESSING → SUCCEEDED), and that failed jobs are retried automatically
 
 ## The problem: a retry repeats everything
@@ -201,7 +201,7 @@ A few more things worth knowing:
 
 - **Step ids must be stable and unique.** Reusing an id across two different steps will mark the second one complete before it runs. Renaming an id makes JobRunr think it is a new step.
 - **Retries are configurable.** By default JobRunr retries a failed job up to 10 times with exponential back-off. Durable executions make each of those retries cheap, because only the unfinished work runs.
-- **It is not a workflow engine.** `runStepOnce` makes a single job with multiple steps durable. For fan-out, branching, and coordinating many jobs, look at [job chaining]({{<ref "documentation/pro/job-chaining.md">}}) and [batches]({{<ref "documentation/pro/batches.md">}}) in JobRunr Pro.
+- **It is not a workflow engine.** `runStepOnce` makes a single job with multiple steps durable. For fan-out, branching, and coordinating many jobs, look at [job chaining]({{<ref "documentation/scheduler/pro/job-chaining">}}) and [batches]({{<ref "documentation/scheduler/pro/batches">}}) in JobRunr Pro.
 
 ## When to use durable executions
 

@@ -39,7 +39,7 @@ Integrar JobRunr en tus proyectos Java es sencillo:
 1. Añade las dependencias: incluye JobRunr en tu proyecto con Maven, Gradle, etc., y no te olvides de una librería JSON compatible. Consulta [las instrucciones de instalación](/en/documentation/installation/) para ver ejemplos. 
 2. Configuración: configura JobRunr con su [Fluent Java API](/en/documentation/configuration/fluent/) o mediante las integraciones con frameworks como Spring Boot, Quarkus o Micronaut. Consulta la [documentación de configuración](/en/documentation/configuration/) para ver ejemplos.
 3. Planifica jobs: usa la API de JobRunr para planificar jobs, configurar tareas recurrentes o lanzar jobs en momentos concretos. Consulta la [documentación de background methods](/en/documentation/background-methods/) para ver ejemplos.
-4. Monitorización: sigue de cerca tus jobs en segundo plano con el dashboard de JobRunr, que te muestra el rendimiento y el estado de un vistazo. Consulta la [documentación de logging y dashboard](/en/documentation/background-methods/logging-progress/) para ver ejemplos.
+4. Monitorización: sigue de cerca tus jobs en segundo plano con el dashboard de JobRunr, que te muestra el rendimiento y el estado de un vistazo. Consulta la [documentación de logging y dashboard](/en/documentation/dashboard/logging-progress/) para ver ejemplos.
 
 
 ## Conclusión

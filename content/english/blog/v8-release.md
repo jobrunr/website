@@ -51,7 +51,7 @@ Want to get started? Great! Here are a few more articles that will be of great h
 
 - The [How To Reduce Your Carbon Impact With Carbon Aware Jobs](/en/guides/intro/how-to-reduce-carbon-impact-with-carbon-aware-jobs/) guide for more examples and how to correctly configure your setup.
 - The [Carbon Aware Processing: Configuration](/en/documentation/configuration/carbon-aware/) documentation and
-- The [Background Methods: Carbon Aware Jobs](/en/documentation/background-methods/carbon-aware-jobs/) documentation for more in-depth information about the feature.
+- The [Background Methods: Carbon Aware Jobs](/en/documentation/scheduler/carbon-aware-jobs/) documentation for more in-depth information about the feature.
 
 ### Kotlin Serialization Support
 
@@ -116,7 +116,7 @@ This UI Dashboard looks & works exactly the same as the one you are used to, but
 
 Configuration is easy with the auto-discoverability settings turned on: each cluster will announce itself to the Multi-Cluster Dashboard server through HTTP, and if the server does not receive timely pings, it will assume a cluster went down. Of course, you can still configure everything by hand, including directly pointing to data providers in case you do not have a dashboard server running on the clusters.
 
-See the [Multi-Cluster Dashboard Documentation](/en/documentation/pro/jobrunr-pro-multi-dashboard/) for more information on its architectural approach and how to configuration it. 
+See the [Multi-Cluster Dashboard Documentation](/en/documentation/dashboard/pro/multi-cluster-dashboard/) for more information on its architectural approach and how to configuration it. 
 
 ### And more!
 

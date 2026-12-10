@@ -37,7 +37,7 @@ Each of these is solvable. The hard part is that they have to hold at the same t
 
 Every instance writes a heartbeat, every 15 seconds by default. When the master stops, the next longest-running instance takes over the planning. You do not set up the election or the failover, and no extra coordination service is involved. The database is the only shared component.
 
-When a customer changes or deletes a schedule, the run that was already planned is the part to watch. JobRunr Pro detects the change, removes that run and plans the new one. JobRunr OSS makes no promise here: the planned run stays where it is, so a change may not apply right away. A schedule that goes from monthly to hourly can keep waiting for the monthly run that was already planned. In OSS, the most predictable way to change a schedule is to delete it and create it again under a new id. The run that was already planned for the old one is [yours to clean up]({{< ref "documentation/background-methods/recurring-jobs.md#deleting-recurring-jobs" >}}), through the `StorageProvider` or the dashboard.
+When a customer changes or deletes a schedule, the run that was already planned is the part to watch. JobRunr Pro detects the change, removes that run and plans the new one. JobRunr OSS makes no promise here: the planned run stays where it is, so a change may not apply right away. A schedule that goes from monthly to hourly can keep waiting for the monthly run that was already planned. In OSS, the most predictable way to change a schedule is to delete it and create it again under a new id. The run that was already planned for the old one is [yours to clean up]({{< ref "documentation/scheduler/recurring-jobs.md#deleting-recurring-jobs" >}}), through the `StorageProvider` or the dashboard.
 
 ```java
 public void saveSchedule(String customerId, String cron, ZoneId zone) {
@@ -54,8 +54,8 @@ public void removeSchedule(String customerId) {
 
 A scheduler that only fires a trigger leaves the rest to you. Here every run is a normal job, so each one comes with more than a start time:
 
-- **Retries.** A run that throws an exception is retried automatically, 10 times by default, with exponential back-off. You can [configure the number of retries]({{< ref "documentation/background-methods/dealing-with-exceptions.md#how-to-configure-the-amount-of-retries" >}}).
-- **A dashboard that shows what happened.** JobRunr ships with a [built-in dashboard]({{< ref "documentation/background-methods/dashboard.md" >}}). It lists every schedule and every run, and for each run its state, its attempts and its exceptions. When a firmware update fails, or a server crashes halfway, you open the dashboard and see that the update never happened, for which customer, and why. A run that is out of retries stays in the dashboard as failed until someone retries or deletes it from there. With Pro you can also send job traces to your observability platform through [OpenTelemetry]({{< ref "guides/advanced/observability-tracing.md" >}}) and alert on failures there.
+- **Retries.** A run that throws an exception is retried automatically, 10 times by default, with exponential back-off. You can [configure the number of retries]({{< ref "documentation/executor/dealing-with-exceptions.md#how-to-configure-the-amount-of-retries" >}}).
+- **A dashboard that shows what happened.** JobRunr ships with a [built-in dashboard]({{< ref "documentation/dashboard" >}}). It lists every schedule and every run, and for each run its state, its attempts and its exceptions. When a firmware update fails, or a server crashes halfway, you open the dashboard and see that the update never happened, for which customer, and why. A run that is out of retries stays in the dashboard as failed until someone retries or deletes it from there. With Pro you can also send job traces to your observability platform through [OpenTelemetry]({{< ref "guides/advanced/observability-tracing.md" >}}) and alert on failures there.
 - **Recovery after a crash.** A run that was busy on an instance that died is picked up by another instance. Nobody has to find out by hand what was running at that moment.
 - **Resuming where it stopped.** A plain loop over a million devices has no memory. When the server crashes at device 600,000, nothing knows where it stopped, so you run the whole loop again or you guess. With the [fan out pattern]({{< ref "use-case/pattern-update-millions-of-rows.md" >}}) the run creates one small job per chunk of devices, and only the chunks that were interrupted are done again. Inside a single job, [durable steps]({{< ref "use-case/pattern-never-charge-twice.md" >}}) skip the steps that already finished.
 
@@ -131,7 +131,7 @@ If you need more than a scheduled thread pool, use a library that already handle
 | No overlapping runs of the same schedule | Yes | Yes |
 | Dashboard with every schedule and every run | Yes | Yes |
 | Number of schedules | Up to about 100 | 100,000 and more |
-| Start time of a run | Within the poll interval | [Within a second]({{< ref "documentation/pro/real-time-scheduling.md" >}}) |
+| Start time of a run | Within the poll interval | [Within a second]({{< ref "documentation/scheduler/pro/real-time-scheduling.md" >}}) |
 | Runs that were missed while everything was down | Skipped | Can be caught up |
 | Pause and resume one schedule | No | Yes |
 | A schedule with an end date, for a customer who leaves next year | No | Yes |
@@ -165,4 +165,4 @@ If you need more than a scheduled thread pool, use a library that already handle
 
 ## Check the fit for your own system
 
-Paste the URL of this page into your coding agent and ask whether the pattern fits your codebase. Or read the docs on [recurring jobs]({{< ref "documentation/background-methods/recurring-jobs.md" >}}).
+Paste the URL of this page into your coding agent and ask whether the pattern fits your codebase. Or read the docs on [recurring jobs]({{< ref "documentation/scheduler/recurring-jobs.md" >}}).

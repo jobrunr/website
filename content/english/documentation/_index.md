@@ -4,7 +4,7 @@ translationKey: "documentation"
 keywords: ["Java Job Manager", "Quartz Alternative", "Spring Batch Alternative", "Distributed Java Job Processing", "Background Job Scheduling", "java scheduler", "java cron", "job runner", "jobrunner", "JVM background jobs", "background job processing JVM"]
 description: "Run background jobs on the JVM with ease with persistence, automatic retries, and monitoring."
 date: 2020-04-30T11:12:23+02:00
-lastmod: 2026-03-31T00:00:00+02:00
+lastmod: 2026-12-10T00:00:00+01:00
 layout: "documentation"
 menu:
   sidebar:
@@ -82,7 +82,7 @@ flowchart LR
 - **Just getting started?** Pick a [quick-start guide]({{< ref "documentation/getting-started" >}}) depending on your stack. You'll be up and running in 5 minutes!
 - **Adding JobRunr to your project?** See [Installation]({{< ref "documentation/installation" >}}) and pick a [StorageProvider]({{< ref "documentation/storage" >}}).
 - **Integrating with your framework?** Choose your setup: [Spring Boot]({{< ref "documentation/configuration/spring" >}}), [Micronaut]({{< ref "documentation/configuration/micronaut" >}}), [Quarkus]({{< ref "documentation/configuration/quarkus" >}}), or the [Fluent API]({{< ref "documentation/configuration/fluent" >}}).
-- **Need enterprise features?** [JobRunr Pro]({{< ref "documentation/pro" >}}) adds batches, job chaining (aka workflows), priority queues, rate limiting, SSO, and more.
+- **Need enterprise features?** [JobRunr Pro]({{< ref "pro" >}}) adds batches, job chaining (aka workflows), priority queues, rate limiting, SSO, and more.
 
 {{< trial-button >}}
 
@@ -218,4 +218,4 @@ The `JobRunrDashboardWebServer` is a built-in web UI available at `http://localh
 > By default, the dashboard is disabled. You need to explicitly enable it.
 
 > [!PRO]
-> Need advanced search, authentication, a custom context path, or embedding within your framework's server? See [JobRunr Pro Dashboard]({{< ref "documentation/pro/jobrunr-pro-dashboard" >}}).
+> Need advanced search, authentication, a custom context path, or embedding within your framework's server? See [JobRunr Pro Dashboard]({{< ref "documentation/dashboard/pro/advanced-dashboard" >}}).

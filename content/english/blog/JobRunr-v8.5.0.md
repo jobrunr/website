@@ -198,7 +198,7 @@ DEBUG o.j.dashboard.DashboardAuditLogger - User(id='user@jobrunr.io', username='
 ```
 {{</ codeblock >}}
 
-This works seamlessly with JobRunr Pro's existing [Single Sign-On integration](/en/documentation/pro/sso-authentication/), so the logged user identity comes directly from your identity provider.
+This works seamlessly with JobRunr Pro's existing [Single Sign-On integration](/en/documentation/dashboard/pro/single-sign-on/), so the logged user identity comes directly from your identity provider.
 
 ---
 

@@ -2,13 +2,14 @@
 title: "References"
 translationKey: "references"
 description: "JavaDocs, release notes, and API references for JobRunr and JobRunr Pro."
-lastmod: 2026-03-31T00:00:00+02:00
+date: 2026-03-31T10:18:33+02:00
+lastmod: 2026-12-10T00:00:00+01:00
 layout: "documentation"
 menu:
   sidebar:
     identifier: references
     name: References
-    weight: 94
+    weight: 90
 sitemap:
   priority: 0.3
   changeFreq: monthly

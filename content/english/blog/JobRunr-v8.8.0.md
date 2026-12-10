@@ -54,7 +54,7 @@ StorageProvider recovers.
 
 The first failing poll at 12:03:55 only shows up if you enable DEBUG logging. The database came back just before 12:05, and processing resumed on its own with no restarts and no bug report template in sight.
 
-And if your database stays down? JobRunr OSS shuts the background job server down cleanly after repeated failures. JobRunr Pro goes further with [database fault tolerance](/en/documentation/pro/database-fault-tolerance/): it pauses processing while the database is unreachable and picks the work back up automatically once it recovers.
+And if your database stays down? JobRunr OSS shuts the background job server down cleanly after repeated failures. JobRunr Pro goes further with [database fault tolerance](/en/documentation/storage/pro/database-fault-tolerance/): it pauses processing while the database is unreachable and picks the work back up automatically once it recovers.
 
 ---
 

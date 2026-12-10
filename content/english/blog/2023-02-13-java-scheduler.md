@@ -38,7 +38,7 @@ To summarise, a good scheduler is one that is easy-to-use, reliable, and designe
 
 JobRunr ticks all these boxes, making it the ideal choice for teams looking to improve their workload automation and increase productivity.
 
-> Of course, a scheduler can have more features than those listed, such as [priority queues]({{< ref "/documentation/pro/priority-queues" >}}), [multi-tenancy]({{< ref "/documentation/pro/dynamic-queues" >}}), [rate limiting]({{< ref "/documentation/pro/rate-limiters" >}}), etc., which makes it even better, as long as they do not make it more complex.
+> Of course, a scheduler can have more features than those listed, such as [priority queues]({{< ref "documentation/executor/pro/priority-queues" >}}), [multi-tenancy]({{< ref "documentation/executor/pro/dynamic-queues" >}}), [rate limiting]({{< ref "documentation/executor/pro/rate-limiters" >}}), etc., which makes it even better, as long as they do not make it more complex.
 
 ## Choosing the best Java job scheduler
 
@@ -163,7 +163,7 @@ jobScheduler.enqueue(() -> myService.doWork());
 
 This line makes sure that the lambda, including type, method, and arguments, is serialized as JSON to persistent storage (an RDBMS like Oracle, Postgres, MySql, and MariaDB or a NoSQL database).
 
-A dedicated worker pool of threads running in all the different BackgroundJobServers will then execute these queued background jobs as soon as possible, in a first-in-first-out manner. JobRunr guarantees the **execution of your job by a single worker** by means of optimistic locking. On JDK 21 and later, these workers are [virtual threads]({{< ref "documentation/configuration/virtual-threads" >}}) by default.
+A dedicated worker pool of threads running in all the different BackgroundJobServers will then execute these queued background jobs as soon as possible, in a first-in-first-out manner. JobRunr guarantees the **execution of your job by a single worker** by means of optimistic locking. On JDK 21 and later, these workers are [virtual threads]({{< ref "documentation/executor/virtual-threads" >}}) by default.
 
 #### Schedule a job in the future:
 We can also schedule jobs in the future using the schedule method:
@@ -227,7 +227,7 @@ A completed step never runs again, but a step that is running at the moment the 
 ### 5. Visit the Web UI and see how your jobs are doing!
 ![](/documentation/jobs-enqueued.webp "An overview of all enqueued jobs")
 
-The [dashboard]({{< ref "/documentation/background-methods/dashboard" >}}) provides an overview of all enqueued jobs, and other states, helping you track the status of each job and ensure reliable execution. By default it runs on port 8000, so open `http://localhost:8000` once your application is up.
+The [dashboard]({{< ref "/documentation/dashboard" >}}) provides an overview of all enqueued jobs, and other states, helping you track the status of each job and ensure reliable execution. By default it runs on port 8000, so open `http://localhost:8000` once your application is up.
 
 Open a job and switch its history to Chart to see every attempt of the job on a timeline, including the individual steps of a durable job, so you see at a glance which step failed and which steps the retry skipped.
 

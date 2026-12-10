@@ -99,7 +99,7 @@ Líderes del sector confían en ella y la usan: la versión open source de **Job
 
 Algunas cosas que no encontrarás en Quartz:
 
-- **Virtual threads.** En JDK 21 y posteriores, JobRunr ejecuta tus jobs en [virtual threads](/en/documentation/configuration/virtual-threads/) por defecto, lo que da un throughput significativamente mayor en jobs limitados por E/S. Nuestro post sobre [opciones de threading para jobs en Java](/en/blog/java-job-threading-options/) explica cuándo ayudan y cuándo perjudican.
+- **Virtual threads.** En JDK 21 y posteriores, JobRunr ejecuta tus jobs en [virtual threads](/en/documentation/executor/virtual-threads/) por defecto, lo que da un throughput significativamente mayor en jobs limitados por E/S. Nuestro post sobre [opciones de threading para jobs en Java](/en/blog/java-job-threading-options/) explica cuándo ayudan y cuándo perjudican.
 - **Jobs durables.** Envuelve cada paso de un job en `jobContext.runStepOnce("charge-card", () -> ...)` y un reintento se salta todos los pasos que ya se completaron, de modo que un fallo del servidor de correo no hace que se le cobre dos veces al cliente. Mantén [idempotente](/en/blog/idempotence-in-java-job-scheduling/) el efecto secundario dentro de un paso, y lee la [guía de ejecuciones durables](/en/guides/advanced/durable-executions/) para los detalles.
 - **Un Chart del historial del job.** El dashboard dibuja cada intento de un job, hasta los pasos durables individuales, para que veas qué paso falló y qué pasos se saltaron en el reintento.
 - **Starters para Spring Boot 3 y 4, Quarkus y Micronaut**, así que JobRunr sigue las actualizaciones de framework que ya ibas a hacer de todos modos.

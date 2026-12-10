@@ -58,6 +58,6 @@ Register anyway. Every registrant on LinkedIn gets the recording within 24 hours
 `runStepOnce` is already in JobRunr today, so you can try durable steps before the webinar:
 
 - [Durable executions guide](/en/guides/advanced/durable-executions/)
-- [Batches in JobRunr Pro](/en/documentation/pro/batches/)
+- [Batches in JobRunr Pro](/en/documentation/scheduler/pro/batches/)
 
 See you on Thursday 1 October.

@@ -67,7 +67,7 @@ This is especially crucial in banking applications where your database is often 
 The last thing you want is your background job to process monthly statements interfering with calculating a real-time fee.
 
 ## The Features That Actually Mattered for Us
-### [JobFilters](/en/documentation/pro/job-filters/)
+### [JobFilters]({{< ref "documentation/executor/job-filters" >}})
 This is where [JobRunr Pro](/en/pro) shows its distributed systems maturity.
 When you're running jobs across multiple nodes in a cluster, thread-local variables become... complicated.
 Add multi-tenancy to the mix (because of course we're multi-tenant), and JobFilters become absolutely essential.
@@ -105,7 +105,7 @@ class UserContextServerFilter : JobServerFilter {
     }
 }
 ```
-### [Job Dependencies & Workflows](/en/documentation/background-methods/background-jobs-dependencies/)
+### [Job Dependencies & Workflows](/en/documentation/executor/background-jobs-dependencies/)
 This is where <b>JobRunr Pro</b> really <b>shines for complex financial operations</b>.
 Being able to define job dependencies means we can orchestrate multi-step processes without the usual coordination headaches.
 The parent job functionality gave us a solid foundation, but we sprinkled some extra magic on top to make chunking easier.
@@ -159,11 +159,11 @@ override fun startProcessingWorkflow(batchId: String): JobProId {
 
 Take invoice generation, for example. We need to calculate all fees for the period, apply any promotional discounts, generate invoice files, and then send notifications.
 
-With [JobRunr Pro](/en/pro)'s [workflow capabilities](/en/documentation/pro/job-chaining/), we can chain these steps together elegantly—if fee calculation fails, we don't waste time generating invoice files.
+With [JobRunr Pro](/en/pro)'s [workflow capabilities](/en/documentation/scheduler/pro/job-chaining/), we can chain these steps together elegantly—if fee calculation fails, we don't waste time generating invoice files.
 If invoice generation succeeds but notification fails, we can retry just the notification step.
 <b>It's like having a state machine, but without the complexity.</b>
 
-### [Priority Queues](/en/documentation/pro/priority-queues/)
+### [Priority Queues](/en/documentation/executor/pro/priority-queues/)
 
 In fintech, latency isn't just an annoyance; it’s a liability.
 We learned the hard way that in a mixed-workload environment, you cannot treat a user waiting for a One-Time Password (OTP) the same way you treat a nightly report generation task.

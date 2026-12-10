@@ -44,7 +44,7 @@ If your server restarts between now and 10am tomorrow, the job is still there. I
 
 "Every morning at 8." Agents set up repeating tasks constantly. The naive version is an in-memory timer that dies the moment the process restarts. Then one morning the 8am summary silently does not run, and nobody notices until a customer asks where their report is.
 
-A [recurring job](https://www.jobrunr.io/en/documentation/background-methods/recurring-jobs/) is declared once and owned by the scheduler from then on. In a Spring, Micronaut, or Quarkus application you can declare it right on the method:
+A [recurring job](https://www.jobrunr.io/en/documentation/scheduler/recurring-jobs/) is declared once and owned by the scheduler from then on. In a Spring, Micronaut, or Quarkus application you can declare it right on the method:
 
 ```java
 @Recurring(id = "morning-email-summary", cron = "0 8 * * *")
@@ -68,7 +68,7 @@ The schedule is stored. It runs whether or not the machine that created it is st
 
 LLM calls fail. APIs rate-limit you. Networks blip. A document is briefly locked. In a normal request you would throw an error and move on. In an agent, that means a task the user actually asked for just silently did not happen.
 
-Agents need retries with back-off, by default, not as something you remember to bolt on. JobRunr [retries failed jobs automatically](https://www.jobrunr.io/en/documentation/background-methods/dealing-with-exceptions/): 10 attempts by default with an exponential back-off policy, tunable per job with `@Job(retries = ...)`. When the attempts are exhausted, the job lands in the dashboard as `FAILED` with its full stack trace, where it stays until you deal with it. It is never silently dropped.
+Agents need retries with back-off, by default, not as something you remember to bolt on. JobRunr [retries failed jobs automatically](https://www.jobrunr.io/en/documentation/executor/dealing-with-exceptions/): 10 attempts by default with an exponential back-off policy, tunable per job with `@Job(retries = ...)`. When the attempts are exhausted, the job lands in the dashboard as `FAILED` with its full stack trace, where it stays until you deal with it. It is never silently dropped.
 
 There is a catch, though: a retry re-runs your method from the top. If a multi-step task (summarize, embed, index, notify) runs as a single job, a failure on the last step re-runs and re-pays for every step that already succeeded. The fix is to give each step its own job and chain them, so only the failed step ever retries.
 
@@ -110,7 +110,7 @@ public class DocumentAnalysisAgent {
 }
 ```
 
-[`continueWith`](https://www.jobrunr.io/en/documentation/pro/job-chaining/) is part of JobRunr Pro. Each step is still its own retryable job, and a later step only runs once the previous one has succeeded, so a failure retries that single step instead of the whole pipeline. You still want each step to be safe to repeat ([why idempotence matters in Java job scheduling](https://www.jobrunr.io/en/blog/idempotence-in-java-job-scheduling/)).
+[`continueWith`](https://www.jobrunr.io/en/documentation/scheduler/pro/job-chaining/) is part of JobRunr Pro. Each step is still its own retryable job, and a later step only runs once the previous one has succeeded, so a failure retries that single step instead of the whole pipeline. You still want each step to be safe to repeat ([why idempotence matters in Java job scheduling](https://www.jobrunr.io/en/blog/idempotence-in-java-job-scheduling/)).
 
 You can also watch a job move through its steps live in the dashboard. Here the document analysis job has finished summarizing and embedding and is on its final step, with a progress bar showing two of three steps done. When something fails, you can see exactly where it was.
 
@@ -124,7 +124,7 @@ Here is the question that exposes most agent demos: when a scheduled task fails 
 
 An agent that runs work in the background is useless if you cannot see what it ran, what succeeded, what failed, and why. This is the part that never makes the demo video, because demos do not have a 3am.
 
-JobRunr ships with a [dashboard](https://www.jobrunr.io/en/documentation/background-methods/dashboard/) at `localhost:8000` that shows every job the agent has scheduled, every retry, every failure with its stack trace, and every recurring job with when it last ran. You stop guessing what your agent is doing. You can just look.
+JobRunr ships with a [dashboard](https://www.jobrunr.io/en/documentation/dashboard/) at `localhost:8000` that shows every job the agent has scheduled, every retry, every failure with its stack trace, and every recurring job with when it last ran. You stop guessing what your agent is doing. You can just look.
 
 ![A recurring agent job in the JobRunr dashboard](/blog/clawRunr-RecuringJob.png)
 

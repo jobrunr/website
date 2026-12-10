@@ -3,6 +3,7 @@ title: "Fluent API"
 keywords: ["JobRunr Configuration"]
 subtitle: "Use the Fluent API to configure JobRunr in your application within minutes."
 date: 2020-09-16T11:12:23+02:00
+lastmod: 2026-12-10T00:00:00+01:00
 layout: "documentation"
 menu: 
   sidebar:
@@ -123,7 +124,7 @@ JobRunr.configure()
                 usingStandardBackgroundJobServerConfiguration().andWorkerCount(4))  // only use 4 worker threads (extra options available)
             .useDashboardIf(isDashboardEnabled, 80) // start on port 80 instead of 8000
             .useJmxExtensions()
-            .useMicroMeter(new JobRunrMicroMeterIntegration(meterRegistry))
+            .useMetrics(new JobRunrMicroMeterIntegration(meterRegistry))
             .initialize();
 
 ```

@@ -547,5 +547,5 @@ In this guide, we have showcased how JobRunr's observability features and your f
 Both metrics analysis and distributed tracing are indispensable for modern complex software systems: close system health monitoring (such as job counts, background server resource usage, ...) and tracing spans to debug across systems will help improve the quality of your software. As we have seen, JobRunr and JobRunr Pro provide easy ways to hook into your existing solutions. 
 
 ## Further Reading
-- [JobRunr Pro Observability docs](/en/documentation/pro/observability/)
+- [JobRunr Pro Observability docs](/en/documentation/observability/pro/job-traces/)
 - [How to publish performance metrics with Micrometer integration]({{< ref "/guides/advanced/observability-metrics" >}})

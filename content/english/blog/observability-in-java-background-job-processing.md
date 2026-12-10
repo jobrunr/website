@@ -198,7 +198,7 @@ Observability has been a core principle in JobRunr from the start. The goal: bac
 
 ### A Dashboard out of the box
 
-JobRunr ships with a [built-in Web UI]({{< ref "documentation/background-methods/dashboard.md" >}}) that provides immediate visibility into all background jobs. One property is all it takes to enable it:
+JobRunr ships with a [built-in Web UI]({{< ref "documentation/dashboard" >}}) that provides immediate visibility into all background jobs. One property is all it takes to enable it:
 
 {{< codetabs category="config-style" >}}
 {{< codetab label="Fluent API" >}}
@@ -270,7 +270,7 @@ Every log line produced by a background job can now be **correlated back to the 
 
 ### Live logging and progress tracking
 
-For long-running jobs, knowing that a job is "processing" is not enough. You want to know _what_ it's doing _right now_. JobRunr provides a [dashboard logger and progress bar]({{< ref "documentation/background-methods/logging-progress.md" >}}):
+For long-running jobs, knowing that a job is "processing" is not enough. You want to know _what_ it's doing _right now_. JobRunr provides a [dashboard logger and progress bar]({{< ref "documentation/dashboard/logging-progress" >}}):
 
 ```java
 public void generateMonthlyInvoice(String customerId, YearMonth period, JobContext jobContext) {
@@ -408,7 +408,7 @@ This bridges the gap between "the job failed" (visible in the JobRunr dashboard)
 
 ### Job filters: custom observability hooks
 
-JobRunr's [filter system]({{< ref "documentation/pro/job-filters.md" >}}) lets you hook into job lifecycle events for custom observability needs. For example, sending a Slack notification when a critical job fails:
+JobRunr's [filter system]({{< ref "documentation/executor/job-filters" >}}) lets you hook into job lifecycle events for custom observability needs. For example, sending a Slack notification when a critical job fails:
 
 ```java
 @Component
@@ -442,7 +442,7 @@ Filters are regular Spring/Micronaut/Quarkus beans, so they can inject any servi
 
 ### One-click issue creation
 
-When a job fails permanently, someone needs to fix the root cause. JobRunr Pro can create a [GitHub or Jira issue]({{< ref "documentation/pro/issuetracking-integration.md" >}}) directly from the dashboard with one click, pre-populated with the exception, stack trace, and job details.
+When a job fails permanently, someone needs to fix the root cause. JobRunr Pro can create a [GitHub or Jira issue]({{< ref "documentation/dashboard/pro/issue-tracking-integration" >}}) directly from the dashboard with one click, pre-populated with the exception, stack trace, and job details.
 
 ## Observability doesn't come for free
 
@@ -450,7 +450,7 @@ Observability is essential, but every metric, trace span, and log line consumes 
 
 The guideline: **only instrument what you intend to monitor.** Keep high-cardinality identifiers in logs and traces, not in metrics. Use adaptive sampling (capture all errors, sample successful requests). And regularly prune dashboards nobody looks at, metrics nobody queries, and alerts nobody acts on. If an alert has no clear action, delete it.
 
-With JobRunr, you can start with just the [built-in dashboard]({{< ref "documentation/background-methods/dashboard.md" >}}), which queries your existing database for jobs already stored there. It has already proven a great productivity tool for various development teams.
+With JobRunr, you can start with just the [built-in dashboard]({{< ref "documentation/dashboard" >}}), which queries your existing database for jobs already stored there. It has already proven a great productivity tool for various development teams.
 
 ## Conclusion
 
@@ -458,7 +458,7 @@ Background jobs are the quiet workhorses of modern Java applications. They proce
 
 **Observability is not optional for production background job processing.** Structured logs with MDC context, Micrometer metrics for health monitoring, and distributed traces for debugging are the minimum. But a job scheduling framework that integrates all of this natively---rather than forcing you to bolt it on---turns observability from a chore into a default.
 
-That's exactly why we built JobRunr the way we did. From the [built-in Dashboard]({{< ref "documentation/background-methods/dashboard.md" >}}) to [MDC propagation]({{< ref "documentation/background-methods/logging-progress.md#mapped-diagnostic-context-mdc" >}}), from [Micrometer integration]({{< ref "guides/advanced/observability-metrics.md" >}}) to [OpenTelemetry tracing]({{< ref "guides/advanced/observability-tracing.md" >}}), everything is designed so that you never have to wonder what your background jobs are doing. Because the worst kind of failure is the one you don't know about.
+That's exactly why we built JobRunr the way we did. From the [built-in Dashboard]({{< ref "documentation/dashboard" >}}) to [MDC propagation]({{< ref "documentation/dashboard/logging-progress#mapped-diagnostic-context-mdc" >}}), from [Micrometer integration]({{< ref "guides/advanced/observability-metrics.md" >}}) to [OpenTelemetry tracing]({{< ref "guides/advanced/observability-tracing.md" >}}), everything is designed so that you never have to wonder what your background jobs are doing. Because the worst kind of failure is the one you don't know about.
 
 ## Further reading
 

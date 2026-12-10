@@ -21,7 +21,7 @@ hideFrameworkSelector: true
 
 ### 1. Skip automatic migrations
 
-By default, JobRunr will automatically manage database related migrations by keeping track of them in a dedicated `jobrunr_migrations` table, not unlike automatic Hibernate/JPA migrations. However, sometimes more control is needed. It might not always be possible to use the default user to execute these statements. In that case, you can [set up a custom user just for the database migrations](/en/documentation/pro/database-migrations/#setup-a-custom-user-only-for-the-database-migrations). But sometimes it might not always be a good idea to automatically upgrade, or due to company policies DDL statements need to be passed through dedicated systems. 
+By default, JobRunr will automatically manage database related migrations by keeping track of them in a dedicated `jobrunr_migrations` table, not unlike automatic Hibernate/JPA migrations. However, sometimes more control is needed. It might not always be possible to use the default user to execute these statements. In that case, you can [set up a custom user just for the database migrations](/en/documentation/storage/pro/database-migrations/#setup-a-custom-user-only-for-the-database-migrations). But sometimes it might not always be a good idea to automatically upgrade, or due to company policies DDL statements need to be passed through dedicated systems. 
 
 
 In that case, you can tell JobRunr to skip the automatic migrations and take full control instead. To skip the migrations, set the property `jobrunr.database.skip-create=true` in your favourite framework, or inject a `DatabaseOptions` instance setting skip to `true` using the Fluent configuration API:
@@ -41,7 +41,7 @@ Okay, now JobRunr stopped migrating for us. The next steps are exporting the mig
 
 Exporting the JobRunr Pro database migrations ensures that you have the necessary SQL scripts to apply the required changes to your database.
 
-To do so, you can use the `DatabaseSqlMigrationFileProvider` command, as explained in [our database migrations documentation](/en/documentation/pro/database-migrations/):
+To do so, you can use the `DatabaseSqlMigrationFileProvider` command, as explained in [our database migrations documentation](/en/documentation/storage/pro/database-migrations/):
 
 ```
 java -cp jobrunr-pro-{{< param "JobRunrVersion" >}}.jar org.jobrunr.storage.sql.common.DatabaseSqlMigrationFileProvider {databaseType} -DdatabaseManager=liquibase (-DtablePrefix=...) (-Doutput=...)

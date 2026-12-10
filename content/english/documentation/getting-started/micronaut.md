@@ -3,6 +3,7 @@ title: "Background Job Scheduling in Micronaut"
 description: "Learn how to schedule fire-and-forget, delayed, and recurring background jobs in a Micronaut application using the JobRunr Micronaut integration."
 keywords: ["micronaut background jobs", "jobrunr micronaut", "micronaut job scheduler", "schedule jobs micronaut", "recurring job micronaut", "micronaut async job", "jobrunr micronaut integration"]
 date: 2026-06-16T00:00:00+02:00
+lastmod: 2026-12-10T00:00:00+01:00
 layout: "documentation"
 menu:
   sidebar:
@@ -79,7 +80,7 @@ JobRunr needs a JSON library to serialize job parameters. This example uses Jack
 The annotation processor is required to use `@Recurring`, it generates the necessary Micronaut bean metadata at compile time so JobRunr can discover and register your recurring jobs on startup.
 
 > [!PRO]
-> Using JobRunr Pro? Replace `jobrunr-micronaut-feature` with `jobrunr-pro-micronaut-feature` and `jobrunr-micronaut-annotations` with `jobrunr-pro-micronaut-annotations`, then add the private Maven repository. See [Pro Installation]({{< ref "documentation/pro/installation" >}}) for the full setup.
+> Using JobRunr Pro? Replace `jobrunr-micronaut-feature` with `jobrunr-pro-micronaut-feature` and `jobrunr-micronaut-annotations` with `jobrunr-pro-micronaut-annotations`, then add the private Maven repository. See [Installation]({{< ref "documentation/installation" >}}?edition=pro&stack=micronaut) for the full setup.
 
 ## Step 2: Configure JobRunr
 
@@ -248,4 +249,4 @@ Open the dashboard at [http://localhost:8000/dashboard](http://localhost:8000/da
 - **Use a real database:** The in-memory store is fine for local development but data is lost on restart. Before going to production, configure a persistent database. JobRunr picks up any `DataSource` bean automatically. See [Storage]({{< ref "documentation/storage" >}}) for all supported databases.
 - **Configure the integration:** Worker count, retry policy, poll interval, and dashboard port are all configurable via `application.yml`. See the full [Micronaut Integration reference]({{< ref "documentation/configuration/micronaut" >}}).
 - **Explore health and metrics:** The integration registers Micronaut health indicators automatically. Micrometer metrics are also available to plug into your observability platform of choice.
-- {{< badge >}}JobRunr Pro{{< /badge >}} **Scale with JobRunr Pro:** Unlock batches, job chaining, priority queues, rate limiting, transaction-aware job creation, and an advanced dashboard. See [JobRunr Pro]({{< ref "documentation/pro" >}}).
+- {{< badge >}}JobRunr Pro{{< /badge >}} **Scale with JobRunr Pro:** Unlock batches, job chaining, priority queues, rate limiting, transaction-aware job creation, and an advanced dashboard. See [JobRunr Pro]({{< ref "pro" >}}).

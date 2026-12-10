@@ -301,7 +301,7 @@ public ResponseEntity<Void> fulfill(@RequestBody List<String> orderIds) {
 
 Your orchestration tier keeps the cross-system view, and your application keeps its background work where the code and the transactions already are.
 
-If your workflows outgrow a single method on the JobRunr side, [JobRunr Pro](/en/pro) composes them out of jobs rather than adding a platform: [job chaining]({{<ref "documentation/pro/job-chaining.md">}}) sequences work, [batches]({{<ref "documentation/pro/batches.md">}}) fan out thousands of child jobs and continue when all succeed, and [External Jobs]({{<ref "guides/advanced/external-jobs.md">}}) park a workflow for days waiting on an outside system or a human approval, as a database row that consumes no worker threads.
+If your workflows outgrow a single method on the JobRunr side, [JobRunr Pro](/en/pro) composes them out of jobs rather than adding a platform: [job chaining]({{<ref "documentation/scheduler/pro/job-chaining">}}) sequences work, [batches]({{<ref "documentation/scheduler/pro/batches">}}) fan out thousands of child jobs and continue when all succeed, and [External Jobs]({{<ref "guides/advanced/external-jobs.md">}}) park a workflow for days waiting on an outside system or a human approval, as a database row that consumes no worker threads.
 
 ## Common questions
 

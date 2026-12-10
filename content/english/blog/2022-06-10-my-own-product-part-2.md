@@ -8,7 +8,7 @@ tags:
   - blog
   - meta
 ---
-This is the story about [**JobRunr**](https://www.jobrunr.io/en/), a distributed background job processing framework for Java and [**JobRunr Pro**]({{< ref "documentation/pro/_index.md" >}}) a drop-in replacement which adds extra features like Queues, Atomic batches, job chaining and more.
+This is the story about [**JobRunr**](https://www.jobrunr.io/en/), a distributed background job processing framework for Java and [**JobRunr Pro**]({{< ref "pro" >}}) a drop-in replacement which adds extra features like Queues, Atomic batches, job chaining and more.
 
 You can read [part 1 here]({{< ref "./2020-09-04-my-own-product.md" >}}). Part 2 comes almost 2 years later (rather 950 GitHub stars later). What a crazy ride it has been!
 
@@ -51,7 +51,7 @@ During my holidays (COVID was still a thing and travel was still a hassle), I co
 From September 2021 I worked less on JobRunr as I took on a new role as the CTO of a startup, [Ventory](https://www.ventory.io). However, the usage of JobRunr kept on growing and [Josh Long aka starbuxman](https://twitter.com/starbuxman) wrote about JobRunr in his weekly newsletter '[This week in Spring!](https://spring.io/blog/2021/10/05/this-week-in-spring-october-5th-2021)'. It didn't take long before I was invited for his great podcast series - [a Bootiful Podcast](https://spring.io/blog/2021/12/16/a-bootiful-podcast-ronald-dehuysser-creator-of-the-distributed-job-scheduler-jobrunr). And that same night, we started pairing and added Spring Native support to JobRunr. Again this showed me how warm and welcoming the whole [Spring Boot](https://twitter.com/springboot) and [Java](https://twitter.com/java) community is!
 
 ### January until May 2022 - JobRunr 5.0.0
-After working hours, I continued making improvements to both JobRunr and JobRunr Pro and March 2022 saw the release of [JobRunr and JobRunr Pro 5.0.0](../2022-03-30-jobrunr-v5.0.0). Some highly anticipated features were added to JobRunr Pro like a [Spring Boot Transaction]({{< ref "transactions.md" >}}) plugin, instant job processing, [updating of jobs]({{< ref "replace-jobs.md" >}}) and an [improved dashboard]({{< ref "jobrunr-pro-dashboard.md">}}). 
+After working hours, I continued making improvements to both JobRunr and JobRunr Pro and March 2022 saw the release of [JobRunr and JobRunr Pro 5.0.0](../2022-03-30-jobrunr-v5.0.0). Some highly anticipated features were added to JobRunr Pro like a [Spring Boot Transaction]({{< ref "documentation/scheduler/pro/transactions" >}}) plugin, instant job processing, [updating of jobs]({{< ref "documentation/scheduler/pro/replace-jobs" >}}) and an [improved dashboard]({{< ref "documentation/dashboard/pro/advanced-dashboard">}}). 
 More companies reached out and I was able to sell 6 more licenses. As [I care about our planet]({{< ref "about.md#eco-friendly-software" >}}), this resulted in [950 new trees](https://teamtrees.org/search?q=JobRunr) being planted!
 
 ### May 2022 - Spring.io!

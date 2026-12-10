@@ -19,7 +19,7 @@ tags:
 - You already know how to configure JobRunr
 
 ## What is a `BasicAuthenticationProvider`
-`BasicAuthenticationProvider` handles authentication requests using the basic authentication scheme. When configured, users will be prompted to provide their credentials, typically a `username` and `password`, before they can access the [JobRunr Pro Dashboard]({{< ref "/documentation/pro/jobrunr-pro-dashboard" >}} "Dashboard documentation") and its underlying `REST API`. This `AuthenticationProvider` enables you to define multiple users and establish specific authorization rules for each of them.
+`BasicAuthenticationProvider` handles authentication requests using the basic authentication scheme. When configured, users will be prompted to provide their credentials, typically a `username` and `password`, before they can access the [JobRunr Pro Dashboard]({{< ref "documentation/dashboard/pro/advanced-dashboard" >}} "Dashboard documentation") and its underlying `REST API`. This `AuthenticationProvider` enables you to define multiple users and establish specific authorization rules for each of them.
 
 We may use this provider if we're in a multi-user setting where users have different privileges. It's also handy for logging user activities. However, we can only use this `AuthenticationProvider` if our dashboard can only be accessed within a secure environment (so not publicly available on the internet).
 

@@ -38,7 +38,7 @@ En resumen, un buen scheduler es fácil de usar, fiable y está diseñado para r
 
 JobRunr cumple todos estos requisitos, lo que lo convierte en la opción ideal para los equipos que quieren mejorar la automatización de sus cargas de trabajo y aumentar la productividad.
 
-> Por supuesto, un scheduler puede tener más funciones que las de esta lista, como [colas de prioridad]({{< ref path="/documentation/pro/priority-queues" lang="en" >}}), [multi-tenancy]({{< ref path="/documentation/pro/dynamic-queues" lang="en" >}}), [rate limiting]({{< ref path="/documentation/pro/rate-limiters" lang="en" >}}), etc., y eso lo hace todavía mejor, siempre que no lo vuelvan más complejo.
+> Por supuesto, un scheduler puede tener más funciones que las de esta lista, como [colas de prioridad]({{< ref path="/documentation/executor/pro/priority-queues" lang="en" >}}), [multi-tenancy]({{< ref path="/documentation/executor/pro/dynamic-queues" lang="en" >}}), [rate limiting]({{< ref path="/documentation/executor/pro/rate-limiters" lang="en" >}}), etc., y eso lo hace todavía mejor, siempre que no lo vuelvan más complejo.
 
 ## Cómo elegir el mejor job scheduler para Java {#choosing-the-best-java-job-scheduler}
 
@@ -163,7 +163,7 @@ jobScheduler.enqueue(() -> myService.doWork());
 
 Esta línea se encarga de que la lambda, con su tipo, método y argumentos, se serialice como JSON en un almacenamiento persistente (un RDBMS como Oracle, Postgres, MySQL y MariaDB, o una base de datos NoSQL).
 
-Un pool dedicado de worker threads, que se ejecuta en todos los BackgroundJobServers, ejecutará después esos background jobs encolados lo antes posible, en orden first-in-first-out. JobRunr garantiza la **ejecución de tu job por un único worker** mediante optimistic locking. En JDK 21 y posteriores, estos workers son [virtual threads]({{< ref path="documentation/configuration/virtual-threads" lang="en" >}}) por defecto.
+Un pool dedicado de worker threads, que se ejecuta en todos los BackgroundJobServers, ejecutará después esos background jobs encolados lo antes posible, en orden first-in-first-out. JobRunr garantiza la **ejecución de tu job por un único worker** mediante optimistic locking. En JDK 21 y posteriores, estos workers son [virtual threads]({{< ref path="documentation/executor/virtual-threads" lang="en" >}}) por defecto.
 
 #### Planifica un job para el futuro:
 También podemos planificar jobs para el futuro con el método `schedule`:
@@ -227,7 +227,7 @@ Un paso completado nunca vuelve a ejecutarse, pero un paso que está en ejecuci�
 ### 5. Abre la interfaz web y mira cómo van tus jobs
 ![](/documentation/jobs-enqueued.webp "Una vista general de todos los jobs encolados")
 
-El [dashboard]({{< ref path="/documentation/background-methods/dashboard" lang="en" >}}) ofrece una vista general de todos los jobs encolados, y de los demás estados, para que puedas seguir el estado de cada job y asegurarte de que se ejecutan de forma fiable. Por defecto se ejecuta en el puerto 8000, así que abre `http://localhost:8000` cuando tu aplicación esté arrancada.
+El [dashboard]({{< ref path="/documentation/dashboard" lang="en" >}}) ofrece una vista general de todos los jobs encolados, y de los demás estados, para que puedas seguir el estado de cada job y asegurarte de que se ejecutan de forma fiable. Por defecto se ejecuta en el puerto 8000, así que abre `http://localhost:8000` cuando tu aplicación esté arrancada.
 
 Abre un job y cambia la vista de su historial a Chart para ver cada intento del job en una línea de tiempo, incluidos los pasos individuales de un job durable, y así ver de un vistazo qué paso falló y qué pasos se saltó el reintento.
 
