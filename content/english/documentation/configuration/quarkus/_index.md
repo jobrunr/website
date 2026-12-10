@@ -1,6 +1,6 @@
 ---
 title: "Quarkus Extension"
-subtitle: "JobRunr has excellent support for Quarkus thanks to the JobRunr Quarkus Extension"
+description: "JobRunr has excellent support for Quarkus thanks to the JobRunr Quarkus Extension"
 date: 2021-08-24T11:12:23+02:00
 lastmod: 2026-12-10T00:00:00+01:00
 layout: "documentation"

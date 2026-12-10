@@ -1,7 +1,6 @@
 ---
 title: "Frequently asked questions"
 translationKey: "faq"
-subtitle: "Some frequently asked questions about JobRunr..."
 description: "Find out all about the architecture and terminology behind JobRunr"
 date: 2020-09-16T11:12:23+02:00
 lastmod: 2026-12-10T00:00:00+01:00

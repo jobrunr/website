@@ -1,6 +1,6 @@
 ---
 title: "Health"
-subtitle: "Report whether the background job server is running through your framework's health endpoint."
+description: "Report whether the background job server is running through your framework's health endpoint."
 keywords: ["jobrunr health check", "spring boot actuator health", "quarkus smallrye health", "micronaut health"]
 date: 2026-10-27T12:00:00+01:00
 lastmod: 2026-12-10T00:00:00+01:00

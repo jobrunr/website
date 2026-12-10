@@ -1,6 +1,6 @@
 ---
 title: "Dashboard"
-subtitle: "The built-in dashboard gives you helpful insights into your background jobs"
+description: "The built-in dashboard gives you helpful insights into your background jobs"
 date: 2020-04-30T11:12:23+02:00
 lastmod: 2026-12-10T00:00:00+01:00
 keywords: ["dashboard", "fluent configuration", "spring configuration", "job overview", "find dashboard", "spring boot java configuration", "dashboard board"]

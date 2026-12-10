@@ -1,6 +1,6 @@
 ---
 title: "Server metrics"
-subtitle: "Monitor the resources and heartbeat of each background job server."
+description: "Monitor the resources and heartbeat of each background job server."
 date: 2025-09-26T13:15:00+02:00
 lastmod: 2026-12-10T00:00:00+01:00
 layout: "documentation"

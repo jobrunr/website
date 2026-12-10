@@ -1,6 +1,6 @@
 ---
 title: "Dependency injection"
-subtitle: "Use any IoC container to inject dependencies into your background job service classes."
+description: "Use any IoC container to inject dependencies into your background job service classes."
 keywords: ["tldr", "ioc container", "inject dependencies", "dependencies", "dependencies", "dependency in java", "dependency injection example"]
 date: 2020-04-30T11:12:23+02:00
 lastmod: 2026-12-10T00:00:00+01:00

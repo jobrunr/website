@@ -1,6 +1,6 @@
 ---
 title: "Logging & job progress"
-subtitle: "Watch your job progress thanks to live updates"
+description: "Watch your job progress thanks to live updates"
 keywords: ["logging jobs", "job progress", "job logging", "mapped diagnostic context", "mdc", "progress bar", "job logger"]
 date: 2020-04-30T11:12:23+02:00
 lastmod: 2026-12-10T00:00:00+01:00

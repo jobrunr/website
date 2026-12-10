@@ -1,7 +1,7 @@
 ---
 plan: "pro"
 title: "Dynamic Queues"
-subtitle: "Dynamic Queues - also knows as load-balancing or multi-tenancy support - guarantees some fair-use!"
+description: "Dynamic Queues - also knows as load-balancing or multi-tenancy support - guarantees some fair-use!"
 keywords: ["dynamic queues", "load balancing", "multi tenancy support", "priority queues", "multi tenant application", "types of load balancing", "multitenant application", "multi tenant system", "example of multi tenant application", "multitenant applications", "weighted round robin load balancing", "load balancer spring boot", "load balancer spring", "loadbalancing", "fixed size", "lenient"]
 date: 2020-08-27T11:12:23+02:00
 lastmod: 2026-12-10T00:00:00+01:00

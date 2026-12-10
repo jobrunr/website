@@ -3,7 +3,7 @@ plan: "pro"
 title: "Instant Job Processing"
 date: 2025-10-31T11:24:49+01:00
 lastmod: 2026-12-10T00:00:00+01:00
-subtitle: "Are you in a hurry? JobRunr Pro starts processing your enqueued jobs instantly!"
+description: "Are you in a hurry? JobRunr Pro starts processing your enqueued jobs instantly!"
 keywords: ["real time scheduling", "scheduling", "real time enqueueing", "enqueueing", "strict timing requirements", "fetch jobs", "fetch all jobs"]
 layout: "documentation"
 menu:

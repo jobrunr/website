@@ -1,7 +1,7 @@
 ---
 title: "Fluent API"
 keywords: ["JobRunr Configuration"]
-subtitle: "Use the Fluent API to configure JobRunr in your application within minutes."
+description: "Use the Fluent API to configure JobRunr in your application within minutes."
 date: 2020-09-16T11:12:23+02:00
 lastmod: 2026-12-10T00:00:00+01:00
 layout: "documentation"

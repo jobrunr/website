@@ -1,6 +1,6 @@
 ---
 title: "Deleting jobs"
-subtitle: "Cancel any job, whether it is scheduled, enqueued or already processing"
+description: "Cancel any job, whether it is scheduled, enqueued or already processing"
 keywords: ["delete job", "deleting jobs", "job cancellation", "cancel job", "cancel running job", "interrupt job"]
 date: 2020-09-16T11:12:23+02:00
 lastmod: 2026-12-10T00:00:00+01:00

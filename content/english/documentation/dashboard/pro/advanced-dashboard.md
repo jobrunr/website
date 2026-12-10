@@ -1,7 +1,7 @@
 ---
 plan: "pro"
 title: "JobRunr Pro Dashboard"
-subtitle: "The backoffice to your code!"
+description: "The backoffice to your code!"
 keywords: ["proxy", "set proxy in spring boot application", "spring boot set proxy", "dashboard server", "gdpr compliant", "openid authentication"]
 date: 2020-08-27T11:12:23+02:00
 lastmod: 2026-12-10T00:00:00+01:00

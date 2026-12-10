@@ -1,7 +1,7 @@
 ---
 plan: "pro"
 title: "Job traces"
-subtitle: "Follow jobs through your distributed traces with OpenTelemetry or Micrometer Observation."
+description: "Follow jobs through your distributed traces with OpenTelemetry or Micrometer Observation."
 keywords: ["observability", "define observability", "real time observability", "it observability", "observability it", "integrates with observability platform", "jobs keep running", "opentelemetry", "jaeger"]
 date: 2020-08-27T11:12:23+02:00
 lastmod: 2026-12-10T00:00:00+01:00

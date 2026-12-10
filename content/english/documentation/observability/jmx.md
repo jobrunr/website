@@ -1,6 +1,6 @@
 ---
 title: "JMX"
-subtitle: "Monitor and control the background job server with JConsole, VisualVM or any other JMX client."
+description: "Monitor and control the background job server with JConsole, VisualVM or any other JMX client."
 keywords: ["jobrunr jmx", "jmx mbean", "jconsole", "visualvm"]
 date: 2026-10-27T12:00:00+01:00
 lastmod: 2026-12-10T00:00:00+01:00

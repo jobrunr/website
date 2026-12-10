@@ -1,6 +1,6 @@
 ---
 title: "Observability"
-subtitle: "Know what your background jobs are doing, using the monitoring tools you already run."
+description: "Know what your background jobs are doing, using the monitoring tools you already run."
 keywords: ["JobRunr Metrics", "observability", "micrometer", "opentelemetry", "health check", "jmx"]
 date: 2025-09-26T13:15:00+02:00
 lastmod: 2026-12-10T00:00:00+01:00

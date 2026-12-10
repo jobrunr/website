@@ -1,7 +1,7 @@
 ---
 title: "Carbon Aware Processing"
 keywords: ["JobRunr Configuration"]
-subtitle: "Use Carbon Aware Job Processing to optimize the carbon footprint when scheduling (recurring) jobs."
+description: "Use Carbon Aware Job Processing to optimize the carbon footprint when scheduling (recurring) jobs."
 date: 2025-06-13T09:15:00+02:00
 lastmod: 2026-12-10T00:00:00+01:00
 layout: "documentation"

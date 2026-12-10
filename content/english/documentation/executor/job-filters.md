@@ -1,6 +1,6 @@
 ---
 title: "Job Listeners"
-subtitle: "Extend JobRunr with extra business processes using JobFilter Beans"
+description: "Extend JobRunr with extra business processes using JobFilter Beans"
 keywords: ["job filters", "filters", "job filter beans", "sprig job filter", "micronaut job filter", "quarkus job filter"]
 date: 2020-08-27T11:12:23+02:00
 lastmod: 2026-12-10T00:00:00+01:00

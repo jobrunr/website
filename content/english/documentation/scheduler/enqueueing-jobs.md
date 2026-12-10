@@ -1,6 +1,6 @@
 ---
 title: "Enqueueing jobs"
-subtitle: "Fire-and-forget method invocation has never been simpler thanks to JobRunr."
+description: "Fire-and-forget method invocation has never been simpler thanks to JobRunr."
 keywords: ["enqueue", "background job", "fire and forget", "enqueue jobs in bulk", "fire & forget", "jobs background", "di container", "dependency injection framework", "enqueueing"]
 date: 2020-09-16T11:12:23+02:00
 lastmod: 2026-12-10T00:00:00+01:00

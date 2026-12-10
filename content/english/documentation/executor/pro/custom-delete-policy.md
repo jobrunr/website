@@ -1,7 +1,7 @@
 ---
 plan: "pro"
 title: "Custom delete policy"
-subtitle: "Control per job how long succeeded, failed and deleted jobs are kept."
+description: "Control per job how long succeeded, failed and deleted jobs are kept."
 keywords: ["clean code", "job trigger", "job duration", "clean code c", "custom delete policy", "clean jobrunr dashboard", "huge amount of succeeded and deleted jobs"]
 date: 2021-06-24T11:12:23+02:00
 lastmod: 2026-12-10T00:00:00+01:00

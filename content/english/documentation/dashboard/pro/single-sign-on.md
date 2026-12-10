@@ -1,7 +1,7 @@
 ---
 plan: "enterprise"
 title: "Single Sign On"
-subtitle: "JobRunr Pro's dashboard integrates seamlessly with OpenID"
+description: "JobRunr Pro's dashboard integrates seamlessly with OpenID"
 date: 2025-10-10T10:00:00+02:00
 lastmod: 2026-12-10T00:00:00+01:00
 layout: "documentation"

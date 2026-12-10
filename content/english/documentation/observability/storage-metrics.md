@@ -1,6 +1,6 @@
 ---
 title: "Storage metrics"
-subtitle: "Track how many jobs are in each state, as stored in your database."
+description: "Track how many jobs are in each state, as stored in your database."
 date: 2025-09-26T13:15:00+02:00
 lastmod: 2026-12-10T00:00:00+01:00
 layout: "documentation"

@@ -1,6 +1,6 @@
 ---
 title: "Scheduling jobs"
-subtitle: "Schedule jobs in the future and monitor them using the dashboard."
+description: "Schedule jobs in the future and monitor them using the dashboard."
 keywords: ["schedule", "scheduling", "scheduler", "java schedule method", "java schedule background job", "monitor jobs", "execute jobs", "by default", "job scheduling system", "batch scheduler", "batch scheduling", "best job scheduler", "task scheduling system", "task scheduler", "cron job", "task scheduling system"]
 date: 2020-09-16T11:12:23+02:00
 lastmod: 2026-12-10T00:00:00+01:00

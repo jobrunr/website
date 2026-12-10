@@ -1,7 +1,7 @@
 ---
 plan: "pro"
 title: "Rate Limiters"
-subtitle: "Control the number of executions of your jobs by using JobRunr's builtin concurrent or window rate limiters."
+description: "Control the number of executions of your jobs by using JobRunr's builtin concurrent or window rate limiters."
 date: 2024-02-05T14:19:23+02:00
 lastmod: 2026-12-10T00:00:00+01:00
 layout: "documentation"

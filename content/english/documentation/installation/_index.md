@@ -1,6 +1,6 @@
 ---
 title: "Installation"
-subtitle: "Add JobRunr or JobRunr Pro to your build, for plain Java, Spring Boot, Quarkus or Micronaut."
+description: "Add JobRunr or JobRunr Pro to your build, for plain Java, Spring Boot, Quarkus or Micronaut."
 keywords: ["jobrunr installation", "jobrunr pro installation", "maven central", "jobrunr via maven", "jobrunr via gradle", "spring boot", "quarkus", "micronaut", "license key"]
 date: 2020-04-30T11:12:23+02:00
 lastmod: 2026-12-10T00:00:00+01:00

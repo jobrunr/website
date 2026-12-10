@@ -1,7 +1,7 @@
 ---
 plan: "pro"
 title: "Real-time scheduling"
-subtitle: "Do you have strict timing requirements? JobRunr Pro has you covered!"
+description: "Do you have strict timing requirements? JobRunr Pro has you covered!"
 keywords: ["real time scheduling", "scheduling", "real time enqueueing", "enqueueing", "strict timing requirements", "fetch jobs", "fetch all jobs"]
 date: 2020-08-27T11:12:23+02:00
 lastmod: 2026-12-10T00:00:00+01:00

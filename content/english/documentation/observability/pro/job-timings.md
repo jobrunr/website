@@ -1,7 +1,7 @@
 ---
 plan: "pro"
 title: "Job timings"
-subtitle: "Export job durations and failure counts per job to Micrometer."
+description: "Export job durations and failure counts per job to Micrometer."
 keywords: ["observability", "configuration", "observability metrics", "metrics observability", "micrometer job timings", "observability in micrnaut", "observability in spring boot", "observability in quarkus"]
 date: 2020-08-27T11:12:23+02:00
 lastmod: 2026-12-10T00:00:00+01:00

@@ -1,7 +1,7 @@
 ---
 plan: "pro"
 title: "Mutexes"
-subtitle: "Mutexes in JobRunr will postpone jobs until a shared mutex is free"
+description: "Mutexes in JobRunr will postpone jobs until a shared mutex is free"
 keywords: ["mutexes", "shared mutex", "shared mutexes", "mutex", "mutex in os", "postpone jobs", "mutexes job parameters"]
 date: 2020-08-27T11:12:23+02:00
 lastmod: 2026-12-10T00:00:00+01:00

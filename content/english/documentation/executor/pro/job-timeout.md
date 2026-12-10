@@ -1,7 +1,7 @@
 ---
 plan: "pro"
 title: "Job time-outs"
-subtitle: "Cancel your jobs automatically if they take too long to complete"
+description: "Cancel your jobs automatically if they take too long to complete"
 keywords: ["job timeout", "job time out", "job configuration", "configuration job", "configurator jobs", "long complete time jobs", "3th party libraries", "job execution stuck", "jobs fail automatically", "failed state automatically", "automatically retry job"]
 date: 2020-08-27T11:12:23+02:00
 lastmod: 2026-12-10T00:00:00+01:00

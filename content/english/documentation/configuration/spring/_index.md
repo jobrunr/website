@@ -1,6 +1,6 @@
 ---
 title: "Spring Boot Starter"
-subtitle: "JobRunr has excellent Spring support thanks to the jobrunr-spring-boot-starter"
+description: "JobRunr has excellent Spring support thanks to the jobrunr-spring-boot-starter"
 date: 2021-08-24T11:12:23+02:00
 lastmod: 2026-12-10T00:00:00+01:00
 layout: "documentation"
