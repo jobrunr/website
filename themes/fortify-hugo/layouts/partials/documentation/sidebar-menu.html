@@ -100,18 +100,6 @@
           </a>
         </div>
         {{ end }}
-        
-        <div data-newsletter class="mt-4 rounded-lg border border-border bg-body p-4">
-          <h3 class="text-text-dark text-sm font-semibold mb-1">{{ T "newsletter_docs_title" }}</h3>
-          <p class="text-xs text-text/80 mb-3">{{ T "newsletter_docs_text" | safeHTML }}</p>
-          <p data-newsletter-field="success" class="hidden m-0 text-xs text-green-600">{{ T "newsletter_success" }}</p>
-          <p data-newsletter-field="error" class="hidden m-0 text-xs text-red-600"></p>
-          <form data-newsletter-field="form" class="flex flex-col gap-2" method="post">
-            <input type="email" data-newsletter-field="email" class="form-input w-full rounded-full bg-white text-xs py-2! px-2! placeholder:opacity-100" placeholder="{{ T "ph_enter_email" }}" required />
-            <input type="text" data-newsletter-field="username" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
-            <button type="submit" data-newsletter-field="submit" class="w-full rounded-full bg-secondary text-sm px-4 py-1.5 font-medium transition hover:opacity-80">{{ T "subscribe" }}</button>
-          </form>
-        </div>
       </div>
     </div>
   </nav>
