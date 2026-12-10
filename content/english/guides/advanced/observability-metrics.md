@@ -146,7 +146,7 @@ Next, start your application and surf to [http://localhost:8080/metrics](http://
 
 ### JobRunr Configuration
 
-Next, let's try to enable the JobRunr specific metrics. As mentioned before and in the [JobRunr Metrics docs](/en/documentation/configuration/metrics/), there are background job server metrics and job metrics; both can be toggled individually:
+Next, let's try to enable the JobRunr specific metrics. As mentioned before and in the [JobRunr Metrics docs](/en/documentation/observability/), there are background job server metrics and job metrics; both can be toggled individually:
 
 {{< framework type="fluent-api" >}}
 ```java
@@ -188,7 +188,7 @@ This configuration adds instrumentation at to the `StorageProvider` (for framewo
 
 #### Job Timings {#job-timings .pro}
 
-In addition to `StorageProvider` and `BackgroundJobServer` metrics, JobRunr Pro can instrument job executions to export processing times and other metrics like job failure count per job type. For the specific metrics, see the documentation page: [Micrometer job timings]({{< ref "documentation/pro/observability.md#micrometer-job-timings" >}}).
+In addition to `StorageProvider` and `BackgroundJobServer` metrics, JobRunr Pro can instrument job executions to export processing times and other metrics like job failure count per job type. For the specific metrics, see the documentation page: [Micrometer job timings]({{< ref "documentation/observability/pro/job-timings" >}}).
 
 You can enable this instrumentation as follows:
 
@@ -480,7 +480,7 @@ If you want to have full control on where JobRunr's metrics are exported and go 
 
 - `StorageProviderMetricsBinder` requires a `StorageProvider` and `MeterRegistry`. This instrumentation provides global statics on the system (number of jobs in each state, number of recurring jobs and number of background job servers). The metric is key is `jobrunr.jobs.by-state` and identifiable by the `state` tag. ⚠️ Its lifecycle is tied to the `StorageProvider`, thus you need to close it before closing the `StorageProvider`.
 - `BackgroundJobServerMetricsBinder` requires a `StorageProvider` and `MeterRegistry`. This instrumentation provides information on the performance of a server (different CPU and memory usage metrics) in addition to server configuration information (e.g., the worker pool size). Should be closed when stopping the `BackgroundJobServer`.
-- `MicroMeterJobMetrics` requires `MeterRegistry` and `Queues` (can be given optional other arguments). This instrumentation provides job timings (e.g., execution time, actively processing jobs, etc., [see above for details]({{< ref "#job-timings" >}})). It's a `JobServerFilter` that needs to be provided to the `BackgroundJobServer`. See [Job Filters]({{< ref "/documentation/pro/job-filters">}}) for more details.
+- `MicroMeterJobMetrics` requires `MeterRegistry` and `Queues` (can be given optional other arguments). This instrumentation provides job timings (e.g., execution time, actively processing jobs, etc., [see above for details]({{< ref "#job-timings" >}})). It's a `JobServerFilter` that needs to be provided to the `BackgroundJobServer`. See [Job Filters]({{< ref "documentation/executor/job-filters">}}) for more details.
 
 
 ## Conclusion
@@ -493,6 +493,6 @@ By configuring job and background server metrics, JobRunr is able to plug into t
 
 
 ## Further reading
-- [More metrics configuration options](/en/documentation/configuration/metrics/)
+- [More metrics configuration options](/en/documentation/observability/)
 - [How to publish Job execution traces](/en/guides/advanced/observability-tracing)
 

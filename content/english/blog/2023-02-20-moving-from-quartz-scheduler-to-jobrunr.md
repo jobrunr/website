@@ -27,9 +27,9 @@ Quartz has been the default Java scheduler for two decades and it still works. J
 - **A job is a method call.** Any public method on any class or bean becomes a background job through a lambda (`jobScheduler.enqueue(() -> service.process(id))`), or through a `JobRequest` and `JobRequestHandler` if you prefer the command pattern. No `Job` interface, no `JobDetail`, no `Trigger`, no `JobDataMap` lookups by string key. 
 - **Your database is the store.** JobRunr uses the database you already run, [SQL or NoSQL]({{< ref "documentation/storage/_index.md" >}}): PostgreSQL, MySQL, MariaDB, Oracle, SQL Server, DB2, H2, SQLite, CockroachDB, MongoDB or Amazon DocumentDB. It creates its own tables; there is no `QRTZ_*` schema to maintain.
 - **Distributed by default.** Every instance that runs a background job server takes work from the same store. Adding capacity means starting another instance, without changing code.
-- **A [built-in dashboard]({{< ref "documentation/background-methods/dashboard.md" >}}).** Every recurring, scheduled, enqueued, running, succeeded and failed job, with the exact method call, its arguments, its history and the stack trace when it failed.
-- **Retries out of the box.** A job that throws is [retried up to 10 times]({{< ref "documentation/background-methods/dealing-with-exceptions.md" >}}) with exponential back-off, configurable per job. Durable jobs with `runStepOnce` make sure a completed step is not repeated on the retry.
-- **Extensible.** [Job filters]({{< ref "documentation/pro/job-filters.md" >}}) hook into every state change of a job.
+- **A [built-in dashboard]({{< ref "documentation/dashboard" >}}).** Every recurring, scheduled, enqueued, running, succeeded and failed job, with the exact method call, its arguments, its history and the stack trace when it failed.
+- **Retries out of the box.** A job that throws is [retried up to 10 times]({{< ref "documentation/executor/dealing-with-exceptions" >}}) with exponential back-off, configurable per job. Durable jobs with `runStepOnce` make sure a completed step is not repeated on the retry.
+- **Extensible.** [Job filters]({{< ref "documentation/executor/job-filters" >}}) hook into every state change of a job.
 - **Actively developed.** JobRunr ships [regular releases](https://github.com/jobrunr/jobrunr/releases), has a [community that answers questions](https://github.com/jobrunr/jobrunr/discussions), and integrates with Spring Boot, Quarkus and Micronaut.
 
 ## The app we migrated
@@ -115,13 +115,13 @@ Every row below was checked against the [JobRunr documentation]({{< ref "documen
 | `JobKey` to update a trigger | the recurring job id: same id means update | ids only allow `A-Z a-z 0-9 - _ ( ) , .` |
 | `scheduler.deleteJob(key)` | `jobScheduler.deleteRecurringJob(id)` | never recreate it under the same id (gotcha 4, OSS only) |
 | `@DisallowConcurrentExecution` on a recurring job | default: a new run is skipped while the previous one is still scheduled, enqueued or processing | |
-| `@DisallowConcurrentExecution` on one-off jobs | no OSS equivalent, [JobRunr Pro mutexes]({{< ref "documentation/pro/mutexes.md" >}}) | make the job [idempotent]({{< ref "blog/Idempotence-in-java-job-scheduling.md" >}}) or lock |
-| `JobExecutionException`, swallowed exceptions | throw; JobRunr [retries]({{< ref "documentation/background-methods/dealing-with-exceptions.md" >}}) 10 times with exponential back-off, `@Job(retries = n)` per job | retries need idempotent jobs |
+| `@DisallowConcurrentExecution` on one-off jobs | no OSS equivalent, [JobRunr Pro mutexes]({{< ref "documentation/executor/pro/mutexes" >}}) | make the job [idempotent]({{< ref "blog/Idempotence-in-java-job-scheduling.md" >}}) or lock |
+| `JobExecutionException`, swallowed exceptions | throw; JobRunr [retries]({{< ref "documentation/executor/dealing-with-exceptions" >}}) 10 times with exponential back-off, `@Job(retries = n)` per job | retries need idempotent jobs |
 | `@PersistJobDataAfterExecution` | your own table, or job metadata and durable steps within one job's retries | |
 | Misfire instructions | none in OSS: runs missed while every server was down are not caught up (JobRunr Pro can) | |
 | JDBC JobStore, `isClustered=true` | any supported [storage provider]({{< ref "documentation/storage/_index.md" >}}); every node with the background job server enabled takes work | |
 | `threadPool.threadCount` | `jobrunr.background-job-server.worker-count` | |
-| no UI | [built-in dashboard]({{< ref "documentation/background-methods/dashboard.md" >}}) on port 8000 | |
+| no UI | [built-in dashboard]({{< ref "documentation/dashboard" >}}) on port 8000 | |
 
 </div>
 
@@ -190,7 +190,7 @@ public void scheduleInstallationScan(ApplicationReadyEvent event) {
 ```
 {{</ codeblock >}}
 
-**Gotcha 1: the first run.** A Quartz `SimpleTrigger` with `startNow()` fires immediately. A JobRunr interval job is first enqueued one interval after it is created, which the [recurring jobs docs]({{< ref "documentation/background-methods/recurring-jobs.md" >}}) state plainly. This app keeps its installations in memory, so without the extra `enqueue` it would have sat idle for twelve hours after every deploy. For the state dump and the Slack cleanup, starting one interval later is harmless, so they just use `@Recurring`.
+**Gotcha 1: the first run.** A Quartz `SimpleTrigger` with `startNow()` fires immediately. A JobRunr interval job is first enqueued one interval after it is created, which the [recurring jobs docs]({{< ref "documentation/scheduler/recurring-jobs" >}}) state plainly. This app keeps its installations in memory, so without the extra `enqueue` it would have sat idle for twelve hours after every deploy. For the state dump and the Slack cleanup, starting one interval later is harmless, so they just use `@Recurring`.
 
 ## One-off jobs with data: the `JobDataMap` becomes a parameter
 
@@ -240,7 +240,7 @@ public void scan(long installationId) throws IOException, SchedulingException {
 
 JobRunr analyses the lambda, stores the class, the method and the `installationId` argument as JSON, and later calls `scan(1001)` on the Spring bean. The `%0` in the job name puts the argument in the dashboard.
 
-**What has no 1:1 equivalent here:** `@DisallowConcurrentExecution`. Quartz guaranteed that two scans of the same installation never overlap, because the annotation applies per `JobDetail` and there was one per installation. JobRunr OSS only prevents overlap for recurring jobs; for one-off jobs, [mutexes are a JobRunr Pro feature]({{< ref "documentation/pro/mutexes.md" >}}). This app keeps its configuration graph in memory, so it runs on one node anyway, and a `ReentrantLock` per installation inside the job gives the same guarantee. We wrote that down in the migration notes together with the consequence: do not start a second instance against the same database until the in-memory state moves out.
+**What has no 1:1 equivalent here:** `@DisallowConcurrentExecution`. Quartz guaranteed that two scans of the same installation never overlap, because the annotation applies per `JobDetail` and there was one per installation. JobRunr OSS only prevents overlap for recurring jobs; for one-off jobs, [mutexes are a JobRunr Pro feature]({{< ref "documentation/executor/pro/mutexes" >}}). This app keeps its configuration graph in memory, so it runs on one node anyway, and a `ReentrantLock` per installation inside the job gives the same guarantee. We wrote that down in the migration notes together with the consequence: do not start a second instance against the same database until the in-memory state moves out.
 
 ## Dynamic cron jobs from user config: a `JobRequest`
 
@@ -352,7 +352,7 @@ The app's documentation tells users to write Quartz cron, like `*/30 * * * * ?`.
 | `0 */2 * * * ?` | rejected: `invalid day_of_week field: "?"` | `?` becomes `*` |
 | `0 0 9 ? * MON-FRI 2027` (year field) | rejected: 5 or 6 fields only | drop `*` years, reject real ones |
 | `0 0 9 ? * 2-6` | `0 0 9 * * 2-6` parses, but runs **Tuesday to Saturday** | shift day-of-week numbers by one |
-| `0 0 9 15W * ?`, `0 0 9 ? * 6#3` | rejected | needs [JobRunr Pro advanced CRON]({{< ref "documentation/pro/advanced-cron-expressions.md" >}}) |
+| `0 0 9 15W * ?`, `0 0 9 ? * 6#3` | rejected | needs [JobRunr Pro advanced CRON]({{< ref "documentation/scheduler/recurring-jobs#advanced-cron-expressions" >}}) |
 | `MON-FRI`, `JAN-MAR`, `0/15` | same meaning | none |
 
 </div>
@@ -389,7 +389,7 @@ The `JobKey` names were notification keys like `acme/billing-service-team-standu
 
 ## Exceptions, retries and durable jobs
 
-Every Quartz job in this app caught its exceptions, printed the stack trace and returned. Quartz reported success, nothing retried, and the only trace was in the logs. JobRunr's [best practices]({{< ref "documentation/background-methods/best-practices.md" >}}) say the opposite: let the exception out and JobRunr retries the job (10 times by default, with exponential back-off) and shows the stack trace in the dashboard.
+Every Quartz job in this app caught its exceptions, printed the stack trace and returned. Quartz reported success, nothing retried, and the only trace was in the logs. JobRunr's [best practices]({{< ref "documentation/best-practices" >}}) say the opposite: let the exception out and JobRunr retries the job (10 times by default, with exponential back-off) and shows the stack trace in the dashboard.
 
 So the scans now let their exceptions out. A GitHub API hiccup becomes a retried job instead of a silent twelve-hour gap. We tested it by making the fake GitHub API answer `502` for one scan: the job failed with the GitHub client's exception, JobRunr scheduled "Retry 1 of 10" three seconds out, the next poll picked it up, and with the API back the retry succeeded.
 
@@ -433,13 +433,13 @@ Recurring job 'Slack notification acme/billing-service-weekday-digest' resulted 
 This means either its schedule is smaller than the pollInterval, your server was down or a long GC happened and JobRunr is catching up.
 ```
 
-In JobRunr OSS, the running server keeps the last run of each recurring job id in memory, and deleting the recurring job does not clear it. Recreate the same id and JobRunr catches up on every run it missed in between. The [recurring jobs docs]({{< ref "documentation/background-methods/recurring-jobs.md" >}}) give the fix for JobRunr OSS: use a different id.
+In JobRunr OSS, the running server keeps the last run of each recurring job id in memory, and deleting the recurring job does not clear it. Recreate the same id and JobRunr catches up on every run it missed in between. The [recurring jobs docs]({{< ref "documentation/scheduler/recurring-jobs" >}}) give the fix for JobRunr OSS: use a different id.
 
 So each notification id now ends with its creation time in base 36, like `notification-acme.billing-service-team-standup(mvts1fse)`. A schedule change keeps the existing id, a notification that comes back after a delete gets a new one, and the digest is sent once.
 
 The same docs page warns that deleting a recurring job in OSS does not remove the run it already scheduled ahead of time. Our notification job ignores notifications that are no longer configured, so that one run does nothing.
 
-**In JobRunr Pro this gotcha does not exist.** Deleting a recurring job also clears what the server remembers about it and removes the runs it already scheduled ahead of time, so recreating it under the same id starts fresh. And if all you want is to stop a recurring job for a while, Pro lets you [pause and resume it]({{< ref "documentation/background-methods/recurring-jobs.md#pause-and-resume-recurring-jobs" >}}) instead of deleting it.
+**In JobRunr Pro this gotcha does not exist.** Deleting a recurring job also clears what the server remembers about it and removes the runs it already scheduled ahead of time, so recreating it under the same id starts fresh. And if all you want is to stop a recurring job for a while, Pro lets you [pause and resume it]({{< ref "documentation/scheduler/recurring-jobs#pause-and-resume-recurring-jobs" >}}) instead of deleting it.
 
 ## Verifying the migration
 
@@ -465,7 +465,7 @@ The full migration is on GitHub in the [`migrate-to-jobrunr` branch](https://git
 
 </div>
 
-The one systematic difference is the offset: Quartz fires on the second, JobRunr's background job server checks for due work every 15 seconds (`poll-interval-in-seconds`), so a run starts up to one poll interval off its cron moment. In this run the polls fell 12 seconds after the minute; after the restart they fell 1 second after it. For reminders that is irrelevant. If you need second-precise starts, that is what [real-time scheduling in JobRunr Pro]({{< ref "documentation/pro/real-time-scheduling.md" >}}) is for.
+The one systematic difference is the offset: Quartz fires on the second, JobRunr's background job server checks for due work every 15 seconds (`poll-interval-in-seconds`), so a run starts up to one poll interval off its cron moment. In this run the polls fell 12 seconds after the minute; after the restart they fell 1 second after it. For reminders that is irrelevant. If you need second-precise starts, that is what [real-time scheduling in JobRunr Pro]({{< ref "documentation/scheduler/pro/real-time-scheduling" >}}) is for.
 
 ![JobRunr dashboard Succeeded jobs list with Scan repositories of installation 1001, Scan GitHub App installations, Delete outdated Slack notification messages and Slack notification acme/billing-service-team-standup](/blog/quartz-to-jobrunr-succeeded-jobs.webp "Every execution of every former Quartz job, with a readable name thanks to @Job(name = ...) and the %0 argument placeholder.")
 
@@ -603,7 +603,7 @@ jobScheduler.<HelloJob>schedule(now().plus(1, ChronoUnit.DAYS), x -> x.sayHello(
 ```
 {{</ codeblock >}}
 
-[`schedule`]({{< ref "documentation/background-methods/scheduling-jobs.md" >}}) takes any `Instant`, `ZonedDateTime`, `OffsetDateTime` or `LocalDateTime`. The job is stored right away and waits in the Scheduled state until it is due.
+[`schedule`]({{< ref "documentation/scheduler/scheduling-jobs" >}}) takes any `Instant`, `ZonedDateTime`, `OffsetDateTime` or `LocalDateTime`. The job is stored right away and waits in the Scheduled state until it is due.
 
 ### A recurring job
 
@@ -633,7 +633,7 @@ jobScheduler.<HelloJob>scheduleRecurrently("say-hello", "*/30 * * * * *", x -> x
 ```
 {{</ codeblock >}}
 
-Note the cron expression: Quartz's `0/30 * * * * ? *` has a `?` and a year field, which JobRunr rejects, so it becomes `*/30 * * * * *` (gotcha 2). The [`Cron`]({{< ref "documentation/background-methods/recurring-jobs.md" >}}) helper class (`Cron.daily()`, `Cron.every30seconds()`, ...) avoids writing expressions by hand. As with the `JobDataMap`, the `Instant.now()` argument is evaluated once, when the recurring job is registered.
+Note the cron expression: Quartz's `0/30 * * * * ? *` has a `?` and a year field, which JobRunr rejects, so it becomes `*/30 * * * * *` (gotcha 2). The [`Cron`]({{< ref "documentation/scheduler/recurring-jobs" >}}) helper class (`Cron.daily()`, `Cron.every30seconds()`, ...) avoids writing expressions by hand. As with the `JobDataMap`, the `Instant.now()` argument is evaluated once, when the recurring job is registered.
 
 ## Your migration checklist
 

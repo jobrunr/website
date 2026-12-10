@@ -1,8 +1,9 @@
 ---
-title: "Background Job Scheduling in Kotlin"
+title: "Background job scheduling in Kotlin"
 description: "Learn how to schedule fire-and-forget, delayed, and recurring background jobs in a Kotlin application using JobRunr with Kotlin lambdas and Kotlin Serialization."
 keywords: ["kotlin background jobs", "jobrunr kotlin", "kotlin job scheduler", "schedule jobs kotlin", "recurring job kotlin", "kotlin serialization jobrunr", "koin jobrunr", "jobrunr kotlin support"]
 date: 2026-06-16T00:00:00+02:00
+lastmod: 2026-12-10T00:00:00+01:00
 layout: "documentation"
 menu:
   sidebar:
@@ -41,13 +42,13 @@ dependencies {
 }
 ```
 
-The package `jobrunr-kotlin-support` is not required to schedule jobs: the core `jobrunr` library already understands Kotlin lambdas. The package becomes useful when you want to use [Kotlin Serialization]({{< ref "documentation/serialization/kotlinx-serialization" >}}) instead of Jackson or Gson, resolve job dependencies from a Koin container via `KoinJobActivator`, or leverage [Exposed transactions]({{< ref "documentation/pro/transactions" >}}) (JobRunr Pro). When both `jobrunr-kotlin-support` and `kotlinx-serialization-json` are on the classpath, JobRunr picks up Kotlin Serialization automatically as its JSON mapper, no extra wiring needed.
+The package `jobrunr-kotlin-support` is not required to schedule jobs: the core `jobrunr` library already understands Kotlin lambdas. The package becomes useful when you want to use [Kotlin Serialization]({{< ref "documentation/serialization/kotlinx-serialization" >}}) instead of Jackson or Gson, resolve job dependencies from a Koin container via `KoinJobActivator`, or leverage [Exposed transactions]({{< ref "documentation/scheduler/pro/transactions" >}}) (JobRunr Pro). When both `jobrunr-kotlin-support` and `kotlinx-serialization-json` are on the classpath, JobRunr picks up Kotlin Serialization automatically as its JSON mapper, no extra wiring needed.
 
 > [!TIP]
 > Using a framework with Kotlin? The [Spring Boot]({{< ref "documentation/getting-started/spring" >}}), [Quarkus]({{< ref "documentation/getting-started/quarkus" >}}), and [Micronaut]({{< ref "documentation/getting-started/micronaut" >}}) guides use dedicated integrations that make setup even simpler. You can add `jobrunr-kotlin-support` alongside any framework starter to unlock Kotlin-native features.
 
 > [!PRO]
-> Using JobRunr Pro? Replace `jobrunr` with `jobrunr-pro` and `jobrunr-kotlin-support` with `jobrunr-pro-kotlin-support`, then add the private repository. See [Pro Installation]({{< ref "documentation/pro/installation" >}}) for the full setup.
+> Using JobRunr Pro? Replace `jobrunr` with `jobrunr-pro` and `jobrunr-kotlin-support` with `jobrunr-pro-kotlin-support`, then add the private repository. See [Installation]({{< ref "documentation/installation" >}}?edition=pro&stack=fluent-api&language=kotlin) for the full setup.
 
 ## Step 2: Create the EmailService
 
@@ -203,4 +204,4 @@ Open the dashboard at [http://localhost:8000/dashboard](http://localhost:8000/da
 - **Configure the job scheduler:** The [Fluent API reference]({{< ref "documentation/configuration/fluent" >}}) covers worker counts, custom retry policies, JMX, Micrometer metrics, and more.
 - **Use Koin for dependency injection:** `KoinJobActivator` from `jobrunr-kotlin-support` lets JobRunr resolve job classes from the Koin container, so your job methods run with the full DI context at execution time.
 - **Adopt a framework:** Moving to Spring Boot, Quarkus, or Micronaut? The dedicated integrations auto-configure JobRunr from your application properties file, and `jobrunr-kotlin-support` can be added alongside any of them.
-- {{< badge >}}JobRunr Pro{{< /badge >}} **Scale with JobRunr Pro:** Unlock batches, job chaining, priority queues, rate limiting, Exposed transaction support, and an advanced dashboard. See [JobRunr Pro]({{< ref "documentation/pro" >}}).
+- {{< badge >}}JobRunr Pro{{< /badge >}} **Scale with JobRunr Pro:** Unlock batches, job chaining, priority queues, rate limiting, Exposed transaction support, and an advanced dashboard. See [JobRunr Pro]({{< ref "pro" >}}).

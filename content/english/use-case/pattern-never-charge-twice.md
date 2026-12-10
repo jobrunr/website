@@ -46,8 +46,8 @@ public void payOut(String orderId, JobContext jobContext) {
 
 That is the whole change to your code. These are [durable jobs]({{< ref "guides/advanced/durable-executions.md" >}}), and they come with more than the step markers:
 
-- **Retries.** If a step throws an exception, the job is retried automatically, 10 times by default, with exponential back-off, and resumes at that step. You can [configure the number of retries]({{< ref "documentation/background-methods/dealing-with-exceptions.md#how-to-configure-the-amount-of-retries" >}}).
-- **A dashboard that shows what happened.** JobRunr ships with a [built-in dashboard]({{< ref "documentation/background-methods/dashboard.md" >}}). After a crash you open the dashboard and see both attempts of the job, the instance that ran each one and the steps it executed. A job that is out of retries stays in the dashboard as failed, with its full history, until someone decides what to do.
+- **Retries.** If a step throws an exception, the job is retried automatically, 10 times by default, with exponential back-off, and resumes at that step. You can [configure the number of retries]({{< ref "documentation/executor/dealing-with-exceptions.md#how-to-configure-the-amount-of-retries" >}}).
+- **A dashboard that shows what happened.** JobRunr ships with a [built-in dashboard]({{< ref "documentation/dashboard" >}}). After a crash you open the dashboard and see both attempts of the job, the instance that ran each one and the steps it executed. A job that is out of retries stays in the dashboard as failed, with its full history, until someone decides what to do.
 - **Recovery after a crash.** A job that was busy on an instance that died is picked up by another instance. Nobody has to find out by hand what was running at that moment.
 - **No second system.** There is no workflow server to run and no extra store to keep in sync. The jobs and their step markers live in your own database.
 
@@ -125,7 +125,7 @@ Most teams discover the edge cases one incident at a time.
 | Jobs of a crashed instance picked up by another one | Yes | Yes |
 | Dashboard with every attempt and every failure | Yes | Yes |
 | Step markers written the moment a step finishes, so a hard crash resumes at exactly the last step | No, markers are saved on the poll interval | Yes |
-| The job is created in the same transaction as your business data ([transactions]({{< ref "documentation/pro/transactions.md" >}})) | No | Yes |
+| The job is created in the same transaction as your business data ([transactions]({{< ref "documentation/scheduler/pro/transactions.md" >}})) | No | Yes |
 
 ## Questions a sceptical architect asks
 

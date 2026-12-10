@@ -166,7 +166,7 @@ JobRunr's default worker count is `availableProcessors * 8` for platform threads
 
 **Mixed workload:** Lower the count. CPU bound jobs will occupy carrier threads longer, reducing effective parallelism. However, in a JobRunr context, if your jobs are very short-running, they can be considered I/O bound — saving the result to the database will likely take longer than the job itself.
 
-**External rate limits:** Match your worker count to what external services can handle. 1000 concurrent jobs hitting a rate limited API at 100 requests per second will just cause retries. With [JobRunr Pro's rate limiting](https://www.jobrunr.io/en/documentation/pro/rate-limiters/), you can control exactly how many jobs hit an external service per time window, so you don't have to worry about overwhelming downstream APIs.
+**External rate limits:** Match your worker count to what external services can handle. 1000 concurrent jobs hitting a rate limited API at 100 requests per second will just cause retries. With [JobRunr Pro's rate limiting](https://www.jobrunr.io/en/documentation/executor/pro/rate-limiters/), you can control exactly how many jobs hit an external service per time window, so you don't have to worry about overwhelming downstream APIs.
 
 ### Monitoring
 

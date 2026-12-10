@@ -10,7 +10,7 @@ tags:
     - Quarkus
     - Micronaut
 ---
-[OpenID Connect](https://openid.net/developers/how-connect-works/) (OIDC) is an authentication protocol that allows to verify the identity of users and obtain their profile information. JobRunr Pro allows you to use your existing OpenID Provider to secure your [JobRunr Pro Dashboard]({{< ref "/documentation/pro/jobrunr-pro-dashboard" >}} "Dashboard documentation") and its underlying `REST API` by using `OpenIdConnectAuthenticationProvider`. This authentication provider is perfect for enterprise grade access control.
+[OpenID Connect](https://openid.net/developers/how-connect-works/) (OIDC) is an authentication protocol that allows to verify the identity of users and obtain their profile information. JobRunr Pro allows you to use your existing OpenID Provider to secure your [JobRunr Pro Dashboard]({{< ref "documentation/dashboard/pro/advanced-dashboard" >}} "Dashboard documentation") and its underlying `REST API` by using `OpenIdConnectAuthenticationProvider`. This authentication provider is perfect for enterprise grade access control.
 
 In this guide, we’ll start by configuring JobRunr to use an OpenID Provider, with [Keycloak](https://www.keycloak.org/) serving as our identity provider. We’ll then map OpenID claims to JobRunr authorization rules, enabling fine-grained, user-specific access control.
 
@@ -38,7 +38,7 @@ OpenID Connect provides a robust and standardized way to verify user identities.
 Moreover, OpenID providers typically support advanced security features such as multi-factor authentication, further strengthening the login process. For developers, integrating OpenID simplifies the authentication flow by providing a consistent protocol for secure logins across multiple identity providers. This makes OpenID Connect an ideal solution for securing the JobRunr Dashboard, delivering both strong security and a enhanced user experience.
 
 
-> Also see our [SSO documentation](/en/documentation/pro/sso-authentication/) for more details.
+> Also see our [SSO documentation](/en/documentation/dashboard/pro/single-sign-on/) for more details.
 
 ## Enabling OpenID Authentication and Authorization in JobRunr
 

@@ -134,7 +134,7 @@ Once you see that, the comparison changes. The question is no longer "durable en
 
 A database-backed job scheduler gets you the durable execution property without the engine. With [JobRunr](https://github.com/jobrunr/jobrunr), the moving parts are these, and all of them are in the free, open-source version.
 
-Your jobs are persisted, not held in memory. Enqueue a job and JobRunr serializes it into your existing SQL or NoSQL database, no Redis and no broker. If the app restarts, the job is still there. Failed jobs retry automatically with exponential back-off, up to ten attempts by default, which you can tune in [Dealing with exceptions]({{<ref "documentation/background-methods/dealing-with-exceptions.md">}}). Jobs stranded on a server that crashed are detected as zombie jobs and picked back up, because JobRunr elects a master node to handle exactly that.
+Your jobs are persisted, not held in memory. Enqueue a job and JobRunr serializes it into your existing SQL or NoSQL database, no Redis and no broker. If the app restarts, the job is still there. Failed jobs retry automatically with exponential back-off, up to ten attempts by default, which you can tune in [Dealing with exceptions]({{<ref "documentation/executor/dealing-with-exceptions">}}). Jobs stranded on a server that crashed are detected as zombie jobs and picked back up, because JobRunr elects a master node to handle exactly that.
 
 That is persistence, automatic retries, and crash recovery, the core of the durable execution property, with zero extra infrastructure.
 

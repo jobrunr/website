@@ -79,13 +79,83 @@
   @apply text-primary;
 }
 
+/* Install selector shortcode */
+.install-selector {
+  @apply my-6 overflow-hidden rounded-xl border border-border;
+}
+
+.install-selector__bar {
+  @apply flex flex-wrap gap-1.5 border-b border-border bg-light/60 px-2.5 py-2.5;
+}
+
+.install-selector__pill {
+  @apply relative inline-flex items-center rounded-lg border border-border bg-white py-1.5 pl-2.5 pr-6 text-sm shadow-xs transition-colors;
+}
+
+.install-selector__pill::after {
+  content: "";
+  @apply pointer-events-none absolute right-1.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23666' stroke-width='1.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.install-selector__pill:hover,
+.install-selector__pill:focus-within {
+  @apply border-[var(--color-primary)] bg-[color-mix(in_srgb,var(--color-primary)_6%,white)];
+}
+
+.install-selector__pill:has(select:focus-visible) {
+  @apply outline-2 outline-offset-2 outline-[var(--color-primary)];
+}
+
+.install-selector__pill select {
+  @apply absolute inset-0 h-full w-full cursor-pointer appearance-none opacity-0;
+}
+
+.install-selector__face {
+  @apply inline-flex items-center gap-1;
+}
+
+.install-selector__key {
+  @apply text-text/70;
+}
+
+.install-selector__value,
+.install-selector__logo {
+  @apply hidden;
+}
+
+.install-selector__value {
+  @apply font-semibold text-text;
+}
+
+.install-selector__logo {
+  @apply h-4 w-4 shrink-0;
+}
+
+.install-selector__logo svg {
+  @apply h-full w-full;
+}
+
+.install-selector__body {
+  @apply px-4 pb-4 pt-2;
+}
+
+.install-selector__body .highlight pre {
+  @apply mb-0;
+}
+
+.install-selector__body > :last-child,
+.install-selector__body > .install-selector__when:last-child > :last-child {
+  @apply mb-0;
+}
+
 /* Alert shortcode styling */
 .alert {
   @apply relative rounded-lg border border-l-4 mb-4 text-base;
 }
 
 .alert__header {
-  @apply inline-flex items-center gap-1.5;
+  @apply inline-flex items-center gap-1;
 }
 
 .alert__header:not(:only-child) {

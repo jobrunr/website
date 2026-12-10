@@ -158,7 +158,7 @@ BackgroundJob.enqueue(() -> myService.processOrder(orderId));
 
 **This does not work from Groovy.** JobRunr uses ASM bytecode analysis to reconstruct the call from the lambda, and Groovy closures compile to a different bytecode shape than Java SAM lambdas. The framework rejects them with `IllegalArgumentException: Please provide a lambda expression`. There is no workaround at the language level.
 
-JobRunr ships a second API for exactly this case: the [`JobRequest` + `JobRequestHandler` pair](/en/documentation/background-methods/#via-a-jobrequest). A `JobRequest` is a small serialisable value object that names the work; a `JobRequestHandler` is the Spring-managed bean that runs it. JobRunr serialises the request to its database, picks it up on any background worker, and dispatches it back to the handler. This is the pattern you will use for every JobRunr job in a Grails app.
+JobRunr ships a second API for exactly this case: the [`JobRequest` + `JobRequestHandler` pair]({{< ref "documentation/scheduler" >}}#jobrequests). A `JobRequest` is a small serialisable value object that names the work; a `JobRequestHandler` is the Spring-managed bean that runs it. JobRunr serialises the request to its database, picks it up on any background worker, and dispatches it back to the handler. This is the pattern you will use for every JobRunr job in a Grails app.
 
 ## 5. Write your first job
 
@@ -248,7 +248,7 @@ The same `JobRequestScheduler` covers every common scheduling pattern. Pick the 
 
 ### Scheduled jobs
 
-Run a job at a specific instant. Useful for confirmation emails, reminders, or anything that should fire later in the same business process. See the [scheduling-jobs documentation]({{< ref "documentation/background-methods/scheduling-jobs" >}}).
+Run a job at a specific instant. Useful for confirmation emails, reminders, or anything that should fire later in the same business process. See the [scheduling-jobs documentation]({{< ref "documentation/scheduler/scheduling-jobs" >}}).
 
 ```groovy
 Instant runAt = Instant.now().plusSeconds(120)
@@ -257,7 +257,7 @@ jobRequestScheduler.schedule(runAt, new SendConfirmationRequest(orderId))
 
 ### Recurring jobs (annotation-based)
 
-Add `@Recurring` to a method on a Grails service. The annotation supports both CRON expressions and ISO-8601 intervals. The one Grails-specific catch: set `static lazyInit = false` so the bean is created at startup, otherwise `RecurringJobPostProcessor` runs before your service exists and the annotation is never scanned. See the [recurring-jobs documentation]({{< ref "documentation/background-methods/recurring-jobs" >}}).
+Add `@Recurring` to a method on a Grails service. The annotation supports both CRON expressions and ISO-8601 intervals. The one Grails-specific catch: set `static lazyInit = false` so the bean is created at startup, otherwise `RecurringJobPostProcessor` runs before your service exists and the annotation is never scanned. See the [recurring-jobs documentation]({{< ref "documentation/scheduler/recurring-jobs" >}}).
 
 ```groovy
 class ReportGenerationService {
@@ -336,7 +336,7 @@ Override the default per job:
 void run(OrderJobRequest request) { /* ... */ }
 ```
 
-Or set the global default in `application.yml` with `jobrunr.jobs.default-number-of-retries`. One thing to watch: every retry re-runs your handler from the top, so any side effect that isn't idempotent (sending email, charging a card) will happen again. Make the work idempotent or split the side effect into its own job. See the [dealing with exceptions documentation]({{< ref "documentation/background-methods/dealing-with-exceptions" >}}) for the full retry strategy.
+Or set the global default in `application.yml` with `jobrunr.jobs.default-number-of-retries`. One thing to watch: every retry re-runs your handler from the top, so any side effect that isn't idempotent (sending email, charging a card) will happen again. Make the work idempotent or split the side effect into its own job. See the [dealing with exceptions documentation]({{< ref "documentation/executor/dealing-with-exceptions" >}}) for the full retry strategy.
 
 ## 8. Production considerations
 

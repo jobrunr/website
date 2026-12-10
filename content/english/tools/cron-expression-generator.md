@@ -863,9 +863,9 @@ function toQuartzCron(cron) {
 const DOW_ABBR = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 const MONTH_ABBR = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
 const ORDINALS = ['', 'first', 'second', 'third', 'fourth', 'fifth'];
-const ADVANCED_CRON_DOCS = '/en/documentation/background-methods/recurring-jobs/#advanced-cron-expressions';
-const CUSTOM_SCHEDULE_DOCS = '/en/documentation/background-methods/recurring-jobs/#custom-recurring-job-schedules';
-const LIMITED_LIFETIME_DOCS = '/en/documentation/background-methods/recurring-jobs/#recurring-jobs-with-limited-lifetime';
+const ADVANCED_CRON_DOCS = '/en/documentation/scheduler/recurring-jobs/#advanced-cron-expressions';
+const CUSTOM_SCHEDULE_DOCS = '/en/documentation/scheduler/recurring-jobs/#custom-recurring-job-schedules';
+const LIMITED_LIFETIME_DOCS = '/en/documentation/scheduler/recurring-jobs/#recurring-jobs-with-limited-lifetime';
 
 function quartzError(text, link) {
     const error = new Error(text);

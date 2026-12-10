@@ -29,7 +29,7 @@
           </tr>
           <tr class="bg-white border-b border-gray-100">
             <th scope="row" class="py-4 px-6 font-medium text-gray-900">
-              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/background-methods/enqueueing-jobs/" }}">{{ T "ct_enqueueing_scheduling_jobs_fire_and_forg" }}</a>
+              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/scheduler/enqueueing-jobs/" }}">{{ T "ct_enqueueing_scheduling_jobs_fire_and_forg" }}</a>
             </th>
             <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900"><span class="table-check-icon"></span></td>
             <td class="py-4 px-6 text-center bg-black text-white"><span class="table-check-icon"></span></td>
@@ -37,7 +37,7 @@
           </tr>
           <tr class="bg-white border-b border-gray-100">
             <th scope="row" class="py-4 px-6 font-medium text-gray-900">
-              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/background-methods/carbon-aware-jobs/" }}">{{ T "ct_carbon_aware_job_scheduling" }}</a>
+              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/scheduler/carbon-aware-jobs/" }}">{{ T "ct_carbon_aware_job_scheduling" }}</a>
             </th>
             <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900"><span class="table-check-icon"></span></td>
             <td class="py-4 px-6 text-center bg-black text-white"><span class="table-check-icon"></span></td>
@@ -45,7 +45,7 @@
           </tr>
           <tr class="bg-white border-b border-gray-100">
             <th scope="row" class="py-4 px-6 font-medium text-gray-900">
-              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/pro/real-time-scheduling/" }}">{{ T "ct_realtime_scheduling_enqueueing_instant_e" }}</a>
+              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/scheduler/pro/real-time-scheduling/" }}">{{ T "ct_realtime_scheduling_enqueueing_instant_e" }}</a>
             </th>
             <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900">❌</td>
             <td class="py-4 px-6 text-center bg-black text-white"><span class="table-check-icon"></span></td>
@@ -53,7 +53,15 @@
           </tr>
           <tr class="bg-white border-b border-gray-100">
             <th scope="row" class="py-4 px-6 font-medium text-gray-900">
-              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/background-methods/recurring-jobs/" }}">{{ T "ct_max_recurring_jobs" }}</a>
+              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/executor/pro/instant-job-processing/" }}">{{ T "ct_instant_job_processing_no_polling_delay" }}</a>
+            </th>
+            <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900">❌</td>
+            <td class="py-4 px-6 text-center bg-black text-white"><span class="table-check-icon"></span></td>
+            <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900"><span class="table-check-icon"></span></td>
+          </tr>
+          <tr class="bg-white border-b border-gray-100">
+            <th scope="row" class="py-4 px-6 font-medium text-gray-900">
+              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/scheduler/recurring-jobs/" }}">{{ T "ct_max_recurring_jobs" }}</a>
             </th>
             <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900">{{ T "ct_100_db_dependent" }}</td>
             <td class="py-4 px-6 text-center bg-black text-white">{{ T "ct_up_to_5_000" }}</td>
@@ -61,15 +69,7 @@
           </tr>
           <tr class="bg-white border-b border-gray-100">
             <th scope="row" class="py-4 px-6 font-medium text-gray-900">
-              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/background-methods/dealing-with-exceptions/" }}">{{ T "ct_automatic_retry_handling_exponential_bac" }}</a>
-            </th>
-            <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900"><span class="table-check-icon"></span></td>
-            <td class="py-4 px-6 text-center bg-black text-white"><span class="table-check-icon"></span></td>
-            <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900"><span class="table-check-icon"></span></td>
-          </tr>
-          <tr class="bg-white border-b border-gray-100">
-            <th scope="row" class="py-4 px-6 font-medium text-gray-900">
-              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/background-methods/recurring-jobs/#recurring-jobs-missed-during-downtime" }}">{{ T "ct_schedule_missed_recurring_jobs_after_dow" }}</a>
+              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/scheduler/recurring-jobs/#advanced-cron-expressions" }}">{{ T "ct_advanced_cron_expressions" }}</a>
             </th>
             <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900">❌</td>
             <td class="py-4 px-6 text-center bg-black text-white"><span class="table-check-icon"></span></td>
@@ -77,7 +77,15 @@
           </tr>
           <tr class="bg-white border-b border-gray-100">
             <th scope="row" class="py-4 px-6 font-medium text-gray-900">
-              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/pro/job-timeout/" }}">{{ T "ct_job_timeouts" }}</a>
+              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/executor/dealing-with-exceptions/" }}">{{ T "ct_automatic_retry_handling_exponential_bac" }}</a>
+            </th>
+            <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900"><span class="table-check-icon"></span></td>
+            <td class="py-4 px-6 text-center bg-black text-white"><span class="table-check-icon"></span></td>
+            <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900"><span class="table-check-icon"></span></td>
+          </tr>
+          <tr class="bg-white border-b border-gray-100">
+            <th scope="row" class="py-4 px-6 font-medium text-gray-900">
+              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/scheduler/recurring-jobs/#recurring-jobs-missed-during-downtime" }}">{{ T "ct_schedule_missed_recurring_jobs_after_dow" }}</a>
             </th>
             <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900">❌</td>
             <td class="py-4 px-6 text-center bg-black text-white"><span class="table-check-icon"></span></td>
@@ -85,9 +93,33 @@
           </tr>
           <tr class="bg-white border-b border-gray-100">
             <th scope="row" class="py-4 px-6 font-medium text-gray-900">
-              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/configuration/virtual-threads/" }}">{{ T "ct_thread_support_e_g_project_loom_virtual" }}</a>
+              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/executor/pro/job-timeout/" }}">{{ T "ct_job_timeouts" }}</a>
+            </th>
+            <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900">❌</td>
+            <td class="py-4 px-6 text-center bg-black text-white"><span class="table-check-icon"></span></td>
+            <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900"><span class="table-check-icon"></span></td>
+          </tr>
+          <tr class="bg-white border-b border-gray-100">
+            <th scope="row" class="py-4 px-6 font-medium text-gray-900">
+              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/executor/virtual-threads/" }}">{{ T "ct_thread_support_e_g_project_loom_virtual" }}</a>
             </th>
             <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900"><span class="table-check-icon"></span></td>
+            <td class="py-4 px-6 text-center bg-black text-white"><span class="table-check-icon"></span></td>
+            <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900"><span class="table-check-icon"></span></td>
+          </tr>
+          <tr class="bg-white border-b border-gray-100">
+            <th scope="row" class="py-4 px-6 font-medium text-gray-900">
+              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/storage/pro/database-fault-tolerance/" }}">{{ T "ct_database_fault_tolerance" }}</a>
+            </th>
+            <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900">❌</td>
+            <td class="py-4 px-6 text-center bg-black text-white"><span class="table-check-icon"></span></td>
+            <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900"><span class="table-check-icon"></span></td>
+          </tr>
+          <tr class="bg-white border-b border-gray-100">
+            <th scope="row" class="py-4 px-6 font-medium text-gray-900">
+              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/scheduler/pro/migrations/" }}">{{ T "ct_ci_cd_job_migrations" }}</a>
+            </th>
+            <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900">❌</td>
             <td class="py-4 px-6 text-center bg-black text-white"><span class="table-check-icon"></span></td>
             <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900"><span class="table-check-icon"></span></td>
           </tr>
@@ -99,7 +131,7 @@
           </tr>
           <tr class="bg-white border-b border-gray-100">
             <th scope="row" class="py-4 px-6 font-medium text-gray-900">
-              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/pro/job-chaining/" }}">{{ T "ct_workflow_management_job_chaining" }}</a>
+              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/scheduler/pro/job-chaining/" }}">{{ T "ct_workflow_management_job_chaining" }}</a>
             </th>
             <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900">❌</td>
             <td class="py-4 px-6 text-center bg-black text-white"><span class="table-check-icon"></span></td>
@@ -107,7 +139,7 @@
           </tr>
           <tr class="bg-white border-b border-gray-100">
             <th scope="row" class="py-4 px-6 font-medium text-gray-900">
-              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/pro/batches/" }}">{{ T "ct_batch_processing_atomic_batches" }}</a>
+              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/scheduler/pro/replace-jobs/" }}">{{ T "ct_replace_jobs" }}</a>
             </th>
             <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900">❌</td>
             <td class="py-4 px-6 text-center bg-black text-white"><span class="table-check-icon"></span></td>
@@ -115,7 +147,7 @@
           </tr>
           <tr class="bg-white border-b border-gray-100">
             <th scope="row" class="py-4 px-6 font-medium text-gray-900">
-              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/pro/priority-queues/" }}">{{ T "ct_priority_queues_up_to_5_levels" }}</a>
+              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/scheduler/pro/batches/" }}">{{ T "ct_batch_processing_atomic_batches" }}</a>
             </th>
             <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900">❌</td>
             <td class="py-4 px-6 text-center bg-black text-white"><span class="table-check-icon"></span></td>
@@ -123,7 +155,7 @@
           </tr>
           <tr class="bg-white border-b border-gray-100">
             <th scope="row" class="py-4 px-6 font-medium text-gray-900">
-              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/pro/dynamic-queues/" }}">{{ T "ct_dynamic_queues_fair_usage_multitenancy" }}</a>
+              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/executor/pro/results/" }}">{{ T "ct_job_results" }}</a>
             </th>
             <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900">❌</td>
             <td class="py-4 px-6 text-center bg-black text-white"><span class="table-check-icon"></span></td>
@@ -131,7 +163,7 @@
           </tr>
           <tr class="bg-white border-b border-gray-100">
             <th scope="row" class="py-4 px-6 font-medium text-gray-900">
-              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/pro/rate-limiters/" }}">{{ T "ct_rate_limiting" }}</a>
+              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/executor/pro/priority-queues/" }}">{{ T "ct_priority_queues_up_to_5_levels" }}</a>
             </th>
             <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900">❌</td>
             <td class="py-4 px-6 text-center bg-black text-white"><span class="table-check-icon"></span></td>
@@ -139,7 +171,7 @@
           </tr>
           <tr class="bg-white border-b border-gray-100">
             <th scope="row" class="py-4 px-6 font-medium text-gray-900">
-              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/pro/mutexes/" }}">{{ T "ct_mutexes_resource_locking" }}</a>
+              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/executor/pro/dynamic-queues/" }}">{{ T "ct_dynamic_queues_fair_usage_multitenancy" }}</a>
             </th>
             <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900">❌</td>
             <td class="py-4 px-6 text-center bg-black text-white"><span class="table-check-icon"></span></td>
@@ -147,7 +179,7 @@
           </tr>
           <tr class="bg-white border-b border-gray-100">
             <th scope="row" class="py-4 px-6 font-medium text-gray-900">
-              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/pro/server-tags/" }}">{{ T "ct_server_tags_run_jobs_on_specific_servers" }}</a>
+              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/executor/pro/rate-limiters/" }}">{{ T "ct_rate_limiting" }}</a>
             </th>
             <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900">❌</td>
             <td class="py-4 px-6 text-center bg-black text-white"><span class="table-check-icon"></span></td>
@@ -155,11 +187,43 @@
           </tr>
           <tr class="bg-white border-b border-gray-100">
             <th scope="row" class="py-4 px-6 font-medium text-gray-900">
-              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/pro/transactions/" }}">{{ T "ct_transaction_plugin_spring_micronaut_quar" }}</a>
+              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/executor/pro/mutexes/" }}">{{ T "ct_mutexes_resource_locking" }}</a>
             </th>
             <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900">❌</td>
             <td class="py-4 px-6 text-center bg-black text-white"><span class="table-check-icon"></span></td>
             <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900"><span class="table-check-icon"></span></td>
+          </tr>
+          <tr class="bg-white border-b border-gray-100">
+            <th scope="row" class="py-4 px-6 font-medium text-gray-900">
+              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/executor/pro/server-tags/" }}">{{ T "ct_server_tags_run_jobs_on_specific_servers" }}</a>
+            </th>
+            <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900">❌</td>
+            <td class="py-4 px-6 text-center bg-black text-white"><span class="table-check-icon"></span></td>
+            <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900"><span class="table-check-icon"></span></td>
+          </tr>
+          <tr class="bg-white border-b border-gray-100">
+            <th scope="row" class="py-4 px-6 font-medium text-gray-900">
+              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/scheduler/pro/transactions/" }}">{{ T "ct_transaction_plugin_spring_micronaut_quar" }}</a>
+            </th>
+            <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900">❌</td>
+            <td class="py-4 px-6 text-center bg-black text-white"><span class="table-check-icon"></span></td>
+            <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900"><span class="table-check-icon"></span></td>
+          </tr>
+          <tr class="bg-white border-b border-gray-100">
+            <th scope="row" class="py-4 px-6 font-medium text-gray-900">
+              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/executor/job-filters/" }}">{{ T "ct_job_filters" }}</a>
+            </th>
+            <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900">{{ T "ct_registered_manually" }}</td>
+            <td class="py-4 px-6 text-center bg-black text-white">{{ T "ct_any_spring_micronaut_quarkus_bean" }}</td>
+            <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900">{{ T "ct_any_spring_micronaut_quarkus_bean" }}</td>
+          </tr>
+          <tr class="bg-white border-b border-gray-100">
+            <th scope="row" class="py-4 px-6 font-medium text-gray-900">
+              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/executor/pro/custom-delete-policy/" }}">{{ T "ct_delete_policy" }}</a>
+            </th>
+            <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900">{{ T "ct_global_only" }}</td>
+            <td class="py-4 px-6 text-center bg-black text-white">{{ T "ct_global_and_per_job" }}</td>
+            <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900">{{ T "ct_global_and_per_job" }}</td>
           </tr>
 
           <tr class="bg-gray-100">
@@ -169,7 +233,7 @@
           </tr>
           <tr class="bg-white border-b border-gray-100">
             <th scope="row" class="py-4 px-6 font-medium text-gray-900">
-              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/pro/jobrunr-pro-dashboard/" }}">{{ T "ct_dashboard_features" }}</a>
+              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/dashboard/pro/advanced-dashboard/" }}">{{ T "ct_dashboard_features" }}</a>
             </th>
             <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900">{{ T "ct_simple_overview" }}</td>
             <td class="py-4 px-6 bg-black text-white text-center">{{ T "ct_enhanced_search_filters_labels_observabi" }}</td>
@@ -177,10 +241,18 @@
           </tr>
           <tr class="bg-white border-b border-gray-100">
             <th scope="row" class="py-4 px-6 font-medium text-gray-900">
-              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/pro/jobrunr-pro-multi-dashboard/" }}">{{ T "ct_multicluster_dashboard" }}</a>
+              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/dashboard/pro/multi-cluster-dashboard/" }}">{{ T "ct_multicluster_dashboard" }}</a>
             </th>
             <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900">❌</td>
             <td class="py-4 px-6 text-center bg-black text-white">❌</td>
+            <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900"><span class="table-check-icon"></span></td>
+          </tr>
+          <tr class="bg-white border-b border-gray-100">
+            <th scope="row" class="py-4 px-6 font-medium text-gray-900">
+              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/dashboard/pro/issue-tracking-integration/" }}">{{ T "ct_issue_tracking_integration" }}</a>
+            </th>
+            <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900">❌</td>
+            <td class="py-4 px-6 text-center bg-black text-white"><span class="table-check-icon"></span></td>
             <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900"><span class="table-check-icon"></span></td>
           </tr>
           <tr class="bg-white border-b border-gray-100">
@@ -199,7 +271,7 @@
           </tr>
           <tr class="bg-white border-b border-gray-100">
             <th scope="row" class="py-4 px-6 font-medium text-gray-900">
-              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/pro/sso-authentication/" }}">{{ T "ct_dashboard_security_sso_openid_connect" }}</a>
+              <a class="dashed-underline" href="{{ partial "lang-url.html" "documentation/dashboard/pro/single-sign-on/" }}">{{ T "ct_dashboard_security_sso_openid_connect" }}</a>
             </th>
             <td class="py-4 px-6 text-center bg-[#FAFAFA] text-gray-900">❌</td>
             <td class="py-4 px-6 text-center bg-black text-white">❌</td>

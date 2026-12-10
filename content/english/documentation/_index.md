@@ -4,7 +4,7 @@ translationKey: "documentation"
 keywords: ["Java Job Manager", "Quartz Alternative", "Spring Batch Alternative", "Distributed Java Job Processing", "Background Job Scheduling", "java scheduler", "java cron", "job runner", "jobrunner", "JVM background jobs", "background job processing JVM"]
 description: "Run background jobs on the JVM with ease with persistence, automatic retries, and monitoring."
 date: 2020-04-30T11:12:23+02:00
-lastmod: 2026-03-31T00:00:00+02:00
+lastmod: 2026-12-10T00:00:00+01:00
 layout: "documentation"
 menu:
   sidebar:
@@ -82,7 +82,7 @@ flowchart LR
 - **Just getting started?** Pick a [quick-start guide]({{< ref "documentation/getting-started" >}}) depending on your stack. You'll be up and running in 5 minutes!
 - **Adding JobRunr to your project?** See [Installation]({{< ref "documentation/installation" >}}) and pick a [StorageProvider]({{< ref "documentation/storage" >}}).
 - **Integrating with your framework?** Choose your setup: [Spring Boot]({{< ref "documentation/configuration/spring" >}}), [Micronaut]({{< ref "documentation/configuration/micronaut" >}}), [Quarkus]({{< ref "documentation/configuration/quarkus" >}}), or the [Fluent API]({{< ref "documentation/configuration/fluent" >}}).
-- **Need enterprise features?** [JobRunr Pro]({{< ref "documentation/pro" >}}) adds batches, job chaining (aka workflows), priority queues, rate limiting, SSO, and more.
+- **Need enterprise features?** [JobRunr Pro]({{< ref "pro" >}}) adds batches, job chaining (aka workflows), priority queues, rate limiting, SSO, and more.
 
 {{< trial-button >}}
 
@@ -90,7 +90,7 @@ flowchart LR
 
 ## Core concepts
 
-### Scheduling Jobs & Recurring Jobs
+### Scheduling jobs & recurring jobs
 
 At the core of JobRunr, we have the `Job` entity - it contains the name, the signature, the `JobDetails` (the type, the method to execute and all arguments) and the history - including all states - of the background job itself. A `Job` is a unit of work that should be performed outside of the current execution context, e.g. in a background thread, other process, or even on different server – all is possible with JobRunr, without any additional configuration.
 
@@ -175,7 +175,7 @@ BackgroundJob.create(JobBuilder.aJob()
     .withJobLambda(() -> emailService.sendWelcomeEmail(userEmail)));
 ```
 
-### Persisting Jobs with a StorageProvider
+### Persisting jobs with a StorageProvider
 
 A `StorageProvider` is a place where JobRunr keeps all the information related to background job processing. All the details like types, method names, arguments, etc. are serialized to JSON and placed into storage, no data is kept in a process' memory. The `StorageProvider` is abstracted in JobRunr well enough to be implemented for [both RDBMS and NoSQL]({{< ref "documentation/storage" >}}) solutions.
 
@@ -184,7 +184,7 @@ JobRunr supports Jackson, Gson, JSON-B, and Kotlin Serialization. See [Serializa
 > [!IMPORTANT]
 > This is the main decision you must make, and the only configuration required before you start using the framework.
 
-### Processing Jobs with a BackgroundJobServer
+### Processing jobs with a BackgroundJobServer
 
 The `BackgroundJobServer` runs inside your application process and is responsible for executing jobs. It polls the `StorageProvider` for work, claims jobs atomically so the same job is never processed twice, and invokes the target method. Because all state lives in the storage provider, jobs are never lost — even if a server is terminated mid-processing, another server will pick up and retry the job after restart.
 
@@ -210,7 +210,7 @@ You can customize retry behaviour with the `@Job` annotation or a `JobBuilder`, 
 
 JobRunr exposes `JobFilter` hooks at every stage of the job lifecycle: before and after job creation (`JobClientFilter`), before and after processing (`JobServerFilter`), and on state transitions (`ElectStateFilter`, `ApplyStateFilter`). This lets you add custom logic — auditing, notifications, ... — without touching your job methods.
 
-### Monitoring Jobs via the Dashboard
+### Monitoring jobs via the dashboard
 
 The `JobRunrDashboardWebServer` is a built-in web UI available at `http://localhost:8000` by default. It gives you a real-time view of all jobs and servers — monitor job states, inspect failures with full stack traces, requeue or delete jobs, and keep an eye on your processing cluster.
 
@@ -218,4 +218,4 @@ The `JobRunrDashboardWebServer` is a built-in web UI available at `http://localh
 > By default, the dashboard is disabled. You need to explicitly enable it.
 
 > [!PRO]
-> Need advanced search, authentication, a custom context path, or embedding within your framework's server? See [JobRunr Pro Dashboard]({{< ref "documentation/pro/jobrunr-pro-dashboard" >}}).
+> Need advanced search, authentication, a custom context path, or embedding within your framework's server? See [JobRunr Pro Dashboard]({{< ref "documentation/dashboard/pro/advanced-dashboard" >}}).

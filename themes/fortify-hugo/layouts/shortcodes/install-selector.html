@@ -1,0 +1,47 @@
+{{- /*
+  Edition/framework/language pickers. Put the content inside as {{< show-when >}} blocks of Markdown;
+  one without attributes is always shown. To add an option, add it to $pickers below: the CSS rules are generated.
+  The select is stretched invisibly over the whole pill so any click opens it; the visible value is plain text.
+*/ -}}
+{{- $pickers := slice
+  (dict "name" "edition" "label" "Edition" "options" (slice
+    (dict "id" "oss" "label" "Open Source")
+    (dict "id" "pro" "label" "Pro")))
+  (dict "name" "framework" "label" "Framework" "options" (slice
+    (dict "id" "fluent-api" "label" "None")
+    (dict "id" "spring" "label" "Spring Boot" "logo" "spring")
+    (dict "id" "quarkus" "label" "Quarkus" "logo" "quarkus")
+    (dict "id" "micronaut" "label" "Micronaut" "logo" "micronaut")
+    (dict "id" "other" "label" "Other")))
+  (dict "name" "language" "label" "Language" "options" (slice
+    (dict "id" "java" "label" "Java" "logo" "java")
+    (dict "id" "kotlin" "label" "Kotlin" "logo" "kotlin")
+    (dict "id" "other" "label" "Other")))
+-}}
+{{- /* Per-option rules, generated from $pickers so adding an option needs no CSS change */}}
+<style>
+  {{- range $p := $pickers }}{{ range $p.options }}
+  .install-selector__pill:has([value="{{ .id }}"]:checked) [data-value="{{ .id }}"] { display: inline-block; }
+  .install-selector:has([name="{{ $p.name }}"] [value="{{ .id }}"]:checked) .install-selector__when[data-{{ $p.name }}]:not([data-{{ $p.name }}~="{{ .id }}"]) { display: none; }
+  {{- end }}{{ end }}
+</style>
+<div class="install-selector">
+  <div class="install-selector__bar">
+    {{- range $pickers }}
+    <div class="install-selector__pill">
+      <span class="install-selector__face" aria-hidden="true">
+        {{- range $o := .options }}{{ with .logo }}<span class="install-selector__logo" data-value="{{ $o.id }}">{{ readFile (printf "assets/images/tech-logos/%s.svg" .) | safeHTML }}</span>{{ end }}{{ end -}}
+        <span class="install-selector__key">{{ .label }}:</span>
+        {{- range .options }}<span class="install-selector__value" data-value="{{ .id }}">{{ .label }}</span>{{ end -}}
+      </span>
+      <select name="{{ .name }}" aria-label="{{ .label }}">
+        {{- range .options }}<option value="{{ .id }}">{{ .label }}</option>{{ end -}}
+      </select>
+    </div>
+    {{- end }}
+  </div>
+  {{- /* Not re-rendered: the show-when blocks inside already render their own Markdown */}}
+  <div class="install-selector__body">
+{{ .Inner }}
+  </div>
+</div>

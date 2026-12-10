@@ -72,25 +72,25 @@ use_cases_section:
       used_by: "Prudential Financial, CSS Versicherung"
       challenge: "Migrating from mainframes to modern Java without compromising transactional integrity."
       solution_points:
-        - "<strong><a class='dashed-underline' href='https://www.jobrunr.io/en/documentation/pro/batches/'>Atomic Batches</a>:</strong>&nbsp;Replicate mainframe transactional safety."
-        - "<strong><a class='dashed-underline' href='https://www.jobrunr.io/en/documentation/pro/job-chaining/'>Workflows</a>:</strong>&nbsp;Job chains that maintain data integrity."
+        - "<strong><a class='dashed-underline' href='https://www.jobrunr.io/en/documentation/scheduler/pro/batches/'>Atomic Batches</a>:</strong>&nbsp;Replicate mainframe transactional safety."
+        - "<strong><a class='dashed-underline' href='https://www.jobrunr.io/en/documentation/scheduler/pro/job-chaining/'>Workflows</a>:</strong>&nbsp;Job chains that maintain data integrity."
     - title: "Urgent payments can't wait"
       used_by: "Veefin Solutions"
       challenge: "Corporate transfers stuck behind less urgent logging tasks."
       solution_points:
-        - "<strong>Unlimited <a href='https://www.jobrunr.io/en/documentation/pro/priority-queues/'>Priority Queues</a>:&nbsp;</strong> Critical jobs bypass the line."
+        - "<strong>Unlimited <a href='https://www.jobrunr.io/en/documentation/executor/pro/priority-queues/'>Priority Queues</a>:&nbsp;</strong> Critical jobs bypass the line."
         - "<strong><a href='https://www.jobrunr.io/en/guides/advanced/k8s-autoscaling/'>Dynamic Scaling:&nbsp;</a></strong> Workers scale up proactively during busy periods."
     - title: "Where did that job go?"
       used_by: "CHECK24, One Savings Bank"
       challenge: "Distributed instances across data centers with no single source of truth."
       solution_points:
-        - "<strong><a href='https://www.jobrunr.io/en/documentation/pro/jobrunr-pro-multi-dashboard/'>Multicluster Dashboard</a>:</strong>&nbsp;Visibility into all your clusters on one dashboard."
-        - "<strong><a href='https://www.jobrunr.io/en/documentation/pro/sso-authentication/'>Single Sign-On</a>:</strong>&nbsp;Secure your dashboard and limit access to your clusters"
+        - "<strong><a href='https://www.jobrunr.io/en/documentation/dashboard/pro/multi-cluster-dashboard/'>Multicluster Dashboard</a>:</strong>&nbsp;Visibility into all your clusters on one dashboard."
+        - "<strong><a href='https://www.jobrunr.io/en/documentation/dashboard/pro/single-sign-on/'>Single Sign-On</a>:</strong>&nbsp;Secure your dashboard and limit access to your clusters"
     - title: "One client's load crushes everyone else"
       used_by: "PureFacts Financial Solutions"
       challenge: "Multitenant systems where one heavy client degrades performance for others."
       solution_points:
-        - "<strong><a href='https://www.jobrunr.io/en/documentation/pro/dynamic-queues/'>Dynamic Queues</a>:</strong>&nbsp;Jobs isolated by tenant."
+        - "<strong><a href='https://www.jobrunr.io/en/documentation/executor/pro/dynamic-queues/'>Dynamic Queues</a>:</strong>&nbsp;Jobs isolated by tenant."
         - "<strong>Fairness:</strong>&nbsp;One heavy user never degrades performance for others."
 
 

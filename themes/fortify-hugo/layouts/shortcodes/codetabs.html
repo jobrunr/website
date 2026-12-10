@@ -1,5 +1,6 @@
 {{- $tabs := .Store.Get "tabs" -}}
-{{- $groupId := printf "codetabs-%d" .Ordinal -}}
+{{- /* Unique per page, also for codetabs nested in other shortcodes; children use a placeholder replaced below */ -}}
+{{- $groupId := printf "codetabs-%s" (substr (md5 (printf "%s%s" .Position .Inner)) 0 8) -}}
 {{- $label := .Get "label" | default "Code examples" -}}
 
 {{- /* Category handling with validation */ -}}
@@ -55,6 +56,6 @@
     {{- end -}}
   </nav>
   <div class="codetabs__panels">
-    {{ .Inner }}
+    {{ replace .Inner "CODETABS-GROUP-ID" $groupId | safeHTML }}
   </div>
 </div>

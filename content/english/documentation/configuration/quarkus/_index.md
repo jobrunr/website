@@ -1,8 +1,8 @@
 ---
-title: "Quarkus Extension"
-subtitle: "JobRunr has excellent support for Quarkus thanks to the JobRunr Quarkus Extension"
+title: "Quarkus extension"
+description: "JobRunr has excellent support for Quarkus thanks to the JobRunr Quarkus Extension"
 date: 2021-08-24T11:12:23+02:00
-lastmod: 2026-08-10
+lastmod: 2026-12-10T00:00:00+01:00
 layout: "documentation"
 menu: 
   sidebar:
@@ -17,7 +17,7 @@ __To add JobRunr to your Quarkus project, these are the steps you need to take:_
 3. Inject the `JobScheduler` or `JobRequestScheduler` bean and use it to create background jobs!
 
 > [!PRO]
-> Do you want to create jobs that automatically participate in the transactions managed by Quarkus? Then checkout [JobRunr Pro]({{<ref "transactions.md">}})!
+> Do you want to create jobs that automatically participate in the transactions managed by Quarkus? Then checkout [JobRunr Pro]({{<ref "documentation/scheduler/pro/transactions">}})!
 
 > [!PRO]
 > Need more details about classes and methods? Check out our [JavaDocs for Quarkus](https://repo.jobrunr.io/javadoc/releases/org/jobrunr/quarkus-jobrunr-pro/latest) for the complete API reference.
@@ -64,7 +64,7 @@ These are disabled by default so that your web application does not start proces
 ## Features
 The JobRunr Quarkus extension not only adds distributed background Job Processing to your application but also adds Smallrye health checks and micrometer performance counters.
 
-## Advanced Configuration
+## Advanced configuration
 Every aspect of JobRunr can be configured via the `application.properties`. Below you will find all settings including their default value.
 
 ```properties

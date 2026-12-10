@@ -69,7 +69,7 @@ Generally leads to better overall worker utilization, as any available worker ca
 
 ## How JobRunr helps with prioritization
 
-[JobRunr Pro](/en/pricing/) provides sophisticated features designed to handle both the urgency—i.e., priorities—of critical tasks and the need for fairness across different types of job queues. Let's start by looking at its first key feature for managing importance: [**Priority Queues**](/en/documentation/pro/priority-queues/).
+[JobRunr Pro](/en/pricing/) provides sophisticated features designed to handle both the urgency—i.e., priorities—of critical tasks and the need for fairness across different types of job queues. Let's start by looking at its first key feature for managing importance: [**Priority Queues**](/en/documentation/executor/pro/priority-queues/).
 
 ### Priority queues
 
@@ -84,7 +84,7 @@ The Web UI allows you to follow, in near real‑time, the composition of the dif
 
 This setup works great for making sure your most important tasks get immediate attention from available workers. However, relying only on these static priority queues can sometimes lead to a "starvation" scenario as we noted above.
 
-Thankfully, if you're facing this challenge, [JobRunr Pro](/en/pricing/) offers an elegant enhancement specifically designed to prevent starvation: [**Dynamic Queues**](/en/documentation/pro/dynamic-queues/). This mechanism works alongside priority queues to ensure that even your lower‑priority tasks get a fair chance at execution, regardless of how busy the high‑priority queues are. We'll dive into exactly how Dynamic Queues achieve this a bit later in the article.
+Thankfully, if you're facing this challenge, [JobRunr Pro](/en/pricing/) offers an elegant enhancement specifically designed to prevent starvation: [**Dynamic Queues**](/en/documentation/executor/pro/dynamic-queues/). This mechanism works alongside priority queues to ensure that even your lower‑priority tasks get a fair chance at execution, regardless of how busy the high‑priority queues are. We'll dive into exactly how Dynamic Queues achieve this a bit later in the article.
 
 Here’s an example implementing Priority Queues using the Job annotation:
 
@@ -115,17 +115,17 @@ In this example, we've created three jobs at three different priority levels—o
 
 > JobRunr Pro allows you to configure up to 5 priority queues.
 
-If you don’t like annotations, JobRunr also offers a builder to fluently configure your jobs. Check out the [dedicated documentation page](/en/documentation/pro/priority-queues/) to find out how to use a `JobBuilder` to set priorities on your tasks and more.
+If you don’t like annotations, JobRunr also offers a builder to fluently configure your jobs. Check out the [dedicated documentation page](/en/documentation/executor/pro/priority-queues/) to find out how to use a `JobBuilder` to set priorities on your tasks and more.
 
 ### Dynamic Queues: ensuring fairness
 
 While Priority Queues help organize jobs by importance, scenarios like multi‑tenant applications or diverse workloads can present a challenge: what if one tenant or one type of job generates a massive number of tasks, potentially overwhelming the system and delaying jobs from other tenants or types?
 
-[JobRunr Pro](/en/pricing/) addresses this directly with its [**Dynamic Queues**](/en/documentation/pro/dynamic-queues/) feature, designed specifically to guarantee *fair‑use* processing.
+[JobRunr Pro](/en/pricing/) addresses this directly with its [**Dynamic Queues**](/en/documentation/executor/pro/dynamic-queues/) feature, designed specifically to guarantee *fair‑use* processing.
 
 #### An overview of different dynamic queues
 
-Instead of relying solely on static priority, Dynamic Queues work using Job Labels and configurable load‑balancing policies. Find out more on dynamic‑queue configuration and usage in the [JobRunr documentation](/en/documentation/pro/dynamic-queues/) .
+Instead of relying solely on static priority, Dynamic Queues work using Job Labels and configurable load‑balancing policies. Find out more on dynamic‑queue configuration and usage in the [JobRunr documentation](/en/documentation/executor/pro/dynamic-queues/) .
 
 <figure>
     {{< img src="/documentation/dynamic-queues.png" style="max-height:500px" >}}
@@ -197,7 +197,7 @@ The `@Job` annotation uses `%0` and `%1` to substitute those values into the job
 
 When you call `BackgroundJob.enqueue(...)`, JobRunr Pro picks up those annotations, applies your round‑robin or priority‑queue policies behind the scenes, and schedules the work on exactly the right queue. Your business‑logic methods stay clean and focused—everything about naming, labeling, and prioritization happens in the annotation metadata.
 
-More information about dynamic queues can be found in the [*Dynamic Queues* section of the JobRunr Pro documentation](/en/documentation/pro/dynamic-queues/).
+More information about dynamic queues can be found in the [*Dynamic Queues* section of the JobRunr Pro documentation](/en/documentation/executor/pro/dynamic-queues/).
 
 ## Quick tips for effective prioritization
 

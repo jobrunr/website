@@ -91,7 +91,7 @@ BackgroundJob
     .continueWith(() -> step2());
 ```
 
-Job chaining is a [Pro feature](/en/documentation/pro/job-chaining/) in JobRunr, just like batch continuations in Hangfire Pro.
+Job chaining is a [Pro feature](/en/documentation/scheduler/pro/job-chaining/) in JobRunr, just like batch continuations in Hangfire Pro.
 
 ## The Dashboard
 
@@ -158,7 +158,7 @@ Add the dependency, configure your database, and you're done.
 
 ### Carbon Aware Scheduling
 
-JobRunr can [schedule jobs to run when electricity is greenest](/en/documentation/background-methods/carbon-aware-jobs/). This is unique to JobRunr.
+JobRunr can [schedule jobs to run when electricity is greenest](/en/documentation/scheduler/carbon-aware-jobs/). This is unique to JobRunr.
 
 ```java
 BackgroundJob.schedule(CarbonAware.between(now, now.plus(5, HOURS)),

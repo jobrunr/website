@@ -82,7 +82,7 @@ flowchart LR
 - **¿Acabas de empezar?** Elige una [guía de inicio rápido]({{< ref "documentation/getting-started" >}}) según tu stack. ¡Lo tendrás funcionando en 5 minutos!
 - **¿Vas a añadir JobRunr a tu proyecto?** Consulta [Instalación]({{< ref path="documentation/installation" lang="en" >}}) y elige un [StorageProvider]({{< ref path="documentation/storage" lang="en" >}}).
 - **¿Vas a integrarlo con tu framework?** Elige tu configuración: [Spring Boot]({{< ref path="documentation/configuration/spring" lang="en" >}}), [Micronaut]({{< ref path="documentation/configuration/micronaut" lang="en" >}}), [Quarkus]({{< ref path="documentation/configuration/quarkus" lang="en" >}}) o la [Fluent API]({{< ref path="documentation/configuration/fluent" lang="en" >}}).
-- **¿Necesitas funcionalidades avanzadas para empresas?** [JobRunr Pro]({{< ref path="documentation/pro" lang="en" >}}) añade batches, encadenamiento de jobs (es decir, workflows), colas de prioridad, rate limiting, SSO y más.
+- **¿Necesitas funcionalidades avanzadas para empresas?** [JobRunr Pro]({{< ref "pro" >}}) añade batches, encadenamiento de jobs (es decir, workflows), colas de prioridad, rate limiting, SSO y más.
 
 {{< trial-button >}}
 
@@ -218,4 +218,4 @@ El `JobRunrDashboardWebServer` es una interfaz web integrada, disponible por def
 > Por defecto, el dashboard está desactivado. Tienes que activarlo explícitamente.
 
 > [!PRO]
-> ¿Necesitas búsqueda avanzada, autenticación, un context path personalizado o integrarlo en el servidor de tu framework? Consulta [JobRunr Pro Dashboard]({{< ref path="documentation/pro/jobrunr-pro-dashboard" lang="en" >}}).
+> ¿Necesitas búsqueda avanzada, autenticación, un context path personalizado o integrarlo en el servidor de tu framework? Consulta [JobRunr Pro Dashboard]({{< ref path="documentation/dashboard/pro/advanced-dashboard" lang="en" >}}).

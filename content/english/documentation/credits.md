@@ -1,8 +1,8 @@
 ---
 title: "Credits"
-subtitle: "JobRunr stands on the shoulders of giants — here's who made it possible."
+description: "JobRunr stands on the shoulders of giants — here's who made it possible."
 date: 2020-04-30T11:12:23+02:00
-lastmod: 2026-03-31T00:00:00+02:00
+lastmod: 2026-12-10T00:00:00+01:00
 layout: "documentation"
 menu:
   sidebar:

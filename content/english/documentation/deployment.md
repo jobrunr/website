@@ -1,10 +1,9 @@
 ---
 title: "Deployment"
-subtitle: "JobRunr ships inside your application - here is what to think about when you take it to production."
 description: "What to configure and watch out for when deploying a JobRunr application: processing topology, storage, clustering, graceful shutdown, rolling deploys and observability."
 keywords: ["deployment", "production", "kubernetes", "docker", "cluster", "rolling deploy", "scaling", "high availability", "deploy java application", "background job server"]
 date: 2026-08-30T10:00:00+02:00
-lastmod: 2026-10-01T10:00:00+02:00
+lastmod: 2026-12-10T00:00:00+01:00
 layout: "documentation"
 menu:
   sidebar:
@@ -56,7 +55,7 @@ jobrunr.jobs.permanently-delete-deleted-jobs-after=72h
 These defaults are comfortable for moderate volumes. If you process a lot of jobs, shorten them - otherwise `jobrunr_jobs` grows faster than housekeeping drains it, and both your database and your dashboard slow down. Conversely, if you need a longer audit trail for a specific kind of job, extend them. You may also use a custom archiving table or database, e.g., with the help of a `JobFilter`.
 
 > [!PRO]
-> When retention needs to differ per job type - a noisy 5-minute check that can be deleted almost immediately, an important nightly job you want to keep - JobRunr Pro's [custom delete policy]({{< ref "documentation/pro/custom-delete-policy" >}}) can help with this.
+> When retention needs to differ per job type - a noisy 5-minute check that can be deleted almost immediately, an important nightly job you want to keep - JobRunr Pro's [custom delete policy]({{< ref "documentation/executor/pro/custom-delete-policy" >}}) can help with this.
 
 ### Optimize batch sizes for JobRunr maintenance tasks
 
@@ -67,7 +66,7 @@ You should tune these values based on your infrastructure: increase them for hig
 > [!NOTE]
 > Be mindful of your database's constraints. For instance, MySQL may throw a `Packet for query is too large` exception if batch sizes are set too high without a corresponding increase in the database's max_allowed_packet configuration.
 
-## Instance Roles & Deployment Topologies
+## Instance roles & deployment topologies
 
 From JobRunr's perspective, a server can fulfill three primary roles: a **scheduler** for creating jobs, a **worker node** for processing jobs and maintenance tasks, and a **web node** for monitoring via the dashboard. In practice, a single server can "wear multiple hats"—for instance, in a simple deployment, one server performs all three roles simultaneously.
 
@@ -75,7 +74,7 @@ From JobRunr's perspective, a server can fulfill three primary roles: a **schedu
 | :--- | :--- | :--- |
 | `jobrunr.job-scheduler.enabled` | `true` | Allows the instance to **create jobs** (enqueue, schedule, or create recurring jobs). |
 | `jobrunr.background-job-server.enabled` | `false` | Allows the instance to **process jobs** and perform maintenance. |
-| `jobrunr.dashboard.enabled` | `false` | **Monitor jobs** with the built-in [dashboard]({{< ref "documentation/background-methods/dashboard" >}}) web server. |
+| `jobrunr.dashboard.enabled` | `false` | **Monitor jobs** with the built-in [dashboard]({{< ref "documentation/dashboard" >}}) web server. |
 
 JobRunr’s flexible configuration supports various deployment topologies. You can scale workers independently by setting `jobrunr.background-job-server.enabled=true` in a dedicated deployment, or toggle features based on the environment—such as enabling the dashboard in development but disabling it in production.
 
@@ -118,9 +117,9 @@ It does not help - and can make things worse - when your jobs all contend for th
 - Jobs calling a rate-limited third-party API will not go faster; they will just fail faster.
 - Every additional node adds another poller querying the storage provider, adding to the load the database must carry.
 
-If the bottleneck is downstream rather than in your application, tune the worker count on the nodes you already have before adding more. JobRunr Pro also offers [rate limiters]({{< ref "documentation/pro/rate-limiters" >}}) and [mutexes]({{< ref "documentation/pro/mutexes" >}}) to bound concurrency across the whole cluster rather than per node.
+If the bottleneck is downstream rather than in your application, tune the worker count on the nodes you already have before adding more. JobRunr Pro also offers [rate limiters]({{< ref "documentation/executor/pro/rate-limiters" >}}) and [mutexes]({{< ref "documentation/executor/pro/mutexes" >}}) to bound concurrency across the whole cluster rather than per node.
 
-Nodes do not have to be identical: give each one a different `jobrunr.background-job-server.worker-count`, and use [server tags]({{< ref "documentation/pro/server-tags" >}}) in JobRunr Pro to pin specific jobs to specific machines.
+Nodes do not have to be identical: give each one a different `jobrunr.background-job-server.worker-count`, and use [server tags]({{< ref "documentation/executor/pro/server-tags" >}}) in JobRunr Pro to pin specific jobs to specific machines.
 
 For autoscaling based on actual queue depth and worker usage rather than CPU, see the [Kubernetes autoscaling guide]({{< ref "guides/advanced/k8s-autoscaling" >}}).
 
@@ -128,16 +127,16 @@ For autoscaling based on actual queue depth and worker usage rather than CPU, se
 
 Properly sizing your worker nodes ensures that you maximize your hardware capability without overwhelming your database or the machines themselves.
 
-### Worker Count
+### Worker count
 
 The `jobrunr.background-job-server.worker-count` property determines how many jobs one instance runs in parallel. By default, this is set to the number of available processors multiplied by 8 (or 16 if using virtual threads), as JobRunr assumes most workloads are I/O-bound.
 
-If your jobs are strictly CPU-bound (e.g., heavy computation, image processing), consider lowering this value to match your core count to avoid excessive context switching. Conversely, if your jobs are heavily I/O-bound and you are using [virtual threads]({{< ref "documentation/configuration/virtual-threads" >}}) (available in JobRunr 7+ on JDK 21+), you can increase the worker count to handle thousands of concurrent jobs on a single node.
+If your jobs are strictly CPU-bound (e.g., heavy computation, image processing), consider lowering this value to match your core count to avoid excessive context switching. Conversely, if your jobs are heavily I/O-bound and you are using [virtual threads]({{< ref "documentation/executor/virtual-threads" >}}) (available in JobRunr 7+ on JDK 21+), you can increase the worker count to handle thousands of concurrent jobs on a single node.
 
 > [!PRO]
 > Rather than picking a fixed worker count yourself, JobRunr Pro can tune it to your actual workload. When the `SelfLearningWorkerCapacityPolicy` is enabled, it continuously evaluates memory, CPU and database usage and scales the number of workers up or down to keep your node stable. See the [v9 migration guide]({{< ref "guides/migration/v9.md#introduce-selflearningworkercapacitypolicy" >}}) for how to enable it.
 
-### Poll Interval
+### Poll interval
 
 The `jobrunr.background-job-server.poll-interval-in-seconds` property (default `15`) controls how often each server checks the database for new work.
 
@@ -147,7 +146,7 @@ It is a common misconception that lowering the poll interval increases throughpu
 > For JobRunr OSS users, there is a critical relationship between the poll interval and recurring jobs: the poll interval must be **shorter** than the interval of your most frequent recurring job. If a recurring job is scheduled to run every 10 seconds but the poll interval is 15 seconds, JobRunr may launch multiple instances of that job at once to \"catch up\" when the poll finally happens.
 
 > [!PRO]
-> JobRunr Pro provides [real-time job scheduling]({{< ref "documentation/pro/real-time-scheduling" >}}) and [instant job processing]({{< ref "documentation/pro/instant-job-processing" >}}), which virtually eliminates queue latency and removes the need to lower the poll interval for responsiveness.
+> JobRunr Pro provides [real-time job scheduling]({{< ref "documentation/scheduler/pro/real-time-scheduling" >}}) and [instant job processing]({{< ref "documentation/executor/pro/instant-job-processing" >}}), which virtually eliminates queue latency and removes the need to lower the poll interval for responsiveness.
 
 ## Graceful shutdown and orphan jobs
 
@@ -163,7 +162,7 @@ After that duration the remaining job threads are interrupted. Jobs that do not 
 
 ### Write jobs that tolerate being run twice
 
-A job that is interrupted halfway and retried elsewhere will re-execute from the start. This is the practical reason behind the [re-entrancy advice]({{< ref "documentation/background-methods/best-practices#make-your-background-methods-re-entrant" >}}) in our best practices: it is not a theoretical concern, it happens on every deploy.
+A job that is interrupted halfway and retried elsewhere will re-execute from the start. This is the practical reason behind the [re-entrancy advice]({{< ref "documentation/best-practices#make-your-background-methods-re-entrant" >}}) in our best practices: it is not a theoretical concern, it happens on every deploy.
 
 ### Give your orchestrator at least as much grace as JobRunr needs
 
@@ -190,7 +189,7 @@ This breaks every pending job that points at it. The safe pattern is to keep the
 
 ### Changing a job argument class
 
-This breaks deserialization of payloads that are already persisted - adding a required field, renaming one, changing a type. This is the deployment-level reason to [keep job arguments small and simple]({{< ref "documentation/background-methods/best-practices#make-job-arguments-small-and-simple" >}}): a job that takes an entity id survives refactorings that a job taking a full DTO does not.
+This breaks deserialization of payloads that are already persisted - adding a required field, renaming one, changing a type. This is the deployment-level reason to [keep job arguments small and simple]({{< ref "documentation/best-practices#keep-job-arguments-small-and-simple" >}}): a job that takes an entity id survives refactorings that a job taking a full DTO does not.
 
 > [!NOTE]
 In particular, the default `JacksonJsonMapper` (or `Jackson3JsonMapper`) configuration does not allow unknown properties deserialization. This can cause problems when different versions of your application are running in production. For example, if you add a new field to job arguments, older deployments will fail to deserialize jobs containing that field because of the setting mentioned above. Disable this setting if you're comfortable with older deployments processing jobs that contain newly added fields.
@@ -200,7 +199,7 @@ In particular, the default `JacksonJsonMapper` (or `Jackson3JsonMapper`) configu
 This is the ideal, your servers should all share the same code, but not a hard requirement - plenty of releases contain no schema changes, and running mixed versions across them is fine. Check the release notes before a rolling upgrade that crosses a release with database migrations.
 
 > [!PRO]
-> JobRunr Pro turns this from a review-time worry into a build-time check. The [`JobRegressionGuard`]({{< ref "documentation/pro/migrations" >}}) fails your build when a refactoring would break jobs that exist in staging or production, and the job migrations API lets you rewrite already-scheduled jobs to match your new code.
+> JobRunr Pro turns this from a review-time worry into a build-time check. The [`JobRegressionGuard`]({{< ref "documentation/scheduler/pro/migrations" >}}) fails your build when a refactoring would break jobs that exist in staging or production, and the job migrations API lets you rewrite already-scheduled jobs to match your new code.
 
 ## Observability
 
@@ -208,7 +207,7 @@ Background job processing is often a 'black box.' JobRunr provides the visibilit
 
 ### Dashboard
 
-The [dashboard]({{< ref "documentation/background-methods/dashboard" >}}) runs its own embedded web server on its own port (8000 by default), separate from your application's port - so it needs its own port mapping, service or ingress rule to be reachable.
+The [dashboard]({{< ref "documentation/dashboard" >}}) runs its own embedded web server on its own port (8000 by default), separate from your application's port - so it needs its own port mapping, service or ingress rule to be reachable.
 
 Run it on one instance rather than on every worker, and **do not expose it publicly**: anyone who can reach it can read your jobs and perform destructive actions such as deleting jobs. When using JobRunr OSS, you can protect it with basic authentication:
 
@@ -222,20 +221,20 @@ Basic auth is relatively weak. Since your dashboard is likely already behind a r
 Do not deploy an insecure dashboard. Keep it internal or start a local instance to check on your production cluster.
 
 > [!PRO]
-> The [JobRunr Pro dashboard]({{< ref "documentation/pro/jobrunr-pro-dashboard" >}}) can be embedded in your framework's own web server on a configurable context path - so it inherits your existing ingress and TLS - and supports SSO/OpenID Connect with role-based access control. See the [authentication guides]({{< ref "guides/authentication" >}}).
+> The [JobRunr Pro dashboard]({{< ref "documentation/dashboard/pro/advanced-dashboard" >}}) can be embedded in your framework's own web server on a configurable context path - so it inherits your existing ingress and TLS - and supports SSO/OpenID Connect with role-based access control. See the [authentication guides]({{< ref "guides/authentication" >}}).
 
 ### Metrics
 
 JobRunr exposes Micrometer metrics that can be consumed by various observability platforms. This can be useful for setting up alerts when things are not going as expected, e.g., a lot of jobs start failing.
 
-You may configure JobRunr to expose two kinds of [metrics]({{< ref "documentation/configuration/metrics" >}}):
+You may configure JobRunr to expose two kinds of [metrics]({{< ref "documentation/observability" >}}):
 
 **Background job server metrics** (`jobrunr.background-job-server.metrics.enabled`, on by default in the Spring and Micronaut integrations) describe the instance itself: CPU, memory, worker pool size, heartbeats. These are per-node values - enable them everywhere.
 
-**Job metrics** (`jobrunr.jobs.metrics.enabled`, off by default) report job counts by state. These are **cluster-wide** values, queried from the storage provider. Only enable them on one instance at a time, ideally the same instance serving the dashboard, to reduce the load on the database.
+**Storage metrics** (`jobrunr.jobs.metrics.enabled`, off by default) report job counts by state. These are **cluster-wide** values, queried from the storage provider. Only enable them on one instance at a time, ideally the same instance serving the dashboard, to reduce the load on the database.
 
 > [!PRO]
-> JobRunr Pro adds per-execution job timings, [job execution tracing]({{< ref "guides/advanced/observability-tracing" >}}) and a metrics API for autoscaling. See [Observability]({{< ref "documentation/pro/observability" >}}).
+> JobRunr Pro adds per-execution job timings, [job execution tracing]({{< ref "guides/advanced/observability-tracing" >}}) and a metrics API for autoscaling. See [Observability]({{< ref "documentation/observability" >}}).
 
 ### Logs
 
@@ -243,12 +242,12 @@ Make sure logs are collected as they will be very helpful when analyzing an inci
 
 ### Health
 
-The Spring Boot, Micronaut and Quarkus integrations contribute the background job server's health to your framework's health endpoint. This is worth keeping an eye on. Job processing may [stop if JobRunr encounters multiple unexpected exceptions consecutively]({{< ref "documentation/faq#jobrunr-stops-completely-if-the-sqlnosql-database-goes-down" >}}), for instance an unreachable database, when this happens the health endpoint will reflect this state.
+The Spring Boot, Micronaut and Quarkus integrations contribute the background job server's health to your framework's health endpoint. This is worth keeping an eye on. Job processing may [stop if JobRunr encounters multiple unexpected exceptions consecutively]({{< ref "documentation/faq#jobrunr-stops-completely-if-the-sqlnosql-database-goes-down" >}}), for instance an unreachable database, when this happens the health endpoint will reflect this state. See [Health]({{< ref "documentation/observability/health" >}}) for the details per framework.
 
 > [!TIP]
 > This endpoint is often used to restart pods in case the background job server stops. If this is how you use it, please make sure to later analyze each incident.
 
-If you are not using one of the framework integrations, the Fluent API exposes the same information over JMX:
+If you are not using one of the framework integrations, the Fluent API exposes the same information over [JMX]({{< ref "documentation/observability/jmx" >}}):
 
 ```java
 JobRunr.configure()
@@ -283,7 +282,7 @@ Before your first production deploy:
 - [ ] Connection pool sized for the worker count
 - [ ] Retention settings matched to your job volume
 - [ ] `interrupt-jobs-await-duration-on-stop` set, and the orchestrator's grace period is at least as long
-- [ ] Job metrics enabled on a single instance only
+- [ ] Storage metrics enabled on a single instance only
 - [ ] The health endpoint is scraped and alerted on
 
 

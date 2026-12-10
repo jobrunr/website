@@ -448,12 +448,12 @@ Saga deadline management is what brings many Axon Framework users to JobRunr Pro
 
 Financial institutions like JPMorgan Chase, Raiffeisen Bank, and One Savings Bank run JobRunr Pro in production for workloads far beyond sagas:
 
-- **Generating monthly credit card statements and account reports**: millions of PDFs on a schedule, with [Priority Queues]({{< ref "documentation/pro/priority-queues" >}}) ensuring urgent regulatory reports skip the line
-- **End-of-day batch processing**: interest calculations, reconciliation runs, and settlement summaries migrated from mainframes using [Atomic Batches]({{< ref "documentation/pro/batches" >}}) that preserve transactional safety
+- **Generating monthly credit card statements and account reports**: millions of PDFs on a schedule, with [Priority Queues]({{< ref "documentation/executor/pro/priority-queues" >}}) ensuring urgent regulatory reports skip the line
+- **End-of-day batch processing**: interest calculations, reconciliation runs, and settlement summaries migrated from mainframes using [Atomic Batches]({{< ref "documentation/scheduler/pro/batches" >}}) that preserve transactional safety
 - **Fraud screening and KYC notifications**: short-running, latency-sensitive tasks that benefit from SmartQueue for significantly faster throughput
 - **Urgent corporate payment processing**: companies like Veefin Solutions use priority queues so critical transfers never wait behind lower-priority batch work
-- **Multi-tenant workload isolation**: Banks use [Dynamic Queues]({{< ref "documentation/pro/dynamic-queues" >}}) to ensure one heavy client never degrades performance for others
-- **Cross-datacenter monitoring**: distributed teams at insurance and banking companies use the [Multi-Cluster Dashboard]({{< ref "documentation/pro/jobrunr-pro-multi-dashboard" >}}) with [SSO]({{< ref "documentation/pro/sso-authentication" >}}) for a single-pane-of-glass view across all environments
+- **Multi-tenant workload isolation**: Banks use [Dynamic Queues]({{< ref "documentation/executor/pro/dynamic-queues" >}}) to ensure one heavy client never degrades performance for others
+- **Cross-datacenter monitoring**: distributed teams at insurance and banking companies use the [Multi-Cluster Dashboard]({{< ref "documentation/dashboard/pro/multi-cluster-dashboard" >}}) with [SSO]({{< ref "documentation/dashboard/pro/single-sign-on" >}}) for a single-pane-of-glass view across all environments
 
 For a full overview of how financial institutions use JobRunr Pro, see our [Finance Solutions page](/en/finance/).
 
@@ -462,5 +462,5 @@ For a full overview of how financial institutions use JobRunr Pro, see our [Fina
  **Runnable demo project**: [Axon + JobRunr Pro demo](https://www.jobrunr.io/en/pro/) — a complete payment transfer saga with deadline management you can clone and run locally 
 - **Axon Framework + JobRunr Pro extension**: [GitHub repository](https://github.com/AxonFramework/extension-jobrunrpro)
 - **Extension documentation**: [Axon docs](https://docs.axoniq.io/jobrunr-pro-extension-reference/4.11/)
-- **JobRunr Pro**: [Documentation]({{< ref "documentation/pro" >}}) | [Start a free trial]({{< ref "pro" >}})
+- **JobRunr Pro**: [Documentation]({{< ref "documentation" >}}) | [Start a free trial]({{< ref "pro" >}})
 - **Already using Quartz?** See our guide on [moving from Quartz to JobRunr]({{< ref "2023-02-20-moving-from-quartz-scheduler-to-jobrunr.md" >}})

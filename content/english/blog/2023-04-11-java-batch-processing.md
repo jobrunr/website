@@ -25,7 +25,7 @@ Java batch processing refers to the execution of a series of tasks or jobs witho
 JobRunr is a modern, open-source Java library that simplifies batch processing by providing a distributed, background job processing system with a built-in dashboard for monitoring and managing jobs.
 
 ## 2. JobRunr vs Spring Batch
-[JobRunr](https://github.com/jobrunr/jobrunr) and [Spring Batch](https://docs.spring.io/spring-batch/docs/current/reference/html/) are both well-regarded solutions for managing batch processing in Java applications, each with its unique strengths. JobRunr offers simplicity and ease of use, enabling developers to set up and manage batch processing tasks without extensive configuration. Its distributed processing capabilities allow applications to do parallel processing and scale effectively, ensuring better resource utilization and quicker job execution. Additionally, the [built-in dashboard]({{< ref "documentation/background-methods/dashboard.md" >}}) provides real-time job monitoring and management, offering valuable insights into job performance in a user-friendly manner.
+[JobRunr](https://github.com/jobrunr/jobrunr) and [Spring Batch](https://docs.spring.io/spring-batch/docs/current/reference/html/) are both well-regarded solutions for managing batch processing in Java applications, each with its unique strengths. JobRunr offers simplicity and ease of use, enabling developers to set up and manage batch processing tasks without extensive configuration. Its distributed processing capabilities allow applications to do parallel processing and scale effectively, ensuring better resource utilization and quicker job execution. Additionally, the [built-in dashboard]({{< ref "documentation/dashboard" >}}) provides real-time job monitoring and management, offering valuable insights into job performance in a user-friendly manner.
 
 While Spring Batch is known for its comprehensive set of features and integrations with other Spring components, it might be more complex and harder to configure compared to JobRunr. Spring Batch is an excellent choice for applications that have ETL (Extraction, Transformation and Load) needs, but for those seeking a more lightweight and modern approach to batch processing, JobRunr stands out.
 
@@ -127,11 +127,11 @@ public class MyJob {
 ```
 {{</ codeblock >}}
 
-For more configuration options, feel free to check [the docs]({{< ref "documentation/background-methods/dealing-with-exceptions.md" >}}).
+For more configuration options, feel free to check [the docs]({{< ref "documentation/executor/dealing-with-exceptions" >}}).
 
 
 ### 6.2. Job prioritization
-Using JobRunr Pro, you can assign [different priorities]({{< ref "priority-queues.md" >}}) to jobs, ensuring that higher-priority jobs are executed before lower-priority ones:
+Using JobRunr Pro, you can assign [different priorities]({{< ref "documentation/executor/pro/priority-queues" >}}) to jobs, ensuring that higher-priority jobs are executed before lower-priority ones:
 {{< codeblock >}}
 
 ```java
@@ -146,7 +146,7 @@ public class MyJob {
 {{</ codeblock >}}
 
 ### 6.3. Complex workflows
-Another feature of JobRunr Pro is that you can create [complex workflows]({{< ref "job-chaining.md" >}}) that match your business processes:
+Another feature of JobRunr Pro is that you can create [complex workflows]({{< ref "documentation/scheduler/pro/job-chaining" >}}) that match your business processes:
 {{< codeblock >}}
 
 ```java

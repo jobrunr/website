@@ -56,8 +56,8 @@ public void migrate(long fromId, long toId) {
 
 Every chunk is a normal job, so each one comes with more than its id range:
 
-- **Retries per chunk.** A chunk that throws an exception is retried automatically, 10 times by default, with exponential back-off. You can [configure the number of retries]({{< ref "documentation/background-methods/dealing-with-exceptions.md#how-to-configure-the-amount-of-retries" >}}).
-- **A dashboard that shows what happened.** JobRunr ships with a [built-in dashboard]({{< ref "documentation/background-methods/dashboard.md" >}}). It lists every chunk with its state, its attempts and its exceptions. You open the dashboard and see how far along the work is, which chunks failed and why. A chunk that is out of retries stays in the dashboard as failed until someone retries or deletes it from there.
+- **Retries per chunk.** A chunk that throws an exception is retried automatically, 10 times by default, with exponential back-off. You can [configure the number of retries]({{< ref "documentation/executor/dealing-with-exceptions.md#how-to-configure-the-amount-of-retries" >}}).
+- **A dashboard that shows what happened.** JobRunr ships with a [built-in dashboard]({{< ref "documentation/dashboard" >}}). It lists every chunk with its state, its attempts and its exceptions. You open the dashboard and see how far along the work is, which chunks failed and why. A chunk that is out of retries stays in the dashboard as failed until someone retries or deletes it from there.
 - **Recovery after a crash.** If an instance dies, another instance picks up its chunks. Nobody has to find out by hand which ranges were in progress.
 - **More speed by adding instances.** If you need it done sooner, you start another instance. It claims chunks like the others, without any configuration.
 
@@ -119,9 +119,9 @@ Each item is a small project. Together they are a job scheduler that only your t
 | Recovery when an instance crashes | Yes | Yes |
 | Dashboard with the state and history of every chunk | Yes | Yes |
 | Creating many jobs in one go with `enqueue(Stream)` | Yes | Yes |
-| Chunks that only start when planning fully succeeded ([batches]({{< ref "documentation/pro/batches.md" >}})) | No | Yes |
-| A follow-up job after all chunks succeeded ([`continueWith`]({{< ref "documentation/pro/job-chaining.md" >}})) | No | Yes |
-| A cap on how many chunks touch the database at once ([rate limiters]({{< ref "documentation/pro/rate-limiters.md" >}})) | No | Yes |
+| Chunks that only start when planning fully succeeded ([batches]({{< ref "documentation/scheduler/pro/batches.md" >}})) | No | Yes |
+| A follow-up job after all chunks succeeded ([`continueWith`]({{< ref "documentation/scheduler/pro/job-chaining.md" >}})) | No | Yes |
+| A cap on how many chunks touch the database at once ([rate limiters]({{< ref "documentation/executor/pro/rate-limiters.md" >}})) | No | Yes |
 | Pause and resume the whole batch | No | Yes |
 
 With OSS you can build the fan out today. The fan in is the part you would have to track yourself.
@@ -154,4 +154,4 @@ With OSS you can build the fan out today. The fan in is the part you would have 
 
 ## Check the fit for your own system
 
-Paste the URL of this page into your coding agent and ask whether the pattern fits your codebase. Or start with the docs on [enqueueing jobs in bulk]({{< ref "documentation/background-methods/enqueueing-jobs.md" >}}) and [batches]({{< ref "documentation/pro/batches.md" >}}).
+Paste the URL of this page into your coding agent and ask whether the pattern fits your codebase. Or start with the docs on [enqueueing jobs in bulk]({{< ref "documentation/scheduler/enqueueing-jobs.md" >}}) and [batches]({{< ref "documentation/scheduler/pro/batches.md" >}}).

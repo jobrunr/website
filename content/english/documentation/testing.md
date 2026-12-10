@@ -2,7 +2,7 @@
 title: "Testing"
 description: "You've just integrated JobRunr into your application. Here's how to test your integration and make sure everything is working as expected."
 date: 2026-10-06T10:00:00+02:00
-lastmod: 2026-10-06T10:00:00+02:00
+lastmod: 2026-12-10T00:00:00+01:00
 layout: "documentation"
 menu:
   sidebar:
@@ -101,7 +101,7 @@ public void sendWeeklyDigest(JobContext jobContext) {
 }
 ```
 
-If you're not yet familiar with the progress bar, take some time to [read the documentation]({{< ref "documentation/background-methods/logging-progress" >}}).
+If you're not yet familiar with the progress bar, take some time to [read the documentation]({{< ref "documentation/dashboard/logging-progress" >}}).
 
 As mentioned earlier, calling `emailService.sendWeeklyDigest(JobContext.Null)` directly will result in a `NullPointerException`. Instead, we set up a job context for the test and pass that context to the method:
 
@@ -231,7 +231,7 @@ void jobWithResultIsSerializable() {
 
 ## Testing a custom `JobFilter`
 
-A `JobFilter` is a plain class ([available in jobrunr and jobrunr-pro]({{< ref "documentation/pro/job-filters" >}})), so you test it like any other. Build a job in the state you care about and call the filter method directly.
+A `JobFilter` is a plain class ([available in jobrunr and jobrunr-pro]({{< ref "documentation/executor/job-filters" >}})), so you test it like any other. Build a job in the state you care about and call the filter method directly.
 
 ```java
 @Test
@@ -364,7 +364,7 @@ void currentCodebaseCanStillRunProductionJobs() {
 }
 ```
 
-Run it against a dashboard web server that's serving production like jobs (your production or staging instances). See [CI/CD & Job Migrations]({{< ref "documentation/pro/migrations" >}}) for the full setup, including authenticated dashboards and the migration API that lets you rewrite existing jobs instead of only failing the build.
+Run it against a dashboard web server that's serving production like jobs (your production or staging instances). See [CI/CD & Job Migrations]({{< ref "documentation/scheduler/pro/migrations" >}}) for the full setup, including authenticated dashboards and the migration API that lets you rewrite existing jobs instead of only failing the build.
 
 ## Test fixtures reference
 

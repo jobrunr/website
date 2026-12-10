@@ -2,13 +2,14 @@
 title: "References"
 translationKey: "references"
 description: "JavaDocs, release notes, and API references for JobRunr and JobRunr Pro."
-lastmod: 2026-03-31T00:00:00+02:00
+date: 2026-03-31T10:18:33+02:00
+lastmod: 2026-12-10T00:00:00+01:00
 layout: "documentation"
 menu:
   sidebar:
     identifier: references
     name: References
-    weight: 94
+    weight: 90
 sitemap:
   priority: 0.3
   changeFreq: monthly
@@ -41,7 +42,7 @@ JobRunr Pro JavaDocs are hosted on the JobRunr repository and are publicly avail
 - [`jobrunr-pro-micronaut-feature`](https://repo.jobrunr.io/javadoc/releases/org/jobrunr/jobrunr-pro-micronaut-feature/latest)
 - [`quarkus-jobrunr-pro`](https://repo.jobrunr.io/javadoc/releases/org/jobrunr/quarkus-jobrunr-pro/latest)
 
-## Releases & Changelog
+## Releases & changelog
 
 Each release is documented on GitHub with a full list of new features, improvements, and bug fixes.
 

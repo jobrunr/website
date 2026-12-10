@@ -1,8 +1,9 @@
 ---
-title: "JobRunr in Other Frameworks and JVM Languages"
+title: "JobRunr in other frameworks and JVM languages"
 description: "Learn how to use JobRunr with any JVM language or frameworks that lacks an official integration, including Grails, Play Framework, Scala, and Groovy."
 keywords: ["jobrunr grails", "jobrunr scala", "jobrunr groovy", "jobrunr play framework", "jobrunr custom framework", "jobrequest jobrunr", "jobactivator jobrunr", "jobrunr unsupported frameworks", "jvm background jobs"]
 date: 2026-06-16T00:00:00+02:00
+lastmod: 2026-12-10T00:00:00+01:00
 layout: "documentation"
 menu:
   sidebar:
@@ -26,7 +27,7 @@ Lambda based scheduling is very convenient, it allows to create jobs from virtua
 
 ### JobRequest and JobRequestHandler
 
-The [`JobRequest` / `JobRequestHandler` pattern]({{< ref "documentation/background-methods/#via-a-jobrequest" >}}) avoids the need to inspect lambdas altogether. A `JobRequest` is simply a data object that is serialized to JSON, while a `JobRequestHandler` is a regular service class that JobRunr uses to execute when the job runs.
+The [`JobRequest` / `JobRequestHandler` pattern]({{< ref "documentation/scheduler#jobrequests" >}}) avoids the need to inspect lambdas altogether. A `JobRequest` is simply a data object that is serialized to JSON, while a `JobRequestHandler` is a regular service class that JobRunr uses to execute when the job runs.
 
 > [!NOTE]
 > A `JobRequest` must be serializable to and from JSON with your chosen library. Keep it small: it is stored in the database for every job instance.
@@ -70,7 +71,7 @@ JobRunr has official integrations for Micronaut, Quarkus, and Spring Boot. These
 
 A simple start using JobRunr is by configuring the library using the Fluent API which is framework agnostic. This approach is enough for most users.
 
-### Initializing JobRunr and exposing Beans
+### Initializing JobRunr and exposing beans
 
 The example below shows how to wire up JobRunr using Jakarta EE CDI, a similar approach can be adapted for any framework that supports bean injection.
 
@@ -139,15 +140,15 @@ The configuration class initializes JobRunr once at startup and registers its co
 
 {{< conum-legend >}}
 1. The [`StorageProvider`]({{< ref "documentation/storage" >}}) is built from the framework-managed `DataSource`. It is mandatory dependency: JobRunr uses it to persist and retrieve job state.
-2. JobRunr is initialized with the `StorageProvider` bean and a CDI-backed `JobActivator` (see the note below). Both the `BackgroundJobServer` and the [dashboard]({{< ref "documentation/background-methods/dashboard" >}}) are configured, but neither is started yet (`startServerOnInit: false`); they are started from the lifecycle hooks (see below). The initialization result is wrapped in a holder bean so the objects can each be exposed individually.
-3. The [`JobScheduler`]({{< ref "documentation/background-methods#java-8-lambdas" >}}) is registered as a bean that can be injected to schedule jobs using Java 8 lambdas.
-4. The [`JobRequestScheduler`]({{< ref "documentation/background-methods#via-a-jobrequest" >}}) is registered as a bean that can be injected to schedule jobs using a `JobRequest`.
+2. JobRunr is initialized with the `StorageProvider` bean and a CDI-backed `JobActivator` (see the note below). Both the `BackgroundJobServer` and the [dashboard]({{< ref "documentation/dashboard" >}}) are configured, but neither is started yet (`startServerOnInit: false`); they are started from the lifecycle hooks (see below). The initialization result is wrapped in a holder bean so the objects can each be exposed individually.
+3. The [`JobScheduler`]({{< ref "documentation/scheduler#java-8-lambdas" >}}) is registered as a bean that can be injected to schedule jobs using Java 8 lambdas.
+4. The [`JobRequestScheduler`]({{< ref "documentation/scheduler#jobrequests" >}}) is registered as a bean that can be injected to schedule jobs using a `JobRequest`.
 5. The `BackgroundJobServer` is registered as a bean so it can be started and stopped from lifecycle hooks (see below).
-6. The [`JobRunrDashboardWebServer`]({{< ref "documentation/background-methods/dashboard" >}}) is registered as a bean for the same reason: it was created with `startServerOnInit: false`, so it is started and stopped from the lifecycle hooks alongside the `BackgroundJobServer`.
+6. The [`JobRunrDashboardWebServer`]({{< ref "documentation/dashboard" >}}) is registered as a bean for the same reason: it was created with `startServerOnInit: false`, so it is started and stopped from the lifecycle hooks alongside the `BackgroundJobServer`.
 {{< /conum-legend >}}
 
 > [!IMPORTANT]
-> The [`JobActivator`]({{< ref "documentation/background-methods/background-jobs-dependencies" >}}) is a functional interface that tells JobRunr how to resolve job service instances at execution time. Without it, JobRunr falls back to calling the default no-arg constructor, so job classes will not have their dependencies injected. By wiring it to CDI, JobRunr retrieves fully initialized instances from the container each time a job runs.
+> The [`JobActivator`]({{< ref "documentation/executor/background-jobs-dependencies" >}}) is a functional interface that tells JobRunr how to resolve job service instances at execution time. Without it, JobRunr falls back to calling the default no-arg constructor, so job classes will not have their dependencies injected. By wiring it to CDI, JobRunr retrieves fully initialized instances from the container each time a job runs.
 
 ### Tying JobRunr to the application lifecycle
 
@@ -179,7 +180,7 @@ public class JobRunrStarter {
 }
 ```
 
-The configuration above covers the essentials, but the [Fluent API]({{< ref "documentation/configuration/fluent#advanced-configuration" >}}) supports much more. As requirements grow, `.configure()` can be extended with additional options: publishing metrics via Micrometer with `.useMicroMeter(...)`, or enabling [dynamic queues]({{< ref "documentation/pro/dynamic-queues" >}}) load balancing (a JobRunr Pro feature).
+The configuration above covers the essentials, but the [Fluent API]({{< ref "documentation/configuration/fluent#advanced-configuration" >}}) supports much more. As requirements grow, `.configure()` can be extended with additional options: publishing metrics via Micrometer with `.useMetrics(...)`, or enabling [dynamic queues]({{< ref "documentation/executor/pro/dynamic-queues" >}}) load balancing (a JobRunr Pro feature).
 
 For a reference on what a fully automated framework integration looks like, the [Spring Boot Starter](https://github.com/jobrunr/jobrunr/tree/master/framework-support/jobrunr-spring-boot-4-starter/src/main/java/org/jobrunr/spring/autoconfigure) is a good example.
 
@@ -192,8 +193,8 @@ A similar strategy has been employed in the below examples:
 
 ## Next steps
 
-- [Background job dependencies]({{< ref "documentation/background-methods/background-jobs-dependencies" >}}) — how the `JobActivator` bridges JobRunr and any IoC container
-- [JobRequest and JobRequestHandler reference]({{< ref "documentation/background-methods/enqueueing-jobs" >}})
+- [Background job dependencies]({{< ref "documentation/executor/background-jobs-dependencies" >}}) — how the `JobActivator` bridges JobRunr and any IoC container
+- [JobRequest and JobRequestHandler reference]({{< ref "documentation/scheduler/enqueueing-jobs" >}})
 - [Fluent API reference]({{< ref "documentation/configuration/fluent" >}})
 - [Serialization]({{< ref "documentation/serialization" >}}) — configure your JSON library
-- {{< badge >}}JobRunr Pro{{< /badge >}} [JobRunr Pro]({{< ref "documentation/pro" >}}) — batches, job chaining, priority queues, rate limiting, and an advanced dashboard, all available regardless of your stack
+- {{< badge >}}JobRunr Pro{{< /badge >}} [JobRunr Pro]({{< ref "pro" >}}) — batches, job chaining, priority queues, rate limiting, and an advanced dashboard, all available regardless of your stack

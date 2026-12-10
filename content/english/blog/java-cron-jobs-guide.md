@@ -4,6 +4,7 @@ description: "Learn how to schedule recurring jobs in Java. Compare ScheduledExe
 keywords: ["java cron", "cron job java", "java cron expression", "java crontab", "java scheduled task", "cronjob java", "recurring job java", "recurring jobs", "java periodic task"]
 image: /blog/java-cron-jobs-guide.png
 date: 2026-02-02T11:00:00+02:00
+lastmod: 2026-12-08T00:00:00+01:00
 author: "Nicholas D'hondt"
 tags:
   - blog
@@ -440,7 +441,7 @@ private boolean isLastDayOfMonth() {
 }
 ```
 
-[JobRunr Pro](/en/documentation/pro/advanced-cron-expressions/) supports advanced cron expressions with `L` (last), `W` (weekday), and `#` (nth weekday):
+[JobRunr Pro]({{< ref "documentation/scheduler/recurring-jobs" >}}#advanced-cron-expressions) supports advanced cron expressions with `L` (last), `W` (weekday), and `#` (nth weekday):
 
 ```java
 // Last day of every month at midnight (Pro only)
@@ -495,7 +496,7 @@ BackgroundJob.scheduleRecurrently(
 JobRunr OSS is a solid choice. Quick to set up, persistent jobs, and a built-in dashboard to see what's happening.
 
 **For production applications:**
-JobRunr OSS handles most use cases well. If you need enterprise features like priority queues, smart queues, advanced cron expressions, or [carbon-aware scheduling](/en/documentation/background-methods/carbon-aware-jobs/) to run jobs when electricity is greenest, consider [JobRunr Pro](/en/pro/).
+JobRunr OSS handles most use cases well. If you need enterprise features like priority queues, smart queues, advanced cron expressions, or [carbon-aware scheduling](/en/documentation/scheduler/carbon-aware-jobs/) to run jobs when electricity is greenest, consider [JobRunr Pro](/en/pro/).
 
 **If you're already using Quartz:**
 Consider [migrating to JobRunr](/en/blog/2023-02-20-moving-from-quartz-scheduler-to-jobrunr/). The API is simpler and you get a dashboard.
@@ -504,4 +505,4 @@ Consider [migrating to JobRunr](/en/blog/2023-02-20-moving-from-quartz-scheduler
 
 *Build cron expressions visually with our [Cron Expression Generator](/en/tools/cron-expression-generator/).*
 
-*Need more than recurring jobs? JobRunr also handles [fire and forget](/en/documentation/background-methods/enqueueing-jobs/), [delayed jobs](/en/documentation/background-methods/scheduling-jobs/), and [job workflows](/en/documentation/pro/job-chaining/).*
+*Need more than recurring jobs? JobRunr also handles [fire and forget](/en/documentation/scheduler/enqueueing-jobs/), [delayed jobs](/en/documentation/scheduler/scheduling-jobs/), and [job workflows](/en/documentation/scheduler/pro/job-chaining/).*

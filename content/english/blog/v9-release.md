@@ -68,7 +68,7 @@ The Chart is available in JobRunr OSS and JobRunr Pro, and there is nothing to c
 
 When Prometheus shows the queue slowing down, Job Analytics is where you look up which job causes it.
 
-It lives on the home page of the [JobRunr Pro dashboard]({{< ref "documentation/pro/jobrunr-pro-dashboard.md" >}}). You pick a time period, here the last 7 days, and get six numbers. Each of them comes with a small sparkline and a comparison with the previous period:
+It lives on the home page of the [JobRunr Pro dashboard]({{< ref "documentation/dashboard/pro/advanced-dashboard" >}}). You pick a time period, here the last 7 days, and get six numbers. Each of them comes with a small sparkline and a comparison with the previous period:
 
 ![](/blog/jobrunr-v9-job-analytics-kpis.webp "The top of Job Analytics for the last 7 days: 83,442 jobs, a success ratio of 95.33% and 3.7K failed jobs.")
 
@@ -92,7 +92,7 @@ Click a job signature and you get a page for that job alone, with processing tim
 
 Until v9, a batch job that started going wrong left you two options: let it burn through its retries, or delete it and clean up by hand afterwards. Most teams end up writing their own kill switch and a cleanup script for this.
 
-In JobRunr Pro v9 a [batch job]({{< ref "documentation/pro/batches.md" >}}) has a **Pause** button, and a **Resume** button next to it:
+In JobRunr Pro v9 a [batch job]({{< ref "documentation/scheduler/pro/batches" >}}) has a **Pause** button, and a **Resume** button next to it:
 
 ![](/guides/migration/v9/pause-with-buttons.gif "Pause stops the batch from handing out new work. Child jobs that had not started yet wait until someone presses Resume.")
 
@@ -255,7 +255,7 @@ public BackgroundJobServerWorkerPolicy backgroundJobServerWorkerPolicy() {
 
 ### Jobs Start Within Milliseconds on Postgres, With Nothing to Configure {.pro}
 
-JobRunr Pro has offered [instant job processing]({{< ref "documentation/pro/instant-job-processing.md" >}}) for a while through UDP multicast. That works well where multicast is allowed, but plenty of cloud networks and Kubernetes clusters block it, and several of you told us that your servers quietly fell back to polling.
+JobRunr Pro has offered [instant job processing]({{< ref "documentation/executor/pro/instant-job-processing" >}}) for a while through UDP multicast. That works well where multicast is allowed, but plenty of cloud networks and Kubernetes clusters block it, and several of you told us that your servers quietly fell back to polling.
 
 For v9 we rebuilt this part as an **EventBus** with pluggable transports. UDP multicast is still there and PostgreSQL `LISTEN/NOTIFY` is new. If your `StorageProvider` runs on Postgres, JobRunr Pro picks it automatically. You do not need a bean, a property or a firewall ticket for your platform team, because the notification travels through the database you already have.
 
@@ -286,7 +286,7 @@ The `jobrunr.multicast-group-address` property is gone. If you used it, configur
 - **Quarkus 3.40 LTS from day one.** JobRunr 9 comes out on the same day as Quarkus 3.40 LTS, and the JobRunr Quarkus extension supports the new LTS from the first hour.
 - **Micronaut 5.** JobRunr and JobRunr Pro v9 require Micronaut 5, and support for Micronaut 4 has been removed. Nothing changes for Spring Boot and Quarkus users.
 - **A restore-friendly stats view on MySQL and MariaDB.** The `jobrunr_jobs_stats` view is now created with `SQL SECURITY INVOKER`, so restoring a database dump into another environment no longer trips over the view.
-- **A warning for large job arguments.** Large job arguments slow JobRunr down, so the dashboard and the server logs now warn you when a serialized job gets too big. The dashboard warns first, at a lower threshold. See our [best practices]({{< ref "documentation/background-methods/best-practices.md#make-job-arguments-small-and-simple" >}}) for how to keep them small.
+- **A warning for large job arguments.** Large job arguments slow JobRunr down, so the dashboard and the server logs now warn you when a serialized job gets too big. The dashboard warns first, at a lower threshold. See our [best practices]({{< ref "documentation/best-practices#keep-job-arguments-small-and-simple" >}}) for how to keep them small.
 - **Amazon DocumentDB on Micronaut.** The Micronaut integration now autoconfigures Amazon DocumentDB, like the other frameworks already did.
 - {{< badge version="professional" >}}JobRunr Pro{{< /badge >}} **Custom views in the dashboard.** Save a filter as a custom view, similar to a bookmark, and for the first time show jobs of multiple states on one page.
 - {{< badge version="professional" >}}JobRunr Pro{{< /badge >}} **Permanently delete deleted jobs from the dashboard.** Users with the `canDeleteJobs` access rule can now do this from the job page and from the Deleted overview.

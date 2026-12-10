@@ -71,7 +71,7 @@ Here is the part that surprises people. If you run JobRunr, you already have mos
 
 **No separate service to deploy.** JobRunr is a library, not a server you stand up and redeploy on its own. Add it to your application and it runs in-process, or run it as its own microservice if you prefer. Either way there is no extra system to operate, monitor, or keep in sync with your releases.
 
-**Failed jobs retry automatically with back-off.** Out of the box, JobRunr retries a failing job up to 10 times with a smart exponential back-off policy. You can read the details in [Dealing with exceptions]({{<ref "documentation/background-methods/dealing-with-exceptions.md">}}). That is the automatic-retries principle, handled for you.
+**Failed jobs retry automatically with back-off.** Out of the box, JobRunr retries a failing job up to 10 times with a smart exponential back-off policy. You can read the details in [Dealing with exceptions]({{<ref "documentation/executor/dealing-with-exceptions">}}). That is the automatic-retries principle, handled for you.
 
 **Crashed-server jobs get noticed.** JobRunr watches for zombie jobs, which are jobs that were being processed on a server node that crashed. It elects a master node to coordinate this housekeeping, so a job stuck on a dead worker does not silently vanish.
 
@@ -115,7 +115,7 @@ For a hands-on walkthrough, with a runnable demo and the JobRunr dashboard showi
 
 Now the honest part. JobRunr gives you durable *jobs* with exactly-once *steps*, and it stores each step's result and replays it on a retry, all on the database you already have. That covers the large majority of background work, the reservation jobs, the report generation, the multi-step pipelines, the API integrations, and you get it without running another service.
 
-Where a dedicated engine like Temporal goes further is long-running waits as first-class primitives, pausing a single function for days with a durable `sleep`, or blocking until an external signal arrives with a durable `await`. JobRunr reaches those same outcomes a different way. A delay is just a scheduled job, waiting on an outside system is what JobRunr Pro's [External Jobs]({{<ref "guides/advanced/external-jobs.md">}}) are for, and sequencing work across jobs is [job chaining]({{<ref "documentation/pro/job-chaining.md">}}). For the everyday case you need none of it, and what you do need runs on infrastructure you already operate.
+Where a dedicated engine like Temporal goes further is long-running waits as first-class primitives, pausing a single function for days with a durable `sleep`, or blocking until an external signal arrives with a durable `await`. JobRunr reaches those same outcomes a different way. A delay is just a scheduled job, waiting on an outside system is what JobRunr Pro's [External Jobs]({{<ref "guides/advanced/external-jobs.md">}}) are for, and sequencing work across jobs is [job chaining]({{<ref "documentation/scheduler/pro/job-chaining">}}). For the everyday case you need none of it, and what you do need runs on infrastructure you already operate.
 
 
 ## The Short Version

@@ -1,8 +1,9 @@
 ---
-title: "Background Job Scheduling in Quarkus"
+title: "Background job scheduling in Quarkus"
 description: "Learn how to schedule fire-and-forget, delayed, and recurring background jobs in a Quarkus application using the JobRunr Quarkus extension."
 keywords: ["quarkus background jobs", "jobrunr quarkus", "quarkus job scheduler", "schedule jobs quarkus", "recurring job quarkus", "quarkus async job", "jobrunr quarkus extension"]
 date: 2026-06-16T00:00:00+02:00
+lastmod: 2026-12-10T00:00:00+01:00
 layout: "documentation"
 menu:
   sidebar:
@@ -28,7 +29,7 @@ This guide builds the same newsletter example as the [Java quickstart]({{< ref "
 > [!TIP]
 > The complete example project for this guide is available at [github.com/jobrunr/jobrunr-examples/quarkus-app](https://github.com/jobrunr/jobrunr-examples/tree/main/quarkus-app).
 
-## Step 1: Add the JobRunr Quarkus Extension
+## Step 1: Add the JobRunr Quarkus extension
 
 If you are starting from scratch, generate a project at [code.quarkus.io](https://code.quarkus.io/). Select **REST Jackson** for HTTP support; Jackson is included by default and JobRunr will pick it up automatically for [JSON serialization]({{< ref "documentation/serialization" >}}). You can also search for the **jobrunr** extension directly in the launcher to have the dependency added automatically.
 
@@ -52,7 +53,7 @@ implementation 'org.jobrunr:quarkus-jobrunr:{{< param "JobRunrVersion" >}}'
 {{< /codetabs >}}
 
 > [!PRO]
-> Using JobRunr Pro? Replace `quarkus-jobrunr` with `quarkus-jobrunr-pro` and add the private Maven repository. See [Pro Installation]({{< ref "documentation/pro/installation" >}}) for the full setup.
+> Using JobRunr Pro? Replace `quarkus-jobrunr` with `quarkus-jobrunr-pro` and add the private Maven repository. See [Installation]({{< ref "documentation/installation" >}}?edition=pro&stack=quarkus) for the full setup.
 
 ## Step 2: Configure JobRunr
 
@@ -218,4 +219,4 @@ Open the dashboard at [http://localhost:8000/dashboard](http://localhost:8000/da
 - **Use a real database:** The in-memory store is fine for local development but data is lost on restart. Before going to production, configure a persistent database. JobRunr picks up any `DataSource` bean automatically. See [Storage]({{< ref "documentation/storage" >}}) for all supported databases.
 - **Configure the extension:** Worker count, retry policy, poll interval, and dashboard port are all configurable via `application.properties`. See the full [Quarkus Extension reference]({{< ref "documentation/configuration/quarkus" >}}).
 - **Explore health and metrics:** The extension registers Smallrye health checks automatically. Micrometer metrics are also available to plug into your observability platform of choice.
-- {{< badge >}}JobRunr Pro{{< /badge >}} **Scale with JobRunr Pro:** Unlock batches, job chaining, priority queues, rate limiting, transaction-aware job creation, and an advanced dashboard. See [JobRunr Pro]({{< ref "documentation/pro" >}}).
+- {{< badge >}}JobRunr Pro{{< /badge >}} **Scale with JobRunr Pro:** Unlock batches, job chaining, priority queues, rate limiting, transaction-aware job creation, and an advanced dashboard. See [JobRunr Pro]({{< ref "pro" >}}).

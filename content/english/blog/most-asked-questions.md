@@ -188,7 +188,7 @@ public void performLongTask(JobContext jobContext) {
 
 **Note**: In v8 increaseByOne was renamed to incrementSucceeded. 
 
-Check out the documentation to read more about [logging & job progress](https://www.jobrunr.io/en/documentation/background-methods/logging-progress/)
+Check out the documentation to read more about [logging & job progress](https://www.jobrunr.io/en/documentation/dashboard/logging-progress/)
 
 ## **9\. What is the recommended setup for Kubernetes?**
 

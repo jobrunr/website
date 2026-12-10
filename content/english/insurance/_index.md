@@ -70,25 +70,25 @@ use_cases_section:
       used_by: "CSS Kranken-Versicherung AG"
       challenge: "A major Swiss health insurer needed enterprise-grade background processing for 1.66 million customers, including EclipseLink ORM integration and transactional safety across their entire Java stack."
       solution_points:
-        - "<strong><a class='dashed-underline' href='https://www.jobrunr.io/en/documentation/pro/batches/'>Atomic Batches</a>:</strong>&nbsp;Transactional guarantees that match what their legacy systems provided."
-        - "<strong><a class='dashed-underline' href='https://www.jobrunr.io/en/documentation/pro/job-chaining/'>Workflows</a>:</strong>&nbsp;Chain claim intake, validation, and payout as a single resilient pipeline."
+        - "<strong><a class='dashed-underline' href='https://www.jobrunr.io/en/documentation/scheduler/pro/batches/'>Atomic Batches</a>:</strong>&nbsp;Transactional guarantees that match what their legacy systems provided."
+        - "<strong><a class='dashed-underline' href='https://www.jobrunr.io/en/documentation/scheduler/pro/job-chaining/'>Workflows</a>:</strong>&nbsp;Chain claim intake, validation, and payout as a single resilient pipeline."
     - title: "New digital products can't run on legacy batch"
       used_by: "STARTRAIFF GmbH / R+V Group"
       challenge: "An insurance innovation lab building new digital products for one of Germany's largest insurance groups needed modern, reliable background processing without adding another mainframe dependency."
       solution_points:
         - "<strong>Spring Boot Native:</strong>&nbsp;Drops into the existing Java ecosystem with zero infrastructure overhead."
-        - "<strong><a href='https://www.jobrunr.io/en/documentation/pro/priority-queues/'>Priority Queues</a>:</strong>&nbsp;Customer-facing jobs run on a high-priority queue, back-office batch work on a lower one. Urgent work always goes first."
+        - "<strong><a href='https://www.jobrunr.io/en/documentation/executor/pro/priority-queues/'>Priority Queues</a>:</strong>&nbsp;Customer-facing jobs run on a high-priority queue, back-office batch work on a lower one. Urgent work always goes first."
     - title: "Five teams, five approaches, one mess"
       used_by: "Large European Health Insurer"
       challenge: "Multiple development teams across the organization each built their own job processing. No shared visibility, no consistent retry logic, no single dashboard."
       solution_points:
-        - "<strong><a href='https://www.jobrunr.io/en/documentation/pro/jobrunr-pro-multi-dashboard/'>Multicluster Dashboard</a>:</strong>&nbsp;A single dashboard that spans all clusters, so you see everything in one place."
-        - "<strong><a href='https://www.jobrunr.io/en/documentation/pro/sso-authentication/'>Single Sign-On</a>:</strong>&nbsp;Protect the dashboard with your existing SSO provider. No separate credentials to manage."
+        - "<strong><a href='https://www.jobrunr.io/en/documentation/dashboard/pro/multi-cluster-dashboard/'>Multicluster Dashboard</a>:</strong>&nbsp;A single dashboard that spans all clusters, so you see everything in one place."
+        - "<strong><a href='https://www.jobrunr.io/en/documentation/dashboard/pro/single-sign-on/'>Single Sign-On</a>:</strong>&nbsp;Protect the dashboard with your existing SSO provider. No separate credentials to manage."
     - title: "One line's surge crushes everyone else"
       used_by: "All-lines Insurers"
       challenge: "A catastrophe event floods the Auto claims queue, and suddenly Health and Life policy processing grinds to a halt across the entire platform."
       solution_points:
-        - "<strong><a href='https://www.jobrunr.io/en/documentation/pro/dynamic-queues/'>Dynamic Queues</a>:</strong>&nbsp;Isolate processing by product line: Auto, Health, Life, Property."
+        - "<strong><a href='https://www.jobrunr.io/en/documentation/executor/pro/dynamic-queues/'>Dynamic Queues</a>:</strong>&nbsp;Isolate processing by product line: Auto, Health, Life, Property."
         - "<strong>Fairness:</strong>&nbsp;One line of business never starves another, even during catastrophe events."
 
 explore_yourself:

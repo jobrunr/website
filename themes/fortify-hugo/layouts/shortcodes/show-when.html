@@ -1,0 +1,11 @@
+{{- /*
+  Markdown shown only for a matching install-selector choice. Use inside {{< install-selector >}}.
+  Each attribute takes one or more space-separated values; a missing attribute matches every value.
+  Example: {{< show-when edition="pro" framework="spring quarkus" >}} ... {{< /show-when >}}
+*/ -}}
+<div class="install-selector__when"
+  {{- with .Get "edition" }} data-edition="{{ . }}"{{ end }}
+  {{- with .Get "framework" }} data-framework="{{ . }}"{{ end }}
+  {{- with .Get "language" }} data-language="{{ . }}"{{ end }}>
+{{ .Inner | .Page.RenderString (dict "display" "block") }}
+</div>

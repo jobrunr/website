@@ -421,7 +421,7 @@ public class JobRunrSetup {
 How to pick the number:
 
 - **I/O bound jobs, external calls, webhooks, syncs.** Start at the default and go up in multiples until throughput flattens. Where it flattens tells you which resource you ran out of.
-- **Rate limited downstreams.** Match the worker count to what the other side accepts. A thousand concurrent jobs against an API allowing 100 requests per second produces 900 retries, not more throughput. If those retries must be safe to repeat, that is a question about [idempotence](/en/blog/idempotence-in-java-job-scheduling/) rather than threads, and [JobRunr Pro's rate limiters](/en/documentation/pro/rate-limiters/) cap concurrency per service instead of making you guess one global number.
+- **Rate limited downstreams.** Match the worker count to what the other side accepts. A thousand concurrent jobs against an API allowing 100 requests per second produces 900 retries, not more throughput. If those retries must be safe to repeat, that is a question about [idempotence](/en/blog/idempotence-in-java-job-scheduling/) rather than threads, and [JobRunr Pro's rate limiters](/en/documentation/executor/pro/rate-limiters/) cap concurrency per service instead of making you guess one global number.
 
 One pattern to avoid regardless of framework. Parallel streams inside a job look like free concurrency and are not:
 
@@ -460,7 +460,7 @@ public class BatchEnqueuer {
 }
 ```
 
-The [virtual threads configuration page](/en/documentation/configuration/virtual-threads/) has the rest of the knobs.
+The [virtual threads configuration page](/en/documentation/executor/virtual-threads/) has the rest of the knobs.
 
 ## What this means for your infrastructure bill
 
@@ -510,4 +510,4 @@ You need somewhere durable to record the work, a worker loop that picks it up, a
 
 Measure your own workload, because the number that matters is not ours. It is where your throughput flattens and which resource put the ceiling there. Virtual threads are a large and genuinely free win for jobs that spend their time waiting, and close to nothing for jobs that do not.
 
-The harness that produced every number above is on [GitHub](https://github.com/iNicholasBE/jobrunr-virtual-threads-benchmark), including the workloads that made virtual threads look bad. If you want the configuration reference rather than the reasoning, the [virtual threads documentation](/en/documentation/configuration/virtual-threads/) is the shorter read, and [JobRunr itself is open source](https://github.com/jobrunr/jobrunr).
+The harness that produced every number above is on [GitHub](https://github.com/iNicholasBE/jobrunr-virtual-threads-benchmark), including the workloads that made virtual threads look bad. If you want the configuration reference rather than the reasoning, the [virtual threads documentation](/en/documentation/executor/virtual-threads/) is the shorter read, and [JobRunr itself is open source](https://github.com/jobrunr/jobrunr).

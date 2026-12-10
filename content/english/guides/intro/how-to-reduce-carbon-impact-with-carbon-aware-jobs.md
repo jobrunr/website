@@ -134,7 +134,7 @@ jobScheduler.schedule(CarbonAwarePeriod.between(Instant.now(), Instant.now().plu
 ```
 {{</ codeblock >}}
 
-More possibilities and examples are described in the [Carbon Aware Jobs documentation](/en/documentation/background-methods/carbon-aware-jobs/). Next, let's investigate how scheduling a Carbon Aware job works behind the scenes.
+More possibilities and examples are described in the [Carbon Aware Jobs documentation](/en/documentation/scheduler/carbon-aware-jobs/). Next, let's investigate how scheduling a Carbon Aware job works behind the scenes.
 
 
 ## How Carbon Aware Job Scheduling works
@@ -178,7 +178,7 @@ JobRunr is dependent on external data providers for determining the optimal CO2 
 - The area code is not recognized by the data provider
 - ...
 
-No worries: JobRunr guarantees **your scheduled job will still be executed in a timely manner**! Remember the fallback time from the schematic at the beginning of this guide---the original preferred time? In case something goes wrong, the job will be scheduled at the original time. In our use case, that is `2 AM`. See the [important remarks in the docs](/en/documentation/background-methods/carbon-aware-jobs/#-important-remarks) for more information on how JobRunr handles all edge cases. Again, the dashboard is your friend here: it will show the exact _reason_ why a particular job was scheduled the way it was.  
+No worries: JobRunr guarantees **your scheduled job will still be executed in a timely manner**! Remember the fallback time from the schematic at the beginning of this guide---the original preferred time? In case something goes wrong, the job will be scheduled at the original time. In our use case, that is `2 AM`. See the [important remarks in the docs](/en/documentation/scheduler/carbon-aware-jobs/#-important-remarks) for more information on how JobRunr handles all edge cases. Again, the dashboard is your friend here: it will show the exact _reason_ why a particular job was scheduled the way it was.  
 
 ## Conclusion
 
@@ -187,5 +187,5 @@ In this guide, we have uncovered how to add slack to a recurring job to minimize
 To learn more about carbon aware job processing, please visit the following pages:
 
 - Docs: [Configuration: Carbon Aware API](/en/documentation/configuration/carbon-aware/)
-- Docs: [Scheduling: Carbon Aware Jobs](/en/documentation/background-methods/carbon-aware-jobs/)
+- Docs: [Scheduling: Carbon Aware Jobs](/en/documentation/scheduler/carbon-aware-jobs/)
 - Blog: Initial announcement: [Introducing Carbon Aware Jobs in JobRunr](/en/blog/2024-03-21-carbon-aware-job-scheduling/)

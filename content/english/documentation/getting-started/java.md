@@ -1,8 +1,9 @@
 ---
-title: "Background Job Scheduling in Java"
+title: "Background job scheduling in Java"
 description: "Learn how to schedule fire-and-forget, delayed, and recurring background jobs in a plain Java application using JobRunr's Fluent API."
 keywords: ["java background jobs", "java job scheduler", "schedule jobs java", "recurring job java", "java cron job", "background task java", "plain java jobrunr", "jobrunr fluent api", "java async job", "standalone jobrunr"]
 date: 2026-06-16T00:00:00+02:00
+lastmod: 2026-12-10T00:00:00+01:00
 layout: "documentation"
 menu:
   sidebar:
@@ -59,7 +60,7 @@ implementation 'tools.jackson.core:jackson-databind:3.1.2' // check for a later 
 JobRunr needs a JSON library to serialize job metadata. This example uses Jackson 3, but you can swap it for Jackson 2, Gson, or JSON-B. See [Serialization]({{< ref "documentation/serialization" >}}) for details.
 
 > [!PRO]
-> Using JobRunr Pro? Replace the `jobrunr` artifact with `jobrunr-pro` and add the private repository to your build. See [Pro Installation]({{< ref "documentation/pro/installation" >}}) for the full setup.
+> Using JobRunr Pro? Replace the `jobrunr` artifact with `jobrunr-pro` and add the private repository to your build. See [Installation]({{< ref "documentation/installation" >}}?edition=pro&stack=fluent-api) for the full setup.
 
 ## Step 2: Create the EmailService
 
@@ -226,4 +227,4 @@ Open the dashboard at [http://localhost:8000/dashboard](http://localhost:8000/da
 - **Use a real database:** `InMemoryStorageProvider` is fine for local development. Before going to production, switch to a persistent [StorageProvider]({{< ref "documentation/storage" >}}) backed by your existing SQL or NoSQL database.
 - **Configure the job scheduler:** The [Fluent API reference]({{< ref "documentation/configuration/fluent" >}}) covers worker counts, custom retry policies, JMX, Micrometer metrics, and more.
 - **Adopt a framework:** Moving to Spring Boot, Quarkus, or Micronaut? The dedicated integrations auto-configure JobRunr from your application properties file.
-- {{< badge >}}JobRunr Pro{{< /badge >}}**Scale with JobRunr Pro:** Unlock batches, job chaining, priority queues, rate limiting, and an advanced dashboard. See [JobRunr Pro]({{< ref "documentation/pro" >}}).
+- {{< badge >}}JobRunr Pro{{< /badge >}}**Scale with JobRunr Pro:** Unlock batches, job chaining, priority queues, rate limiting, and an advanced dashboard. See [JobRunr Pro]({{< ref "pro" >}}).

@@ -114,6 +114,7 @@ menu:
 ```
 
 ## Writing Conventions
+- Use sentence case for page titles, menu names and headings ("Dealing with exceptions", "Rate limiters"). Keep proper nouns, product names and code identifiers as-is: JobRunr Pro, Spring Boot, Fluent API, Kotlin Serialization, `StorageProvider`.
 - Keep code comments minimal
 - Use concise, direct language
 - **Documentation and Guide**: Read a few existing documentation files to match tone and style.

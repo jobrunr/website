@@ -179,6 +179,9 @@ lazy = true
 link = "js/codetabs.js"
 lazy = false
 [[params.plugins.js]]
+link = "js/install-selector.js"
+lazy = false
+[[params.plugins.js]]
 link = "js/code-copy.js"
 lazy = false
 [[params.plugins.js]]

@@ -1,8 +1,8 @@
 ---
-title: "Spring Boot Starter"
-subtitle: "JobRunr has excellent Spring support thanks to the jobrunr-spring-boot-starter"
+title: "Spring Boot starter"
+description: "JobRunr has excellent Spring support thanks to the jobrunr-spring-boot-starter"
 date: 2021-08-24T11:12:23+02:00
-lastmod: 2026-08-10
+lastmod: 2026-12-10T00:00:00+01:00
 layout: "documentation"
 menu: 
   sidebar:
@@ -24,7 +24,7 @@ __To add JobRunr to your Spring project, these are the steps you need to take:__
 3. Inject the `JobScheduler` or `JobRequestScheduler` bean and use it to create background jobs!
 
 > [!PRO]
-> Do you want to create jobs that automatically participate in the transactions managed by Spring? Then checkout [JobRunr Pro]({{<ref "transactions.md">}})!
+> Do you want to create jobs that automatically participate in the transactions managed by Spring? Then checkout [JobRunr Pro]({{<ref "documentation/scheduler/pro/transactions">}})!
 
 > [!PRO]
 > Need more details about classes and methods? Check out our JavaDocs for [SpringBoot 2](https://repo.jobrunr.io/javadoc/releases/org/jobrunr/jobrunr-pro-spring-boot-2-starter/latest), [SpringBoot 3](https://repo.jobrunr.io/javadoc/releases/org/jobrunr/jobrunr-pro-spring-boot-3-starter/latest) or [SpringBoot 4](https://repo.jobrunr.io/javadoc/releases/org/jobrunr/jobrunr-pro-spring-boot-4-starter/latest) for the complete API reference.
@@ -73,7 +73,7 @@ These are disabled by default so that your web application does not start proces
 
 `jobrunr-spring-boot-3-starter` not only adds distributed background Job Processing to your application but also add health actuators and micrometer performance counters.
 
-## Advanced Configuration
+## Advanced configuration
 
 Every aspect of JobRunr can be configured via the `application.properties`. Below you will find all settings including their default value.
 

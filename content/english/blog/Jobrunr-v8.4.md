@@ -60,9 +60,9 @@ JobRunr.configure()
 
 ## 💼 New in JobRunr Pro v8.4.0
 
-* **Flexible License Key Loading**: Next to the already existing options, we've added the option to load your license from a remote server or from a file (call also be a shared drive). This makes it eaven easier to manage your license and easily update a license across all your JobRunr Pro instances ([see usage guide]({{< ref "/documentation/pro/installation#custom-license-key-providers" >}})). [PR #772](https://github.com/jobrunr/jobrunr-pro/pull/772)
+* **Flexible License Key Loading**: Next to the already existing options, we've added the option to load your license from a remote server or from a file (call also be a shared drive). This makes it eaven easier to manage your license and easily update a license across all your JobRunr Pro instances ([see usage guide]({{< ref "documentation/installation#custom-license-key-providers" >}})). [PR #772](https://github.com/jobrunr/jobrunr-pro/pull/772)
 
-* **Configurable Graceful Shutdown**: Set a custom shutdown period when the StorageProvider becomes unhealthy ([see configuration guide]({{< ref "/documentation/pro/database-fault-tolerance#configuring-a-grace-period" >}})). [PR #771](https://github.com/jobrunr/jobrunr-pro/pull/771)
+* **Configurable Graceful Shutdown**: Set a custom shutdown period when the StorageProvider becomes unhealthy ([see configuration guide]({{< ref "documentation/storage/pro/database-fault-tolerance#configuring-a-grace-period" >}})). [PR #771](https://github.com/jobrunr/jobrunr-pro/pull/771)
 
 * **PostgreSQL Performance on Mac**: Improved PostgreSQL performance for JobRunr on macOS. [PR #773](https://github.com/jobrunr/jobrunr-pro/pull/773)
 
