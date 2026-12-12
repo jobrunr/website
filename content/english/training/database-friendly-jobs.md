@@ -19,6 +19,12 @@ sessions:
     tz: "CET"
     meet_url: "https://meet.google.com/cpo-swzc-vgi"
 
+# Replay of the last session: shown on this page and flagged on the training hub.
+replay:
+  youtube: "dxIPR3WTqOI"
+  repo: "https://github.com/jobrunr/jobrunr-training"
+  date: 2026-12-10T12:30:00+01:00
+
 trainers:
   - name: "Ronald Dehuysser"
     role: "Creator of JobRunr, codes the whole hour"
@@ -52,7 +58,7 @@ prerequisites:
 
 takeaways:
   - "A tuning checklist for delete policies, job arguments, poll interval and worker count, per database"
-  - "The demo application, including the script that starves the database"
+  - "The [demo application](https://github.com/jobrunr/jobrunr-training), including the script that starves the database"
   - "The recording, the next day"
   - "A free Architecture Review where we look at your own job design and your database together"
 
