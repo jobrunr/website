@@ -27,6 +27,7 @@ pre code {
 :not(pre) > code {
   @apply bg-gray-100 px-1;
   font-family: monospace;
+  overflow-wrap: anywhere;
 }
 
 /* Code Copy Button */
