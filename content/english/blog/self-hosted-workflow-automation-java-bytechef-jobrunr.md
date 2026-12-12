@@ -3,8 +3,8 @@ title: "Self-hosted workflow automation in Java: why ByteChef + JobRunr needs no
 description: "Self-hosting workflow automation usually pulls in Redis, message brokers, or cloud-only schedulers. ByteChef moved from Quartz-only to adding JobRunr OSS in less than a week, letting your entire Java automation stack run on PostgreSQL alone."
 keywords: ["self hosted workflow automation java", "bytechef postgres jobrunr", "open source zapier alternative java", "n8n java alternative", "quartz to jobrunr migration", "durable jobs postgres"]
 images:
-  - /blog/bytechef-jobrunr-postgres-automation.jpg
-image: /blog/bytechef-jobrunr-postgres-automation.jpg
+  - /blog/bytechef-jobrunr-postgres-automation.webp
+image: /blog/bytechef-jobrunr-postgres-automation.webp
 date: 2026-12-12T10:00:00+01:00
 author: "Nicholas D'hondt"
 slug: "self-hosted-workflow-automation-java-bytechef-jobrunr"
