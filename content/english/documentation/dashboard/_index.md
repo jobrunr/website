@@ -53,7 +53,7 @@ jobrunr.dashboard.port=8000
 {{< /codetab >}}
 {{< /codetabs >}}
 
-> [!NOTE]
+> [!TIP]
 > Do you want a more powerful dashboard with authentication, a better overview page, configurable context path, or even embedded within Spring, Micronaut or Quarkus? Then have a look at the [JobRunr Pro Dashboard]({{<ref "documentation/dashboard/pro/advanced-dashboard">}})!
 
 ### Changing a job's appearance
