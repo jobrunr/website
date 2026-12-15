@@ -109,7 +109,7 @@ A few things you will not find in Quartz:
 [Get started with JobRunr](/en/documentation/5-minute-intro/) | [See how JobRunr compares to Quartz](/en/blog/quartz-vs-jobrunr/) | [Move from Quartz to JobRunr](/en/blog/2023-02-20-moving-from-quartz-scheduler-to-jobrunr/) | [Watch Ronald present JobRunr at Spring I/O 2022](https://www.youtube.com/watch?v=2KFeeFuM9og)
 
 <figure>
-<img src="/documentation/jobs-enqueued.webp" class="kg-image" style="height: 400px">
+<img src="/documentation/dashboard/jobs-overview.webp" class="kg-image" style="height: 400px">
 <figcaption>An out of the box monitoring Dashboard provided by JobRunr</figcaption>
 </figure>
 

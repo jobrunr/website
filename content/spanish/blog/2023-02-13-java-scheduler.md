@@ -225,7 +225,7 @@ jobScheduler.enqueue(() -> orderService.fulfilOrder(orderId, JobContext.Null));
 Un paso completado nunca vuelve a ejecutarse, pero un paso que está en ejecución en el momento en que muere la JVM sí puede hacerlo, así que un efecto secundario como un pago debería seguir siendo [idempotente]({{< ref path="blog/Idempotence-in-java-job-scheduling.md" lang="en" >}}). La [guía de ejecuciones durables]({{< ref path="guides/advanced/durable-executions.md" lang="en" >}}) cubre los detalles.
 
 ### 5. Abre la interfaz web y mira cómo van tus jobs
-![](/documentation/jobs-enqueued.webp "Una vista general de todos los jobs encolados")
+![](/documentation/dashboard/jobs-overview.webp "Una vista general de todos los jobs encolados")
 
 El [dashboard]({{< ref path="/documentation/dashboard" lang="en" >}}) ofrece una vista general de todos los jobs encolados, y de los demás estados, para que puedas seguir el estado de cada job y asegurarte de que se ejecutan de forma fiable. Por defecto se ejecuta en el puerto 8000, así que abre `http://localhost:8000` cuando tu aplicación esté arrancada.
 

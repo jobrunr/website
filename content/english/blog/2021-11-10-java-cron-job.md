@@ -52,7 +52,7 @@ public class SampleService {
 ```
 - it comes with a great UI where you have an overview of all your CRON jobs and where you check whether your CRON task / method finished successfully.
 <figure>
-{{< img src="/documentation/recurring-jobs-1.webp" class="kg-image" >}}
+{{< img src="/documentation/dashboard/recurring-jobs.webp" class="kg-image" >}}
 <figcaption>
 An overview of all recurring jobs with the ability to trigger or delete them</figcaption>
 </figure>

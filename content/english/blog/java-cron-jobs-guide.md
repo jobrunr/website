@@ -357,7 +357,7 @@ public class ScheduledJobsConfig {
 Open `/dashboard` to see your recurring jobs:
 
 <figure>
-<img src="/documentation/recurring-jobs-1.webp" class="kg-image">
+<img src="/documentation/dashboard/recurring-jobs.webp" class="kg-image">
 <figcaption>JobRunr dashboard showing recurring jobs and their next run times</figcaption>
 </figure>
 

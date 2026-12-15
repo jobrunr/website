@@ -169,7 +169,7 @@ JobRunr comes with an embedded dashboard (which is disabled by default). To acce
 The JobRunr Dashboard provides various metrics and visualizations to help you analyze job performance, such as job duration, success rate, and throughput. Use this information to optimize your jobs and improve overall system performance.
 
 <figure>
-<img src="/documentation/jobs-enqueued.webp" class="kg-image">
+<img src="/documentation/dashboard/jobs-overview.webp" class="kg-image">
 <figcaption>An overview of all enqueued jobs</figcaption>
 </figure>
 

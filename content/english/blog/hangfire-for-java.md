@@ -98,7 +98,7 @@ Job chaining is a [Pro feature](/en/documentation/scheduler/pro/job-chaining/) i
 If you loved Hangfire's dashboard, you'll feel right at home with JobRunr's.
 
 <figure>
-<img src="/documentation/jobs-enqueued.webp" class="kg-image" style="height: 400px">
+<img src="/documentation/dashboard/jobs-overview.webp" class="kg-image" style="height: 400px">
 <figcaption>JobRunr's built in dashboard shows all your jobs, their status, and lets you retry or delete them</figcaption>
 </figure>
 

@@ -358,14 +358,14 @@ Open the dashboard at `/dashboard`. You'll see:
 - Detailed logs for each job
 
 <figure>
-<img src="/documentation/jobrunr-overview-1.webp" class="kg-image">
+<img src="/documentation/dashboard/overview.webp" class="kg-image">
 <figcaption>A complete overview of the amount of jobs being processed</figcaption>
 </figure>
 
 When a job fails, you see the exception, the stack trace, and you can retry with one click.
 
 <figure>
-<img src="/documentation/job-details-failed-2.webp" class="kg-image">
+<img src="/documentation/dashboard/single-job-timeline.webp" class="kg-image">
 <figcaption>Failed job details with exception and stack trace</figcaption>
 </figure>
 

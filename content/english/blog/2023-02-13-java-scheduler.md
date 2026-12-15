@@ -225,7 +225,7 @@ jobScheduler.enqueue(() -> orderService.fulfilOrder(orderId, JobContext.Null));
 A completed step never runs again, but a step that is running at the moment the JVM dies can, so a side effect such as a payment should still be [idempotent]({{< ref "blog/Idempotence-in-java-job-scheduling.md" >}}). The [durable executions guide]({{< ref "guides/advanced/durable-executions.md" >}}) covers the details.
 
 ### 5. Visit the Web UI and see how your jobs are doing!
-![](/documentation/jobs-enqueued.webp "An overview of all enqueued jobs")
+![](/documentation/dashboard/jobs-overview.webp "An overview of all enqueued jobs")
 
 The [dashboard]({{< ref "/documentation/dashboard" >}}) provides an overview of all enqueued jobs, and other states, helping you track the status of each job and ensure reliable execution. By default it runs on port 8000, so open `http://localhost:8000` once your application is up.
 

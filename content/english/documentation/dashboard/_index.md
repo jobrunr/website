@@ -78,13 +78,13 @@ jobScheduler.create(aJob()
 
 With either approach, you will be able to see the job's name and labels on the dashboard. If you don't configure a name, JobRunr derives one from your job's signature.
 
-![](/documentation/dashboard/job-with-name-and-label.png "A job configured with a name and 3 labels")
+![](/documentation/dashboard/job-with-name-and-label.webp "A job configured with a name and 3 labels")
 
 ## Breakdown of the dashboard
 ### Home page
 When you initially enter the dashboard you will be greeted with a page giving you an overview of your server performance and job processing.
 
-![](/documentation/dashboard/dashboard.png "The main dashboard overview page")
+![](/documentation/dashboard/overview.webp "The main dashboard overview page")
 
 #### Job analytics {.pro}
 JobRunr Pro enhances the home page to include more data about each job type to help you dig deeper into what is happening within your cluster. See the [advanced dashboard]({{<ref "documentation/dashboard/pro/advanced-dashboard/#an-improved-overview-page-with-job-analytics">}}) page for more.
@@ -94,7 +94,7 @@ JobRunr Pro enhances the home page to include more data about each job type to h
 ### Jobs page
 While the home page helps you to get a general idea of how many jobs are being processed on your servers, you may want to know what is happening with each job, which is why the jobs page exists. Below you can see what the enqueued page looks like with a list of all your enqueued jobs. There are tabs on the side to help you navigate to the various states.
 
-![](/documentation/dashboard/jobs-overview.png "An overview of all enqueued jobs")
+![](/documentation/dashboard/jobs-overview.webp "An overview of all enqueued jobs")
 
 #### Individual job
 While the overall view is useful to see the general state of jobs in your system, JobRunr also lets you drill into each job to see exactly what is happening. 
@@ -104,16 +104,16 @@ We provide two ways to see the state history of a job: a timeline or a Gantt cha
 ##### Timeline view
 The timeline view shows the sequence of states the job went through, from its creation until it last succeeded (or failed).
 
-![](/documentation/dashboard/single-job-timeline.png "The timeline overview of a succeeded job that had some failures")
+![](/documentation/dashboard/single-job-timeline.webp "The timeline overview of a succeeded job that had some failures")
 
 ##### Gantt view
 We also give you an alternative way to view the history of your job: a Gantt chart. This makes it easy to see, for example, whether a given step is taking too long.
 
 Until the job completes, you will see a dashed line going to the end of the bar to indicate the current state. 
-![](/documentation/dashboard/single-job-in-progress.png "The gantt overview of a job that is in progress")
+![](/documentation/dashboard/single-job-in-progress.webp "The gantt overview of a job that is in progress")
 
 Once the job has succeeded you will see the final outcome.
-![](/documentation/dashboard/single-job-gantt.png "The gantt overview of a succeeded job that had some failures")
+![](/documentation/dashboard/single-job-gantt.webp "The gantt overview of a succeeded job that had some failures")
 
 If you make use of [durable executions]({{<ref "guides/advanced/durable-executions">}}) the Gantt view will also show you how long each step takes and, if a step has completed on a previous attempt, shows you that it was skipped.
 
@@ -122,10 +122,10 @@ If you make use of [durable executions]({{<ref "guides/advanced/durable-executio
 ### Recurring jobs
 The next page on the dashboard lets you see all of your recurring jobs with their schedules. It allows you to manually trigger recurring jobs and to delete them. If you want to pause recurring jobs, take a look at the [recurring-jobs page]({{<ref "documentation/scheduler/recurring-jobs#pause-and-resume-recurring-jobs">}}).
 
-![](/documentation/dashboard/recurring-jobs.png "An overview of your recurring jobs")
+![](/documentation/dashboard/recurring-jobs.webp "An overview of your recurring jobs")
 
 ### Servers
 The last page on the dashboard allows you to view all the background job servers connected to your cluster. 
 
-![](/documentation/dashboard/servers.png "An overview of your servers")
+![](/documentation/dashboard/servers.webp "An overview of your servers")
 

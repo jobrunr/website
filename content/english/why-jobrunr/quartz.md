@@ -72,7 +72,7 @@ hero:
           <artifactId>jobrunr-spring-boot-3-starter</artifactId>
           <version>9.0.3</version>
         </dependency>
-    ui_image: "/documentation/jobs-enqueued.webp"
+    ui_image: "/documentation/dashboard/jobs-overview.webp"
     ui_image_alt: "JobRunr built-in dashboard showing real-time job execution"
     tour_url: "https://finance.demo.jobrunr.io/tour"
     tour_cta_label: "Try live interactive demo"
@@ -123,7 +123,7 @@ dashboard:
     - id: "enqueued"
       label: "Real-Time Queue"
       path: "localhost:8000/dashboard/jobs?state=ENQUEUED"
-      image: "/documentation/jobs-enqueued.webp"
+      image: "/documentation/dashboard/jobs-overview.webp"
       alt: "JobRunr dashboard showing real-time enqueued and processing jobs"
       caption: "Track throughput and queue depth across every server instance in real time."
     - id: "failed"
@@ -135,7 +135,7 @@ dashboard:
     - id: "recurring"
       label: "Recurring Cron Jobs"
       path: "localhost:8000/dashboard/recurring-jobs"
-      image: "/documentation/recurring-jobs-1.webp"
+      image: "/documentation/dashboard/recurring-jobs.webp"
       alt: "JobRunr dashboard showing recurring cron schedules with trigger controls"
       caption: "Trigger, pause, or inspect any recurring cron schedule directly from your browser."
   tour_cta:
