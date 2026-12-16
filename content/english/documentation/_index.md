@@ -218,4 +218,4 @@ The `JobRunrDashboardWebServer` is a built-in web UI available at `http://localh
 > By default, the dashboard is disabled. You need to explicitly enable it.
 
 > [!PRO]
-> Need advanced search, authentication, a custom context path, or embedding within your framework's server? See [JobRunr Pro Dashboard]({{< ref "documentation/dashboard/pro/advanced-dashboard" >}}).
+> Need advanced search, authentication, a custom context path, or embedding within your framework's server? See [JobRunr Pro Dashboard]({{< ref "documentation/dashboard" >}}).

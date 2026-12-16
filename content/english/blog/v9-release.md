@@ -68,7 +68,7 @@ The Chart is available in JobRunr OSS and JobRunr Pro, and there is nothing to c
 
 When Prometheus shows the queue slowing down, Job Analytics is where you look up which job causes it.
 
-It lives on the home page of the [JobRunr Pro dashboard]({{< ref "documentation/dashboard/pro/advanced-dashboard" >}}). You pick a time period, here the last 7 days, and get six numbers. Each of them comes with a small sparkline and a comparison with the previous period:
+It lives on the home page of the [JobRunr Pro dashboard]({{< ref "documentation/dashboard" >}}). You pick a time period, here the last 7 days, and get six numbers. Each of them comes with a small sparkline and a comparison with the previous period:
 
 ![](/blog/jobrunr-v9-job-analytics-kpis.webp "The top of Job Analytics for the last 7 days: 83,442 jobs, a success ratio of 95.33% and 3.7K failed jobs.")
 

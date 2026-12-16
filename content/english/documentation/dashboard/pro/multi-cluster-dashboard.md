@@ -17,7 +17,7 @@ When running multiple JobRunr clusters (i.e. different applications running on s
 
 {{< demo-callout step="4" label="Dashboard First Look" >}}
 
-The Multi-Cluster Dashboard provides a unified view of multiple JobRunr Pro clusters (i.e., independent schedulers). We designed it to be as easy to use as possible. In fact, from a user perspective, it has the same feel and set of features as the regular [JobRunr Pro Dashboard]({{< ref "documentation/dashboard/pro/advanced-dashboard" >}}), with a few additional markers to quickly distinguish between clusters.
+The Multi-Cluster Dashboard provides a unified view of multiple JobRunr Pro clusters (i.e., independent schedulers). We designed it to be as easy to use as possible. In fact, from a user perspective, it has the same feel and set of features as the regular [JobRunr Pro Dashboard]({{< ref "documentation/dashboard" >}}), with a few additional markers to quickly distinguish between clusters.
 
 <!-- Monitoring multiple instances can get tiresome when running a lot of different JobRunr clusters, all running their own jobs, for instance when deploying multiple single-tenant SaaS applications. With the _Multi Dashboard_, your one-stop job shop, you can **monitor the health of all clusters at once** within one dashboard server. -->
 
@@ -25,7 +25,7 @@ The Multi-Cluster Dashboard provides a unified view of multiple JobRunr Pro clus
 
 ## Architectural overview
 
-The _Multi Dashboard_ connects to all other clusters, either via a running `JobRunrDashboardWebServer`, or directly via a `StorageProvider`. It then collects the results and presents them to the user using the same UI and feature set as the regular [JobRunr Pro Dashboard]({{< ref "documentation/dashboard/pro/advanced-dashboard" >}}).
+The _Multi Dashboard_ connects to all other clusters, either via a running `JobRunrDashboardWebServer`, or directly via a `StorageProvider`. It then collects the results and presents them to the user using the same UI and feature set as the regular [JobRunr Pro Dashboard]({{< ref "documentation/dashboard" >}}).
 
 Below is a schematic overview of how this works:
 
@@ -152,7 +152,7 @@ By default the dashboard provides an integrated view of data from all the cluste
 
 ![](/documentation/multi-cluster-dashboard.gif "Usage of the Multi-Cluster Dashboard.")
 
-You can perform any action you're used to issuing from the [JobRunr Pro Dashboard](/en/documentation/dashboard/pro/advanced-dashboard): triggering recurring jobs, requeueing jobs, stop servers, etc. On the overview page, a new card also displays the current number of clusters discovered, and how many of them are currently online.
+You can perform any action you're used to issuing from the [JobRunr Pro Dashboard](/en/documentation/dashboard): triggering recurring jobs, requeueing jobs, stop servers, etc. On the overview page, a new card also displays the current number of clusters discovered, and how many of them are currently online.
 
 ### Filter out clusters
 

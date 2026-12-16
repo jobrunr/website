@@ -220,7 +220,7 @@ JobRunr [automatically retries failed jobs]({{<ref "documentation/executor/deali
 
 ### Observability
 
-Observability is critical for identifying issues in job execution. JobRunr provides a [Web UI]({{<ref "documentation/dashboard">}}) and [Micrometer](https://micrometer.io/) metrics to give you instant insights on how your jobs are doing. [JobRunr Pro](https://www.jobrunr.io/en/pro/) provides an enhanced [Dashboard]({{<ref "documentation/dashboard/pro/advanced-dashboard">}}) and integrates with tools like [Jaeger](https://www.jaegertracing.io/), [HoneyComb](https://www.honeycomb.io) or [New Relic](https://newrelic.com), providing developers with real-time insights into metrics such as failure rates, job durations, and retry counts. These insights are especially useful for non-idempotent jobs, helping to proactively address issues.
+Observability is critical for identifying issues in job execution. JobRunr provides a [Web UI]({{<ref "documentation/dashboard">}}) and [Micrometer](https://micrometer.io/) metrics to give you instant insights on how your jobs are doing. [JobRunr Pro](https://www.jobrunr.io/en/pro/) provides an enhanced [Dashboard]({{<ref "documentation/dashboard">}}) and integrates with tools like [Jaeger](https://www.jaegertracing.io/), [HoneyComb](https://www.honeycomb.io) or [New Relic](https://newrelic.com), providing developers with real-time insights into metrics such as failure rates, job durations, and retry counts. These insights are especially useful for non-idempotent jobs, helping to proactively address issues.
 
 ### Job Timeouts
 

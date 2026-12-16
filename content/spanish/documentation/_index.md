@@ -218,4 +218,4 @@ El `JobRunrDashboardWebServer` es una interfaz web integrada, disponible por def
 > Por defecto, el dashboard está desactivado. Tienes que activarlo explícitamente.
 
 > [!PRO]
-> ¿Necesitas búsqueda avanzada, autenticación, un context path personalizado o integrarlo en el servidor de tu framework? Consulta [JobRunr Pro Dashboard]({{< ref path="documentation/dashboard/pro/advanced-dashboard" lang="en" >}}).
+> ¿Necesitas búsqueda avanzada, autenticación, un context path personalizado o integrarlo en el servidor de tu framework? Consulta [JobRunr Pro Dashboard]({{< ref path="documentation/dashboard" lang="en" >}}).
