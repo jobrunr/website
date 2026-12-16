@@ -8,13 +8,6 @@ image: /blog/bytechef-jobrunr-postgres-automation.webp
 date: 2026-12-12T10:00:00+01:00
 author: "Nicholas D'hondt"
 slug: "self-hosted-workflow-automation-java-bytechef-jobrunr"
-# Unlisted: reachable via direct link only, hidden from blog overview, RSS, search, and sitemap until public launch.
-noindex: true
-sitemap:
-  disable: true
-build:
-  list: never
-  render: always
 tags:
   - blog
   - bytechef
