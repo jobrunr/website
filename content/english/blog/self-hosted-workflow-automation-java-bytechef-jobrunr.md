@@ -46,7 +46,7 @@ Every extra moving piece in a self-hosted stack is another service to monitor, b
 
 ## Quartz vs JobRunr under load
 
-Before ByteChef merged the provider, we ran the same workflows on both schedulers on AWS: ByteChef on a `c7g.4xlarge`, PostgreSQL 16 on a `c7g.2xlarge`, and a fresh database for every run. Every workflow was scheduled for every minute, and we measured how long after that minute ByteChef recorded each trigger.
+We ran the same workflows on both schedulers on AWS: ByteChef on a `c7g.4xlarge`, PostgreSQL 16 on a `c7g.2xlarge`, and a fresh database for every run. Every workflow was scheduled for every minute, and we measured how long after that minute ByteChef recorded each trigger.
 
 <figure>
 {{< svg "assets/blog/bytechef-quartz-vs-jobrunr-lateness.svg" >}}
@@ -54,10 +54,6 @@ Before ByteChef merged the provider, we ran the same workflows on both scheduler
 </figure>
 
 With 2,000 workflows due every minute, the median start was 10.2 seconds late on Quartz and 3.4 seconds late on JobRunr with a 5-second poll interval. At 5,000 workflows it was 26.3 against 10.9 seconds. JobRunr was also ahead with its default 15-second poll.
-
-Quartz has its own wins. With only three everyday workflows running, its median delay was about 15 milliseconds, while JobRunr took 4 to 5 seconds because it waits for its next poll. Enabling 10,000 schedules in bulk was also faster on Quartz: about 1 minute against 2 minutes and 40 seconds. If you run a handful of schedules that must start on the exact second, Quartz is the better fit.
-
-These volumes are a stress test, far above the 100 recurring jobs we recommend as a maximum for JobRunr OSS.
 
 ## Watch the walkthrough: setting up and debugging ByteChef with JobRunr
 
