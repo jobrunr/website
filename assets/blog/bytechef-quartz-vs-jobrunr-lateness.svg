@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="600" viewBox="0 0 860 600" style="max-width:100%;height:auto;" role="img" aria-label="Bar chart of schedule lateness. 2,000 workflows, median: Quartz 10.2 s, JobRunr 15 s poll 6.2 s, JobRunr 5 s poll 3.4 s; worst case: 20.5, 13.4 and 9.8 s. 5,000 workflows, median: 26.3, 18.4 and 10.9 s; worst case: 54.8, 39.5 and 29.5 s.">
+<rect x="1" y="1" width="858" height="598" rx="16" fill="#FFFFFF" stroke="#E4E7EC" stroke-width="1.5"/>
+<text x="32" y="44" text-anchor="start" font-family='Satoshi, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="21" font-weight="800" fill="#1D1D1D">How late do workflows start when they are all due at once?</text>
+<text x="32" y="69" text-anchor="start" font-family='Satoshi, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="15" font-weight="500" fill="#667085">Seconds after the scheduled minute. Shorter is better.</text>
+<rect x="32" y="90" width="14" height="14" rx="4" fill="#98A2B3"/>
+<text x="54" y="102.5" text-anchor="start" font-family='Satoshi, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="15" font-weight="600" fill="#344054">Quartz</text>
+<rect x="125.6" y="90" width="14" height="14" rx="4" fill="#744CBF"/>
+<text x="147.6" y="102.5" text-anchor="start" font-family='Satoshi, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="15" font-weight="600" fill="#344054">JobRunr, 15 s poll (default)</text>
+<rect x="362.4" y="90" width="14" height="14" rx="4" fill="#12B886"/>
+<text x="384.4" y="102.5" text-anchor="start" font-family='Satoshi, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="15" font-weight="600" fill="#344054">JobRunr, 5 s poll</text>
+<line x1="180" y1="128" x2="180" y2="550" stroke="#D0D5DD" stroke-width="1.5"/>
+<text x="180" y="574" text-anchor="middle" font-family='Satoshi, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="14" font-weight="500" fill="#667085">0 s</text>
+<line x1="280" y1="128" x2="280" y2="550" stroke="#EAECF0" stroke-width="1.5"/>
+<text x="280" y="574" text-anchor="middle" font-family='Satoshi, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="14" font-weight="500" fill="#667085">10 s</text>
+<line x1="380" y1="128" x2="380" y2="550" stroke="#EAECF0" stroke-width="1.5"/>
+<text x="380" y="574" text-anchor="middle" font-family='Satoshi, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="14" font-weight="500" fill="#667085">20 s</text>
+<line x1="480" y1="128" x2="480" y2="550" stroke="#EAECF0" stroke-width="1.5"/>
+<text x="480" y="574" text-anchor="middle" font-family='Satoshi, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="14" font-weight="500" fill="#667085">30 s</text>
+<line x1="580" y1="128" x2="580" y2="550" stroke="#EAECF0" stroke-width="1.5"/>
+<text x="580" y="574" text-anchor="middle" font-family='Satoshi, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="14" font-weight="500" fill="#667085">40 s</text>
+<line x1="680" y1="128" x2="680" y2="550" stroke="#EAECF0" stroke-width="1.5"/>
+<text x="680" y="574" text-anchor="middle" font-family='Satoshi, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="14" font-weight="500" fill="#667085">50 s</text>
+<line x1="780" y1="128" x2="780" y2="550" stroke="#EAECF0" stroke-width="1.5"/>
+<text x="780" y="574" text-anchor="middle" font-family='Satoshi, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="14" font-weight="500" fill="#667085">60 s</text>
+<text x="32" y="176" text-anchor="start" font-family='Satoshi, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="15.5" font-weight="700" fill="#1D1D1D">2,000 workflows</text>
+<text x="32" y="196" text-anchor="start" font-family='Satoshi, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="14.5" font-weight="500" fill="#667085">Median</text>
+<path d="M 180 140 h 97.0 a 5 5 0 0 1 5 5 v 14 a 5 5 0 0 1 -5 5 h -97.0 z" fill="#98A2B3"/>
+<text x="291.0" y="157.5" text-anchor="start" font-family='Satoshi, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="15" font-weight="700" fill="#475467" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">10.2 s</text>
+<path d="M 180 168 h 57.3 a 5 5 0 0 1 5 5 v 14 a 5 5 0 0 1 -5 5 h -57.3 z" fill="#744CBF"/>
+<text x="251.3" y="185.5" text-anchor="start" font-family='Satoshi, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="15" font-weight="700" fill="#744CBF" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">6.2 s</text>
+<path d="M 180 196 h 28.9 a 5 5 0 0 1 5 5 v 14 a 5 5 0 0 1 -5 5 h -28.9 z" fill="#12B886"/>
+<text x="222.9" y="213.5" text-anchor="start" font-family='Satoshi, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="15" font-weight="700" fill="#0B7A55" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">3.4 s</text>
+<text x="32" y="279" text-anchor="start" font-family='Satoshi, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="15.5" font-weight="700" fill="#1D1D1D">2,000 workflows</text>
+<text x="32" y="299" text-anchor="start" font-family='Satoshi, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="14.5" font-weight="500" fill="#667085">Worst case</text>
+<path d="M 180 243 h 199.7 a 5 5 0 0 1 5 5 v 14 a 5 5 0 0 1 -5 5 h -199.7 z" fill="#98A2B3"/>
+<text x="393.7" y="260.5" text-anchor="start" font-family='Satoshi, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="15" font-weight="700" fill="#475467" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">20.5 s</text>
+<path d="M 180 271 h 128.8 a 5 5 0 0 1 5 5 v 14 a 5 5 0 0 1 -5 5 h -128.8 z" fill="#744CBF"/>
+<text x="322.8" y="288.5" text-anchor="start" font-family='Satoshi, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="15" font-weight="700" fill="#744CBF" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">13.4 s</text>
+<path d="M 180 299 h 92.6 a 5 5 0 0 1 5 5 v 14 a 5 5 0 0 1 -5 5 h -92.6 z" fill="#12B886"/>
+<text x="286.6" y="316.5" text-anchor="start" font-family='Satoshi, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="15" font-weight="700" fill="#0B7A55" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">9.8 s</text>
+<text x="32" y="382" text-anchor="start" font-family='Satoshi, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="15.5" font-weight="700" fill="#1D1D1D">5,000 workflows</text>
+<text x="32" y="402" text-anchor="start" font-family='Satoshi, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="14.5" font-weight="500" fill="#667085">Median</text>
+<path d="M 180 346 h 258.3 a 5 5 0 0 1 5 5 v 14 a 5 5 0 0 1 -5 5 h -258.3 z" fill="#98A2B3"/>
+<text x="452.3" y="363.5" text-anchor="start" font-family='Satoshi, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="15" font-weight="700" fill="#475467" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">26.3 s</text>
+<path d="M 180 374 h 179.2 a 5 5 0 0 1 5 5 v 14 a 5 5 0 0 1 -5 5 h -179.2 z" fill="#744CBF"/>
+<text x="373.2" y="391.5" text-anchor="start" font-family='Satoshi, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="15" font-weight="700" fill="#744CBF" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">18.4 s</text>
+<path d="M 180 402 h 103.6 a 5 5 0 0 1 5 5 v 14 a 5 5 0 0 1 -5 5 h -103.6 z" fill="#12B886"/>
+<text x="297.6" y="419.5" text-anchor="start" font-family='Satoshi, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="15" font-weight="700" fill="#0B7A55" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">10.9 s</text>
+<text x="32" y="485" text-anchor="start" font-family='Satoshi, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="15.5" font-weight="700" fill="#1D1D1D">5,000 workflows</text>
+<text x="32" y="505" text-anchor="start" font-family='Satoshi, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="14.5" font-weight="500" fill="#667085">Worst case</text>
+<path d="M 180 449 h 543.0 a 5 5 0 0 1 5 5 v 14 a 5 5 0 0 1 -5 5 h -543.0 z" fill="#98A2B3"/>
+<text x="737.0" y="466.5" text-anchor="start" font-family='Satoshi, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="15" font-weight="700" fill="#475467" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">54.8 s</text>
+<path d="M 180 477 h 389.9 a 5 5 0 0 1 5 5 v 14 a 5 5 0 0 1 -5 5 h -389.9 z" fill="#744CBF"/>
+<text x="583.9" y="494.5" text-anchor="start" font-family='Satoshi, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="15" font-weight="700" fill="#744CBF" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">39.5 s</text>
+<path d="M 180 505 h 290.1 a 5 5 0 0 1 5 5 v 14 a 5 5 0 0 1 -5 5 h -290.1 z" fill="#12B886"/>
+<text x="484.1" y="522.5" text-anchor="start" font-family='Satoshi, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' font-size="15" font-weight="700" fill="#0B7A55" stroke="#FFFFFF" stroke-width="5" paint-order="stroke">29.5 s</text>
+</svg>
