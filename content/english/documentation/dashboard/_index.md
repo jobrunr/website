@@ -17,12 +17,7 @@ JobRunr includes a built-in dashboard that gives helpful insights into your back
 
 ## Configuration
 
-The dashboard is disabled by default. Enable it on the instances that should serve it. 
-
-> [!TIP]
-> We recommend only having the dashboard enabled on a single server per cluster, this ensures that our heaviest query does not get run on multiple servers at the same time. There is no benefit to having multiple dashboards enabled within the same cluster as they will display the same information.
-
-Once enabled, it is available on the following URL: [http://localhost:8000](http://localhost:8000). Of course, the port is configurable:
+The dashboard is disabled by default. Enable it on the instances that should serve it. Once enabled, it is available on the following URL: [http://localhost:8000](http://localhost:8000). Of course, the port is configurable:
 
 {{< codetabs category="framework" >}}
 {{< codetab label="Fluent API" >}}
@@ -76,14 +71,16 @@ jobScheduler.create(aJob()
     .withJobLambda(() -> emailService.sendEmail(tenant, from, to, subject, body)))
 ```
 
-With either approach, you will be able to see the job's name and labels on the dashboard. If you don't configure a name, JobRunr derives one from your job's signature.
+With either approach, you will be able to see the job's name and labels on the dashboard. If you don't configure a name, JobRunr derives one from your job's signature. In the example below, we have created a job with a name of `process-payment` and 3 labels that include UUIDs.
 
 ![](/documentation/dashboard/job-with-name-and-label.webp "A job configured with a name and 3 labels")
 
 ## Dashboard pages
 
 ### Overview
-The overview page gives you an overall look at your server performance and job processing. The page is aimed at giving you a snapshot look of what is actually happening to your servers, are they running out of memory, cpu constrained, etc... But it also shows you what your servers processing throughput is like, if your jobs are taking too long you will see that new jobs get started less often.
+The overview page gives you an overall look at your server performance and job processing. The page is aimed at giving you a snapshot look of what is actually happening to your servers, are they running out of memory, cpu constrained, etc... But it also shows you what your servers processing throughput is like, if your jobs are taking too long you will see that new jobs get started less often. 
+
+In the example below, we have a single server with relatively low memory and cpu usage with jobs being processed at a regular interval.
 
 ![](/documentation/dashboard/overview.webp "The main dashboard overview page")
 
@@ -92,12 +89,14 @@ The JobRunr Pro dashboard improves this page with Job Analytics, so you also get
 
 You can select a signature from the table at the bottom of the page to get more details about what happened with that specific signature as well.
 
-The time range is fully adjustable, so you can focus on the period that matters to you, be it yesterday or 2 weeks ago.
+The time range is fully adjustable, so you can focus on the period that matters to you, be it yesterday or 2 weeks ago. This helps you not only see how many failures there are over time but also see the low job quantity periods of time, such as during the weekend in our example below.
 
 ![](/guides/migration/v9/new-dashboard.png "Dashboard page featuring server and job type analytics")
 
 ### Jobs
 The jobs page lets you see what is happening with each job. It lists your jobs by state, and below you can see the enqueued page with all of your enqueued jobs. There are tabs on the side to help you navigate to the various states.
+
+For example, you can look at all jobs that are currently enqueued, and decide if you need to increase the amount of servers if the queue gets too long.
 
 ![](/documentation/dashboard/jobs-overview.webp "An overview of all enqueued jobs")
 
@@ -136,12 +135,10 @@ For example, you could select all jobs where the signature is `org.jobrunr.TestS
 #### View your batches {.pro}
 Thanks to the search function you can also filter to see only batch jobs, and within each batch job you can easily view the progress of the child jobs. Thanks to this you can also easily see the progress of all the child jobs within a given batch.
 
-![](/documentation/jobrunr-pro-batches.webp "Jobs overview with batch jobs only filter applied")
-
-![](/documentation/jobrunr-pro-batch-details.webp "An overview of the batch child progress")
+{{< video src="/documentation/batch-jobs.mp4" autoplay="true" width="100%" muted="true" loop="true" controls="true" >}}
 
 #### Save time thanks to some usability improvements {.pro}
-The JobRunr Pro dashboard also includes some usability improvements that save you a lot of time. Just requeue all your failed jobs with one click.
+The JobRunr Pro dashboard also includes some usability improvements that save you a lot of time. Just requeue or delete all your failed jobs with one click. If you have any filters applied those apply when you select all jobs on other pages too.
 
 ![](/documentation/jobrunr-pro-failed-requeue.webp "Thanks to some usability features, you can quickly requeue or delete all jobs.")
 
@@ -168,10 +165,12 @@ Until the job completes, you will see a dashed line going to the end of the bar 
 ![](/guides/migration/v9/timeline-visualization.png "An example of what a job that leverages durable executions with two retries looks like")
 
 Once the job has succeeded you will see the final outcome. The Gantt view also lets you mouse over the different steps and view their outcome, for example to view the exception on a failure, or how long a processing stage actually took.
-![](/documentation/dashboard/single-job-gantt.webp "The gantt overview of a succeeded job that had some failures")
 
 ### Recurring jobs
-The recurring jobs page lists all of your recurring jobs with their schedules. It allows you to manually trigger recurring jobs and to delete them. If you want to pause recurring jobs, take a look at the [recurring-jobs page]({{<ref "documentation/scheduler/recurring-jobs#pause-and-resume-recurring-jobs">}}).
+The recurring jobs page lists all of your recurring jobs with their schedules. It allows you to manually trigger recurring jobs and to delete them. 
+
+> [!PRO]
+> JobRunr Pro allows you to pause recurring jobs directly from the dashboard. This lets you have more fine-grained control about when your jobs runs without deleting the recurring jobs. For more information see the [recurring-jobs page]({{<ref "documentation/scheduler/recurring-jobs#pause-and-resume-recurring-jobs">}}).
 
 ![](/documentation/dashboard/recurring-jobs.webp "An overview of your recurring jobs")
 
@@ -179,9 +178,15 @@ The recurring jobs page lists all of your recurring jobs with their schedules. I
 The servers page shows all the background job servers connected to your cluster. You can view important information about each server here, for example memory usage. You can also view when the last servers heartbeat was, cpu usage and in JobRunr Pro, how many jobs it has processed.
 
 > [!PRO]
-> JobRunr Pro also lets you configure server tags to decide which jobs can process on which server. For example if you want all CPU heavy jobs to process on one server, you can configure this using [server tags]({{<ref "/documentation/executor/pro/server-tags/">}}).
+> JobRunr Pro also lets you configure server tags to decide which jobs can process on which server. For example if you want all CPU heavy jobs to process on one server, you can configure this using [server tags]({{<ref "/documentation/executor/pro/server-tags/">}}).<br>
+> JobRunr Pro also gives you the ability to pause all processing on a server from the dashboard, letting you temporarily stop a server from executing jobs if you see lots of failures associated with that server for example.
 
 ![](/documentation/dashboard/servers.webp "An overview of your servers")
+
+### Dynamic queues {.pro}
+The dynamic queues page allows you to view all the configured queues that are currently in use, and view how many jobs are in each state within that queue. From this page you can monitor queue performance and notice if more jobs are failing from one queue than another for example.
+
+![](/documentation/dashboard/dynamic-queues.webp "An overview of your queues")
 
 ### Rate limiters {.pro}
 The rate limiters page gives you an overview of your configured rate limiters and their type. The page also gives you the option to delete any rate limiters that you no longer want to apply. This page also enables you to view how many jobs have passed through the rate limiter and various other analytics.

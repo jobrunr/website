@@ -128,7 +128,7 @@ While Priority Queues help organize jobs by importance, scenarios like multi‑t
 Instead of relying solely on static priority, Dynamic Queues work using Job Labels and configurable load‑balancing policies. Find out more on dynamic‑queue configuration and usage in the [JobRunr documentation](/en/documentation/executor/pro/dynamic-queues/) .
 
 <figure>
-    {{< img src="/documentation/dynamic-queues.png" style="max-height:500px" >}}
+    {{< img src="/documentation/dynamic-queues.webp" style="max-height:500px" >}}
     <figcaption>In your dashboard, you can see an overview of all your different dynamic queues
 </figcaption>
 </figure>

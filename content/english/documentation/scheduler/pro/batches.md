@@ -222,16 +222,4 @@ batchJobManager.resumeBatchJob("batchJobId");
 
 ## Dashboard
 
-Thanks to the Pro dashboard’s advanced search, you can easily filter batch jobs from other job types. The video below demonstrates how to search for batch jobs and view the details of their child jobs.
-
-### Filter batch jobs and track their progress
-
-{{< video src="/documentation/batch-jobs.mp4" autoplay="true" width="100%" muted="true" loop="true" controls="true" >}}
-
-### Screenshots
-
-![](/documentation/jobrunr-pro-batches.webp "The Pro version also gives an overview of all your batches")
-
-![](/documentation/jobrunr-pro-batch-details.webp "Follow up on your batch jobs thanks to the enhanced job details of a batch job")
-
-![](/documentation/jobrunr-pro-batch-details-processing.webp "The processing tab within a batch job shows which child jobs are being processed")
+Thanks to the Pro dashboard’s advanced dashboard, we let you easily inspect your batch jobs. See this in action on the [dashboard page]({{<ref "/documentation/dashboard/#view-your-batches">}}).
