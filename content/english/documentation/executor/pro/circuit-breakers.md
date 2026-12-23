@@ -16,7 +16,7 @@ aliases: ["/documentation/pro/circuit-breakers"]
 A circuit breaker enables you to stop hammering an external API or other service when a certain number of exceptions occur consecutively, in a configured time period or in a number of executions. We also allow you to automatically stop any jobs labeled with that circuit breaker from being processed. Alongside that, we allow you to configure a stop period where no jobs will be processed for that breaker before gradual recovery begins.
 
 > [!IMPORTANT]
-> Circuit breakers will only stop jobs that are still `ENQUEUED` when they attempt to move to `PROCESSING`. If a job is already in processing it will finish executing before it gets moved to `AWAITING`. <br><br>
+> Circuit breakers will only stop jobs that are still `ENQUEUED` when they attempt to move to `PROCESSING`. If a job is already in processing it will finish executing and only get circuit broken if it fails. <br><br>
 > This also means that you may not see jobs immediately move to `AWAITING` when a circuit breaker opens. We rely on workers attempting to start processing a job before moving it to awaiting.
 
 On this page, you will learn how to:
