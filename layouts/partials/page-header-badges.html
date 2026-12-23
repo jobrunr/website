@@ -1,0 +1,13 @@
+{{- /*
+  On-page header badges for a documentation page, plus the Pagefind tier tag.
+  Renders every badge from the page's `plan` (single key or list) and emits
+  `tag:JobRunr Pro` for Pro/Enterprise pages, else `tag:JobRunr`.
+*/ -}}
+{{- $keys := partial "plan-keys.html" .Params.plan -}}
+{{- $isPro := or (in $keys "pro") (in $keys "pro-enterprise") -}}
+{{- if not $isPro -}}
+<template data-pagefind-filter="tag:JobRunr"></template>
+{{- end -}}
+{{- with partial "page-badges.html" (dict "page" . "isProSection" false) -}}
+<div class="page-badges"{{ if $isPro }} data-pagefind-filter="tag:JobRunr Pro"{{ end }}>{{ range . }}{{ partial "heading-badge.html" . }}{{ end }}</div>
+{{- end -}}

@@ -12,8 +12,8 @@
     {{- /* placeholder for a skipped level, or a heading above Start: render its children at this level */ -}}
     {{- partial "documentation/toc-list.html" (merge $ctx (dict "Headings" .Headings)) -}}
   {{- else if le .Level $ctx.End -}}
-    {{- /* headingBadges is filled by the heading render hook for {.pro} / {.pro-enterprise} headings */ -}}
-    <li><a href="#{{ .ID }}">{{ .Title | safeHTML }}{{ with index (page.Store.Get "headingBadges" | default dict) .ID }} {{ partial "tier-badge-sm.html" (dict "Plan" .) }}{{ end }}</a>
+    {{- /* headingBadges is filled by the heading render hook for badged headings (see data/badges.yaml) */ -}}
+    <li><a href="#{{ .ID }}">{{ .Title | safeHTML }}{{ with index (page.Store.Get "headingBadges" | default dict) .ID }}{{ range . }} {{ partial "tier-badge-sm.html" . }}{{ end }}{{ end }}</a>
     {{- if and .Headings (not (in $ctx.Collapse .ID)) -}}
       {{- with partial "documentation/toc-list.html" (merge $ctx (dict "Headings" .Headings)) -}}<ol>{{ . }}</ol>{{- end -}}
     {{- end -}}

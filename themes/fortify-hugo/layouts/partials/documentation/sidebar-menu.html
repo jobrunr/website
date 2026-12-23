@@ -60,7 +60,7 @@
                   <li class="nav-item mb-0.5">
                     {{ $entry := partial "documentation/sidebar-entry.html" . }}<a href="{{ $entry.url }}" class="flex items-center gap-1.5 rounded px-2 py-1 text-sm transition-colors{{ if $childActive }} bg-primary text-white hover:bg-primary hover:text-white{{ else }} text-text hover:bg-body hover:text-primary{{ end }}">
                       {{ $entry.name }}
-                      {{ with .Page }}{{ if or (eq .Params.plan "enterprise") (and (eq .Params.plan "pro") (not $isProSection)) }}{{ partial "tier-badge-sm.html" (dict "Plan" .Params.plan "Class" (cond $childActive "opacity-60" "")) }}{{ end }}{{ end }}
+                      {{ with .Page }}{{ range partial "page-badges.html" (dict "page" . "isProSection" $isProSection) }}{{ partial "tier-badge-sm.html" (merge . (dict "ExtraClass" (cond $childActive "opacity-60" ""))) }}{{ end }}{{ end }}
                     </a>
 
                     {{/* Show grandchildren (3rd level) if any */}}
@@ -72,7 +72,7 @@
                           <li class="mb-0.5">
                             {{ $entry := partial "documentation/sidebar-entry.html" . }}<a href="{{ $entry.url }}" class="flex items-center gap-1.5 block rounded px-2 py-1 text-xs transition-colors{{ if $grandChildActive }} bg-primary text-white hover:bg-primary hover:text-white{{ else }} text-text hover:bg-body hover:text-primary{{ end }}">
                               {{ $entry.name }}
-                              {{ with .Page }}{{ if or (eq .Params.plan "enterprise") (and (eq .Params.plan "pro") (not $isProSection)) }}{{ partial "tier-badge-sm.html" (dict "Plan" .Params.plan "Class" (cond $grandChildActive "opacity-60" "")) }}{{ end }}{{ end }}
+                              {{ with .Page }}{{ range partial "page-badges.html" (dict "page" . "isProSection" $isProSection) }}{{ partial "tier-badge-sm.html" (merge . (dict "ExtraClass" (cond $grandChildActive "opacity-60" ""))) }}{{ end }}{{ end }}
                             </a>
                           </li>
                         {{ end }}

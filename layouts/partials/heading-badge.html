@@ -1,2 +1,2 @@
-{{- /* Pro badge for headings marked {.pro} or {.pro-enterprise}. Context: the plan ("professional" or "enterprise"). */ -}}
-<span class="badge {{ . }}">JobRunr Pro{{ if eq . "enterprise" }} Enterprise{{ end }}</span>
+{{- /* Full badge for a heading. Context: a descriptor dict from data/badges.yaml. */ -}}
+<span class="badge{{ with .class }} {{ . }}{{ end }}"{{ with partial "badge-style.html" . }} style="{{ . | safeCSS }}"{{ end }}>{{ .label }}</span>

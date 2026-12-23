@@ -1,0 +1,8 @@
+{{- /*
+  Map a legacy or alias badge key to its canonical key in data/badges.yaml.
+  Context: a string key (e.g. "enterprise", "professional", "pro").
+  Returns the canonical key, unchanged when it is not an alias.
+*/ -}}
+{{- $key := . | default "" -}}
+{{- $aliases := dict "enterprise" "pro-enterprise" "professional" "pro" -}}
+{{- return (index $aliases $key | default $key) -}}

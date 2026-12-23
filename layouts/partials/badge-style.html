@@ -1,0 +1,14 @@
+{{- /*
+  Inline background style for a badge descriptor. `color` may be a CSS color
+  string (solid) or a two-item list (gradient). Context: descriptor dict.
+  Returns the style string, or "" when no color is set (falls back to CSS).
+*/ -}}
+{{- $style := "" -}}
+{{- with .color -}}
+  {{- if reflect.IsSlice . -}}
+    {{- $style = printf "background: linear-gradient(135deg, %s 0%%, %s 100%%)" (index . 0) (index . 1) -}}
+  {{- else -}}
+    {{- $style = printf "background: %s" . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $style -}}

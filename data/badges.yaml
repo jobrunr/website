@@ -1,0 +1,28 @@
+# Heading badges. The key is the Markdown heading attribute class, e.g.
+# `### Something {.wip}`. Combine badges in one attribute block: `{.pro .wip}`.
+#   label - full badge text shown on the heading
+#   short - compact text shown in the sidebar / table of contents
+#   title - tooltip / accessible label for the compact badge
+#   class - optional extra CSS class
+#   color - optional background: a CSS color string, or a two-item list for a gradient
+# Used by layouts/partials/badge-descriptor.html (headings, page headers, the `badge`
+# shortcode), layouts/partials/page-badges.html (page `plan` front matter) and the
+# sidebar/TOC. Legacy keys and aliases are mapped in layouts/partials/badge-key.html.
+pro:
+  label: JobRunr Pro
+  short: Pro
+  class: professional
+  title: Available in JobRunr Pro
+  color: ["#337ab7", "#2868a0"]
+pro-enterprise:
+  label: JobRunr Pro Enterprise
+  short: Pro
+  class: enterprise
+  title: Available in JobRunr Pro Enterprise
+  color: ["#f0ad4e", "#d99a3f"]
+wip:
+  label: Coming soon
+  short: Soon
+  class: wip
+  title: Coming soon
+  color: ["#64748b", "#475569"]

@@ -1,5 +1,6 @@
-{{- if and site.Params.enableTrialButton (in (slice "pro" "enterprise") .Params.plan) -}}
-{{- $enterprise := eq .Params.plan "enterprise" -}}
+{{- $keys := partial "plan-keys.html" .Params.plan -}}
+{{- if and site.Params.enableTrialButton (or (in $keys "pro") (in $keys "pro-enterprise")) -}}
+{{- $enterprise := in $keys "pro-enterprise" -}}
 <aside class="not-prose bg-dark px-8 py-10 xl:px-12 rounded-[32px] text-center mt-12 mb-4">
   <p class="text-light text-2xl font-medium mb-3">{{ T (cond $enterprise "docs_trial_cta_title_enterprise" "docs_trial_cta_title") }}</p>
   <p class="text-light mb-6 max-w-xl mx-auto">{{ T "docs_trial_cta_text" }}</p>

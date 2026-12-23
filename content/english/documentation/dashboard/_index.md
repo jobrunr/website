@@ -193,7 +193,7 @@ The rate limiters page gives you an overview of your configured rate limiters an
 
 ![](/documentation/dashboard/rate-limiters.webp "An overview of your rate limitesr")
 
-### Circuit breakers {.pro}
+### Circuit breakers {.pro .wip}
 The circuit breakers page gives you a look at all your configured circuit breakers and details about those circuit breakers, such as what the trigger condition is. If you have multiple variants for your circuit breaker, here is where you will be able to expand the entries to see the states of all the variants.
 
 ![](/documentation/dashboard/circuit-breakers.webp "An overview of your circuit breakers")

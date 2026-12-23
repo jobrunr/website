@@ -1,5 +1,5 @@
 ---
-plan: "pro"
+plan: ["pro", "wip"]
 title: "Circuit breakers"
 description: "Stop hammering your services when they go down thanks to JobRunr Pro's circuit breakers."
 date: 2026-12-14T00:00:00+01:00

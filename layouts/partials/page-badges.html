@@ -1,0 +1,17 @@
+{{- /*
+  Badge descriptors for a page's `plan` front matter. `plan` may be a single key
+  or a list of keys from data/badges.yaml (aliases included).
+  The Pro badge is suppressed while inside the JobRunr Pro section (every page
+  there is Pro); other badges are always kept.
+  Context: dict with
+    page         - the page
+    isProSection - whether the surrounding section is the JobRunr Pro section
+  Returns a slice of descriptor dicts.
+*/ -}}
+{{- $badges := slice -}}
+{{- range partial "plan-keys.html" .page.Params.plan -}}
+  {{- if not (and (eq . "pro") $.isProSection) -}}
+    {{- with partial "badge-descriptor.html" (dict "key" .) -}}{{- $badges = $badges | append . -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $badges -}}
