@@ -10,7 +10,7 @@ tags:
     - Quarkus
     - Micronaut
 ---
-[OpenID Connect](https://openid.net/developers/how-connect-works/) (OIDC) is an authentication protocol that allows to verify the identity of users and obtain their profile information. JobRunr Pro allows you to use your existing OpenID Provider to secure your [JobRunr Pro Dashboard]({{< ref "documentation/dashboard/pro/advanced-dashboard" >}} "Dashboard documentation") and its underlying `REST API` by using `OpenIdConnectAuthenticationProvider`. This authentication provider is perfect for enterprise grade access control.
+[OpenID Connect](https://openid.net/developers/how-connect-works/) (OIDC) is an authentication protocol that allows to verify the identity of users and obtain their profile information. JobRunr Pro allows you to use your existing OpenID Provider to secure your [JobRunr Pro Dashboard]({{< ref "documentation/dashboard" >}} "Dashboard documentation") and its underlying `REST API` by using `OpenIdConnectAuthenticationProvider`. This authentication provider is perfect for enterprise grade access control.
 
 In this guide, we’ll start by configuring JobRunr to use an OpenID Provider, with [Keycloak](https://www.keycloak.org/) serving as our identity provider. We’ll then map OpenID claims to JobRunr authorization rules, enabling fine-grained, user-specific access control.
 

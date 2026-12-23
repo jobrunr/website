@@ -1,0 +1,8 @@
+{{- /*
+  Resolve a badge descriptor from data/badges.yaml.
+  Context: a canonical key, an alias, or a dict with a `key` field.
+  Returns the descriptor dict, or nil when unknown.
+*/ -}}
+{{- $key := . -}}
+{{- if reflect.IsMap . -}}{{- $key = .key | default "" -}}{{- end -}}
+{{- return (index hugo.Data.badges (partial "badge-key.html" $key)) -}}

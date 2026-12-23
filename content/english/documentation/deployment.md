@@ -221,7 +221,7 @@ Basic auth is relatively weak. Since your dashboard is likely already behind a r
 Do not deploy an insecure dashboard. Keep it internal or start a local instance to check on your production cluster.
 
 > [!PRO]
-> The [JobRunr Pro dashboard]({{< ref "documentation/dashboard/pro/advanced-dashboard" >}}) can be embedded in your framework's own web server on a configurable context path - so it inherits your existing ingress and TLS - and supports SSO/OpenID Connect with role-based access control. See the [authentication guides]({{< ref "guides/authentication" >}}).
+> The [JobRunr Pro dashboard]({{< ref "documentation/dashboard" >}}) can be embedded in your framework's own web server on a configurable context path - so it inherits your existing ingress and TLS - and supports SSO/OpenID Connect with role-based access control. See the [authentication guides]({{< ref "guides/authentication" >}}).
 
 ### Metrics
 

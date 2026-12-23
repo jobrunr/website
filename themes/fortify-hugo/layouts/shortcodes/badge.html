@@ -1,1 +1,4 @@
-<span class="badge{{ with .Get "version" }} {{ . }}{{ end }}"{{ with .Get "title" }} title="{{ . }}"{{ end }}>{{ .Inner }}</span>
+{{- /* Badge with the color from data/badges.yaml. `version` accepts a badge key or a legacy alias ("professional", "enterprise"). */ -}}
+{{- $version := .Get "version" -}}
+{{- $badge := partial "badge-descriptor.html" $version -}}
+<span class="badge{{ with $version }} {{ . }}{{ end }}"{{ with .Get "title" }} title="{{ . }}"{{ end }}{{ with $badge }}{{ with partial "badge-style.html" . }} style="{{ . | safeCSS }}"{{ end }}{{ end }}>{{ .Inner }}</span>

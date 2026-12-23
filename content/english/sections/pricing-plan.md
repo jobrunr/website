@@ -56,7 +56,7 @@ premium_plan:
       url: "documentation/scheduler/recurring-jobs/"
       tip: "Five thousand recurring jobs on one cluster, without the database limits you hit on OSS."
     - item: "Enhanced dashboard"
-      url: "documentation/dashboard/pro/advanced-dashboard/"
+      url: "documentation/dashboard/"
     - item: "Transaction plugin"
       url: "documentation/scheduler/pro/transactions/"
     - item: "Priority queues"

@@ -70,28 +70,45 @@ Pages and headings about JobRunr Pro features get a badge. Blue is Pro, orange i
 
 ##### Pages
 
-Set `plan` in the front matter. The sidebar menu shows a compact `Pro` badge next to the page name (hidden inside the JobRunr Pro section).
+Set `plan` in the front matter to any key from `data/badges.yaml`, or a list to show several. Each badge appears at the top of the page and, in its compact form, in the sidebar menu next to the page name.
 
 ```yaml
-plan: "pro" # or "enterprise"
+plan: "pro"             # or "enterprise" (alias for "pro-enterprise"), or "wip"
 ```
+
+```yaml
+plan: ["pro", "wip"]    # combine labels
+```
+
+The `pro` badge is hidden inside the JobRunr Pro section (every page there is Pro); other badges are always shown. A page also gets the Pro trial call-to-action when its `plan` contains `pro` or `enterprise`.
+
+`data/badges.yaml` keys and the legacy aliases `enterprise` (Pro Enterprise) and `professional` (Pro) are accepted anywhere a badge is referenced: the `plan` front matter, a heading class, and the `version` attribute of the `badge` shortcode. Aliases are resolved in `layouts/partials/badge-key.html`.
 
 ##### Headings
 
-Add the `{.pro}` or `{.pro-enterprise}` attribute at the end of the heading. Don't put the `badge` shortcode in a heading: it leaks a placeholder into the heading anchor and can't be shown in the table of contents.
+Add a badge's class as a heading attribute. Badges are defined in `data/badges.yaml`, keyed by the attribute class. Don't put the `badge` shortcode in a heading: it leaks a placeholder into the heading anchor and can't be shown in the table of contents.
 
 ```markdown
 ### Find the Job Behind a Slowdown With Job Analytics {.pro}
 ### Multi-Cluster Dashboard {.pro-enterprise}
+#### Something We Are Still Building {.wip}
 #### Job Timings {#job-timings .pro}
+### Circuit Breakers {.pro .wip}
 ```
 
-The heading gets the full `JobRunr Pro` badge and its table of contents entry gets the compact `Pro` badge.
+Use a single attribute block to combine badges (`{.pro .wip}`). Separate blocks (`{.pro} {.wip}`) do not work: Markdown only parses the last block, so the first one leaks into the heading text and anchor.
+
+The heading gets the full badge and its table of contents entry gets the compact badge.
+
+To add a badge, add an entry to `data/badges.yaml` (`label` for the heading badge, `short`/`title` for the compact one, `color` for the background) and use `{.your-key}` on a heading. No CSS is needed: `color` is either a CSS color string or a two-item list for a gradient, e.g. `color: "#64748b"` or `color: ["#64748b", "#475569"]`. Badges without a `color` fall back to the default blue in `themes/fortify-hugo/assets/css/extension.css`.
 
 How it works:
-- `layouts/_markup/render-heading.html` renders the heading badge and records the anchor in `page.Store` (`headingBadges`).
+- `layouts/partials/badge-key.html` maps a key or legacy alias to its canonical `data/badges.yaml` key. `layouts/partials/plan-keys.html` normalizes a page's `plan` (single key or list, aliases included, deduped) into canonical keys.
+- `layouts/partials/page-badges.html` resolves those keys to descriptors and applies the Pro-section rule.
+- `layouts/partials/page-header-badges.html` renders the page-top badges and the Pagefind tier tag; used by `documentation/single.html` and `documentation/list.html`.
+- `layouts/_markup/render-heading.html` resolves the class via `layouts/partials/badge-descriptor.html`, renders the heading badge and records the anchor in `page.Store` (`headingBadges`).
 - `themes/fortify-hugo/layouts/partials/documentation/toc-list.html` reads `headingBadges` to badge the matching entries.
-- `layouts/partials/heading-badge.html` is the full badge. `layouts/partials/tier-badge-sm.html` is the compact one, shared by the sidebar and the table of contents.
+- `layouts/partials/heading-badge.html` is the full badge. `layouts/partials/tier-badge-sm.html` is the compact one, shared by the sidebar and the table of contents. `layouts/partials/badge-style.html` turns the descriptor's `color` into the inline background for both. The `badge` shortcode uses the same descriptor, so its color comes from `data/badges.yaml` too.
 
 #### Code tabs
 

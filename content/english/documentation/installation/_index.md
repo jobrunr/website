@@ -353,7 +353,7 @@ implementation 'org.jobrunr:jobrunr-pro-kotlin-support:{{< param "JobRunrVersion
 
 ## Install your JobRunr Pro license key {.pro}
 
-Your license file is active until the end of your current subscription period. You can monitor the license for expiration from the [JobRunr Pro Dashboard]({{< ref "documentation/dashboard/pro/advanced-dashboard" >}}), the health actuator of Spring Boot / Quarkus / Micronaut and the Micrometer metrics. See the [Observability]({{< ref "documentation/observability" >}}) documentation for more info.
+Your license file is active until the end of your current subscription period. You can monitor the license for expiration from the [JobRunr Pro Dashboard]({{< ref "documentation/dashboard" >}}), the health actuator of Spring Boot / Quarkus / Micronaut and the Micrometer metrics. See the [Observability]({{< ref "documentation/observability" >}}) documentation for more info.
 
 The license is saved in the database and you can apply it in any of the following ways:
 

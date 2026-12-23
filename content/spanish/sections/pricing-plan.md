@@ -56,7 +56,7 @@ premium_plan:
       url: "documentation/scheduler/recurring-jobs/"
       tip: "Cinco mil jobs recurrentes en un clúster, sin los límites de base de datos con los que te encuentras en OSS."
     - item: "Dashboard mejorado"
-      url: "documentation/dashboard/pro/advanced-dashboard/"
+      url: "documentation/dashboard/"
     - item: "Plugin de transacciones"
       url: "documentation/scheduler/pro/transactions/"
     - item: "Colas de prioridad"

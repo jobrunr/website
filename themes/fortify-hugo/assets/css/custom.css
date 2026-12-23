@@ -216,8 +216,12 @@ input[name="username"] {
   @apply opacity-100;
 }
 
-:is(h1, h2, h3, h4, h5, h6) > .badge {
-  @apply mt-2 block w-fit;
+:is(h1, h2, h3, h4, h5, h6) > .heading-badges {
+  @apply mt-2 flex flex-wrap items-center gap-2;
+}
+
+:is(h1, h2, h3, h4, h5, h6) > .heading-badges .badge {
+  @apply m-0;
 }
 
 /* ERROR CONTAINER */

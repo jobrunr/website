@@ -1,15 +1,15 @@
 {{- /* Custom heading render hook with permalink support */ -}}
-{{- /* {.pro} / {.pro-enterprise} add a Pro badge; the anchor is stored so the TOC can show it too */ -}}
+{{- /* Any class matching data/badges.yaml (e.g. {.pro}, {.wip}; combine as {.pro .wip}) adds a badge; anchors are stored so the TOC can show them too */ -}}
 {{- $classes := split (.Attributes.class | default "") " " -}}
-{{- $plan := "" -}}
-{{- if in $classes "pro-enterprise" -}}{{- $plan = "enterprise" -}}
-{{- else if in $classes "pro" -}}{{- $plan = "professional" -}}
+{{- $badges := slice -}}
+{{- range $classes -}}
+  {{- with partial "badge-descriptor.html" (dict "key" .) -}}{{- $badges = $badges | append . -}}{{- end -}}
 {{- end -}}
-{{- with $plan -}}{{- $.Page.Store.SetInMap "headingBadges" $.Anchor . -}}{{- end -}}
+{{- with $badges -}}{{- $.Page.Store.SetInMap "headingBadges" $.Anchor . -}}{{- end -}}
 
-<h{{ .Level }} id="{{ .Anchor }}" {{- with .Attributes.class }} class="{{ . }}" {{- end }}>
+<h{{ .Level }} id="{{ .Anchor }}" {{- with .Attributes.class }} class="{{ . }}"{{- end }}>
   <a href="#{{ .Anchor }}" class="heading-anchor">
     {{ .Text }}<i class="fa-solid fa-link"></i>
   </a>
-  {{- with $plan }}{{ partial "heading-badge.html" . }}{{ end }}
+  {{- with $badges }}<span class="heading-badges">{{ range . }}{{ partial "heading-badge.html" . }}{{ end }}</span>{{ end }}
 </h{{ .Level }}>

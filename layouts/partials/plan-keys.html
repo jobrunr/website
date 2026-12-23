@@ -1,0 +1,11 @@
+{{- /*
+  Normalize a page `plan` front matter value to a deduped slice of canonical
+  badge keys. Context: the `plan` value: a string, a list, or nil.
+*/ -}}
+{{- $plans := . | default slice -}}
+{{- if not (reflect.IsSlice $plans) -}}{{- $plans = slice $plans -}}{{- end -}}
+{{- $keys := slice -}}
+{{- range $plans -}}
+  {{- $keys = $keys | append (partial "badge-key.html" .) -}}
+{{- end -}}
+{{- return ($keys | uniq) -}}

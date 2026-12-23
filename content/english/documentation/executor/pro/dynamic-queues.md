@@ -35,7 +35,7 @@ JobRunr supports four different types of load-balancing:
 ## Dashboard
 If you're using this feature, you can also enable an extra Dynamic Queues view in the dashboard. This view gives an immediate overview of the amount of jobs per dynamic queue.
 
-![](/documentation/dynamic-queues.png "An overview of all the different dynamic queues")
+![](/documentation/dynamic-queues.webp "An overview of all the different dynamic queues")
 
 ## Configuration
 ### Round robin dynamic queues
