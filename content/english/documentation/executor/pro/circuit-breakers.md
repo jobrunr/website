@@ -3,7 +3,7 @@ plan: ["pro", "wip"]
 title: "Circuit breakers"
 description: "Stop hammering your services when they go down thanks to JobRunr Pro's circuit breakers."
 date: 2026-12-14T00:00:00+01:00
-lastmod: 2026-12-23T00:00:00+01:00
+lastmod: 2026-12-24T00:00:00+01:00
 layout: "documentation"
 menu:
   sidebar:
@@ -13,17 +13,11 @@ menu:
 aliases: ["/documentation/pro/circuit-breakers"]
 ---
 
-A circuit breaker enables you to stop hammering an external API or other service when a certain number of exceptions occur consecutively, in a configured time period or in a number of executions. We also allow you to automatically stop any jobs labeled with that circuit breaker from being processed. Alongside that, we allow you to configure a stop period where no jobs will be processed for that breaker before gradual recovery begins.
+A circuit breaker enables you to stop hammering an external API or other service when a certain number of exceptions occur consecutively, in a configured time period or in a number of executions. We allow you to automatically stop any jobs labeled with that circuit breaker from being processed. Alongside that, we allow you to configure a stop period where no jobs will be processed for that breaker before gradual recovery begins.
 
 > [!IMPORTANT]
 > Circuit breakers will only stop jobs that are still `ENQUEUED` when they attempt to move to `PROCESSING`. If a job is already in processing it will finish executing and only get circuit broken if it fails. <br><br>
 > This also means that you may not see jobs immediately move to `AWAITING` when a circuit breaker opens. We rely on workers attempting to start processing a job before moving it to awaiting.
-
-On this page, you will learn how to:
-- [Set up a circuit breaker configuration](#setting-up-a-circuit-breaker-configuration)
-- [Configure the different types of circuit breakers](#configure-the-different-types-of-circuit-breakers)
-- [How to use a circuit breaker when creating a job](#how-to-use-a-circuit-breaker-when-creating-a-job)
-- [How circuit breakers recover](#how-circuit-breakers-recover)
 
 ## Setting up a circuit breaker configuration
 In order to set up circuit breakers for your application, you need to provide a `CircuitBreakerConfiguration`; this can be done using either beans or `application.properties`/`application.yml`.
@@ -32,7 +26,12 @@ When you specify a bean, if you want a breaker to apply to all jobs that do not 
 
 When you specify the name of a breaker you can use a traditional name or, as with `web-breaker-.+` below, a regex. This regex will then be matched against the name of the breaker configured for the job. If you do not specify an exception type for a breaker, it will automatically match all exceptions.
 
+> [!IMPORTANT]
+> Due to names supporting regex when you use characters that have meaning in regex within the name, such as `.` you will need to use regex to ensure they get treated as a character literal `\.`. For this reason we recommend using a `-` as the separator character.
+
 The backoff period for a circuit breaker specifies how long it will stay open before recovery begins.
+
+In this example we configure 3 circuit breakers, a circuit breaker with a fixed name that listens for `IOException` and `SocketTimeoutException`, a breaker that uses regex within the name listening to all exceptions, and a default breaker that also listens to all exceptions.
 
  {{< codetabs category="framework" >}}
  {{< codetab label="Fluent API" >}}
@@ -109,6 +108,8 @@ The backoff period for a circuit breaker specifies how long it will stay open be
 
 When you configure circuit breakers using either properties or YAML, there are limitations to regex usage, so you will need to first use a common name to identify the breaker and then override the name by using the `pattern` property to specify the regex to use.
 
+If a pattern is not specified, the identifier name will be used as the name.
+
 {{< codetabs category="config-style" >}}
  {{< codetab label="Properties" >}}
  ```properties
@@ -157,7 +158,7 @@ When you configure circuit breakers using either properties or YAML, there are l
 > For Quarkus, all property names need to be prefixed with `quarkus`.
 
 ## Configure the different types of circuit breakers
-We provide 3 different types of circuit breaker failure policies; you will find a description of each type and how to use them below. You can also create your own custom variant by implementing the `CircuitBreakerFailurePolicy`.
+We provide 3 different types of circuit breaker failure policies; you will find a description of each type and how to use them below.
 
 ### Consecutive failure rate policy
 This circuit breaker policy triggers the circuit breaker after a certain number of consecutive failures. Once it is triggered, it will require the same number of successes in order to close. The maximum amount of consecutive failures is 100.
@@ -303,6 +304,16 @@ aJob()
     .withCircuitBreaker("my-breaker");
 ```
 
+## Compatibility & operation
+Any type of job can be circuit broken. When a recurring job is circuit broken we treat the recurring job as paused and no further instances of that job will be executed. If a rate limited job gets circuit broken, it will be moved to the `AWAITING` state on the rate limiter after the breaker closes.
+
+When a job gets circuit broken there are no retries consumed by the circuit breaker itself. The only consumed retries are due to previous failures.
+
+When you configure a circuit breaker, each variant of that breaker (determined by the regex in the name) can be in one of 3 states, independent of other breakers that match the same configuration. 
+- `CLOSED` meaning normal operation, jobs are not modified by the circuit breaker when it is closed except to release them from `AWAITING`. 
+- `OPEN` meaning a full stop on processing any jobs with that circuit breaker, all affected jobs will move to `AWAITING`. 
+- `HALF_OPEN` meaning that the breaker is in the [process of recovering](#how-circuit-breakers-recover), any jobs that are not the probe jobs will still get stopped.
+
 ## How circuit breakers recover
 Before beginning to recover after opening, circuit breakers initially wait for the configured backoff period. If you configure this to be 5 minutes, for example, after the breaker opens, it will wait 5 minutes before trying to recover.
 
@@ -311,5 +322,7 @@ Once recovery begins, JobRunr releases probe jobs; these are jobs that were circ
 If at any stage a probe job fails, then we move the breaker back to the open state and restart the recovery process.
 
 > [!CAUTION]
-> If you remove a circuit breaker from your configuration while the circuit breaker is `OPEN` or `HALF_OPEN`, you will end up with jobs in the `AWAITING` state that will never move to `ENQUEUED` or `PROCESSING`, and you will have to requeue them in order to get them to execute.
+> If you remove a circuit breaker from your configuration while the circuit breaker is `OPEN` or `HALF_OPEN`, you will end up with jobs in the `AWAITING` state that will never move to `ENQUEUED` or `PROCESSING`, and you will have to requeue them manually in order to get them to execute.
 
+## Dashboard
+You can also see the circuit breakers on the dashboard, see the [dashboard page]({{<ref "/documentation/dashboard/#circuit-breakers">}}).

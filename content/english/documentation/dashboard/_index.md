@@ -2,7 +2,7 @@
 title: "Dashboard"
 description: "The built-in dashboard gives you helpful insights into your background jobs"
 date: 2020-04-30T11:12:23+02:00
-lastmod: 2026-12-15T00:00:00+01:00
+lastmod: 2026-12-24T00:00:00+01:00
 keywords: ["dashboard", "fluent configuration", "spring configuration", "job overview", "find dashboard", "spring boot java configuration", "dashboard board", "proxy", "set proxy in spring boot application", "spring boot set proxy", "dashboard server", "gdpr compliant"]
 layout: "documentation"
 menu:
@@ -48,8 +48,11 @@ jobrunr.dashboard.port=8000
 {{< /codetab >}}
 {{< /codetabs >}}
 
+> [!WARNING]
+> It is important that you **do not expose your dashboard publicly**, anyone who can reach it can read your jobs and perform destructive actions. When using JobRunr OSS you can protect it with [basic authentication]({{<ref "/documentation/deployment/#dashboard">}}). JobRunr Pro builds on this with per-user [authentication]({{<ref "/guides/authentication/basic-authentication/">}}) and, for JobRunr Pro Enterprise we offer support for [single sign on]({{<ref "/documentation/dashboard/pro/single-sign-on">}}). You can find more information at our [authentication guides]({{<ref "/guides/authentication/">}}).
+
 > [!PRO]
-> Do you want a more powerful dashboard with [authentication]({{<ref "/documentation/dashboard/pro/single-sign-on">}}), a better overview page, configurable context path, or even embedded within Spring, Micronaut or Quarkus? Then give [JobRunr Pro]({{<ref "/start-jobrunr-pro/">}}) a try!
+> Do you want a more powerful dashboard with a better overview page, configurable context path, or even embedded within Spring, Micronaut or Quarkus? Then give [JobRunr Pro]({{<ref "/start-jobrunr-pro/">}}) a try!
 
 ### Changing a job's appearance
 We provide a number of ways for you to customize how your jobs appear on the dashboard. You can easily configure your job name and some job labels for the dashboard by means of the `@Job` annotation:
@@ -78,9 +81,9 @@ With either approach, you will be able to see the job's name and labels on the d
 ## Dashboard pages
 
 ### Overview
-The overview page gives you an overall look at your server performance and job processing. The page is aimed at giving you a snapshot look of what is actually happening to your servers, are they running out of memory, cpu constrained, etc... But it also shows you what your servers processing throughput is like, if your jobs are taking too long you will see that new jobs get started less often. 
+The overview page gives you an overall look at your server performance and job processing. The page is aimed at giving you a snapshot of what is actually happening to your servers, are they running out of memory, CPU constrained, etc... But it also shows you what your servers processing throughput is like, if your jobs are taking too long you will see that new jobs get started less often. 
 
-In the example below, we have a single server with relatively low memory and cpu usage with jobs being processed at a regular interval.
+In the example below, we have a single server with relatively low memory and CPU usage with jobs being processed at a regular interval.
 
 ![](/documentation/dashboard/overview.webp "The main dashboard overview page")
 
@@ -89,14 +92,14 @@ The JobRunr Pro dashboard improves this page with Job Analytics, so you also get
 
 You can select a signature from the table at the bottom of the page to get more details about what happened with that specific signature as well.
 
-The time range is fully adjustable, so you can focus on the period that matters to you, be it yesterday or 2 weeks ago. This helps you not only see how many failures there are over time but also see the low job quantity periods of time, such as during the weekend in our example below.
+The time range is fully adjustable, so you can focus on the period that matters to you, be it yesterday or 2 weeks ago. This helps you not only see how many failures there are over time but also see the low throughput periods, such as during the weekend in our example below.
 
 ![](/guides/migration/v9/new-dashboard.png "Dashboard page featuring server and job type analytics")
 
 ### Jobs
 The jobs page lets you see what is happening with each job. It lists your jobs by state, and below you can see the enqueued page with all of your enqueued jobs. There are tabs on the side to help you navigate to the various states.
 
-For example, you can look at all jobs that are currently enqueued, and decide if you need to increase the amount of servers if the queue gets too long.
+For example, you can look at all jobs that are currently enqueued, and decide if you need to increase the number of servers if the queue gets too long.
 
 ![](/documentation/dashboard/jobs-overview.webp "An overview of all enqueued jobs")
 
@@ -133,12 +136,12 @@ For example, you could select all jobs where the signature is `org.jobrunr.TestS
 {{< /image-grid >}}
 
 #### View your batches {.pro}
-Thanks to the search function you can also filter to see only batch jobs, and within each batch job you can easily view the progress of the child jobs. Thanks to this you can also easily see the progress of all the child jobs within a given batch.
+Thanks to the search function you can also filter to see only batch jobs, and within each batch job you can easily view the progress of the child jobs. You can also easily see the progress of all the child jobs within a given batch.
 
 {{< video src="/documentation/batch-jobs.mp4" autoplay="true" width="100%" muted="true" loop="true" controls="true" >}}
 
 #### Save time thanks to some usability improvements {.pro}
-The JobRunr Pro dashboard also includes some usability improvements that save you a lot of time. Just requeue or delete all your failed jobs with one click. If you have any filters applied those apply when you select all jobs on other pages too.
+The JobRunr Pro dashboard also includes some usability improvements that save you a lot of time. Just requeue or delete all your failed jobs with one click. If you have any filters selected, those apply when you select all jobs on other pages too using the check box.
 
 ![](/documentation/jobrunr-pro-failed-requeue.webp "Thanks to some usability features, you can quickly requeue or delete all jobs.")
 
@@ -151,10 +154,10 @@ The JobRunr Pro dashboard includes a confirmation dialog when attempting to exec
 #### Individual job
 The individual job view lets you drill into a single job to see exactly what is happening. On this page you can view information about the job such as the job signature, the job id and which class the job is in. On this page you can also requeue/retry a job and delete it early.
 
-In order to help you view a jobs history more easily, we provide two ways to see the state history: a timeline or a Gantt chart.
+In order to help you view a job's history more easily, we provide two ways to see the state history: a timeline or a Gantt chart.
 
 ##### Timeline view
-The timeline view shows the sequence of states the job went through, from its creation until it last succeeded (or failed). Inside each state you can see what happened while that state was applicable. For example if you log inside a job, this will show up within the processing state. If a job fails, you will be able to see the exception that occurred here too.
+The timeline view shows the sequence of states the job went through, from its creation until it last succeeded (or failed). Inside each state you can see what happened while that state was applicable. For example if you [log inside a job]({{<ref "/documentation/dashboard/logging-progress/#logging">}}), this will show up within the processing state. If a job fails, you will be able to see the exception that occurred here too.
 
 ![](/documentation/dashboard/single-job-timeline.webp "The timeline overview of a succeeded job that had some failures")
 
@@ -170,12 +173,12 @@ Once the job has succeeded you will see the final outcome. The Gantt view also l
 The recurring jobs page lists all of your recurring jobs with their schedules. It allows you to manually trigger recurring jobs and to delete them. 
 
 > [!PRO]
-> JobRunr Pro allows you to pause recurring jobs directly from the dashboard. This lets you have more fine-grained control about when your jobs runs without deleting the recurring jobs. For more information see the [recurring-jobs page]({{<ref "documentation/scheduler/recurring-jobs#pause-and-resume-recurring-jobs">}}).
+> JobRunr Pro allows you to pause recurring jobs directly from the dashboard. This lets you have more fine-grained control over when your jobs run without deleting the recurring jobs. For more information see the [recurring-jobs page]({{<ref "documentation/scheduler/recurring-jobs#pause-and-resume-recurring-jobs">}}).
 
 ![](/documentation/dashboard/recurring-jobs.webp "An overview of your recurring jobs")
 
 ### Servers
-The servers page shows all the background job servers connected to your cluster. You can view important information about each server here, for example memory usage. You can also view when the last servers heartbeat was, cpu usage and in JobRunr Pro, how many jobs it has processed.
+The servers page shows all the background job servers connected to your cluster. You can view important information about each server here, for example memory usage. You can also view when the last server's heartbeat was, CPU usage and in JobRunr Pro, how many jobs it has processed.
 
 > [!PRO]
 > JobRunr Pro also lets you configure server tags to decide which jobs can process on which server. For example if you want all CPU heavy jobs to process on one server, you can configure this using [server tags]({{<ref "/documentation/executor/pro/server-tags/">}}).<br>
@@ -191,7 +194,7 @@ The dynamic queues page allows you to view all the configured queues that are cu
 ### Rate limiters {.pro}
 The rate limiters page gives you an overview of your configured rate limiters and their type. The page also gives you the option to delete any rate limiters that you no longer want to apply. This page also enables you to view how many jobs have passed through the rate limiter and various other analytics.
 
-![](/documentation/dashboard/rate-limiters.webp "An overview of your rate limitesr")
+![](/documentation/dashboard/rate-limiters.webp "An overview of your rate limiters")
 
 ### Circuit breakers {.pro .wip}
 The circuit breakers page gives you a look at all your configured circuit breakers and details about those circuit breakers, such as what the trigger condition is. If you have multiple variants for your circuit breaker, here is where you will be able to expand the entries to see the states of all the variants.
@@ -211,8 +214,7 @@ For Quarkus, you need to prefix this with `quarkus.`.
 
 Once configured, JobRunr will work with the context path configured by you - e.g. `http://localhost:8000/my-context-path/dashboard`.
 
-## Embed the dashboard within Spring application server {.pro-enterprise}
-
+## Embed the dashboard within a Spring application server {.pro-enterprise}
 Using JobRunr Pro Enterprise, you can also embed the dashboard within your existing Spring Application. This means that the JobRunr dashboard will be hosted by Spring and you can add your own authentication and authorization using Spring Security.
 
 To configure it, use the following settings:
