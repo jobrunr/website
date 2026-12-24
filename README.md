@@ -240,3 +240,5 @@ Highlight important information using GitHub-style alert syntax.
 - **CAUTION** - Dangerous operations
 - **PRO** - Premium features
 
+#### Reading time
+Reading time is shown by default on all documentation pages and guides, if you want to disable this, simply set the `hideReadingTime` property to true in the frontmatter. 

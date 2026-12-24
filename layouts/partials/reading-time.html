@@ -1,0 +1,13 @@
+{{- /*
+  Estimated reading time for a content page, from Hugo's built-in word count
+  (`.ReadingTime`, ~212 words per minute by default). Author opt-out:
+  `hideReadingTime: true` in front matter. Navigation-only pages with no body
+  content render nothing, so "0 min read" never appears.
+*/ -}}
+{{- $minutes := .ReadingTime -}}
+{{- if and (not .Params.hideReadingTime) (gt $minutes 0) -}}
+<span class="reading-time inline-flex items-center gap-1.5 text-sm text-text/60" data-pagefind-ignore>
+  <i class="fa-regular fa-clock" aria-hidden="true"></i>
+  {{ T "min_read" $minutes }}
+</span>
+{{- end -}}

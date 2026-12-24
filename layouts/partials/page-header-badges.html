@@ -2,12 +2,18 @@
   On-page header badges for a documentation page, plus the Pagefind tier tag.
   Renders every badge from the page's `plan` (single key or list) and emits
   `tag:JobRunr Pro` for Pro/Enterprise pages, else `tag:JobRunr`.
+  The estimated reading time sits on the right of the same row.
 */ -}}
 {{- $keys := partial "plan-keys.html" .Params.plan -}}
 {{- $isPro := or (in $keys "pro") (in $keys "pro-enterprise") -}}
 {{- if not $isPro -}}
 <template data-pagefind-filter="tag:JobRunr"></template>
 {{- end -}}
-{{- with partial "page-badges.html" (dict "page" . "isProSection" false) -}}
-<div class="page-badges"{{ if $isPro }} data-pagefind-filter="tag:JobRunr Pro"{{ end }}>{{ range . }}{{ partial "heading-badge.html" . }}{{ end }}</div>
+{{- $badges := partial "page-badges.html" (dict "page" . "isProSection" false) -}}
+{{- $readingTime := partial "reading-time.html" . -}}
+{{- if or $badges $readingTime -}}
+<div class="page-badges flex flex-wrap items-center justify-between gap-x-3 gap-y-2"{{ if $isPro }} data-pagefind-filter="tag:JobRunr Pro"{{ end }}>
+  <div class="flex flex-wrap items-center">{{ range $badges }}{{ partial "heading-badge.html" . }}{{ end }}</div>
+  {{ $readingTime }}
+</div>
 {{- end -}}
